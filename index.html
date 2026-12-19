@@ -17,27 +17,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@OneMoreBoxDev">
 <meta name="theme-color" content="#120e0c">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzFmMjciLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmMmM0NmQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEzIDIzIDMyIDE0bDE5IDl2MjBMMzIgNTIgMTMgNDNaIi8+PHBhdGggZD0ibTEzIDIzIDE5IDEwIDE5LTEwTTMyIDMzdjE5Ii8+PC9nPjwvc3ZnPgo=">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
 <style>
 :root { color-scheme: dark; --bg: #120e0c; --panel: #1b1512; --ink: #f6eee3; --soft: #b7ab9c; --line: #34291f; --accent: #f5a623; --teal: #5fe3c4; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
 :lang(ko) { word-break: keep-all; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; }
 img, video { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, 4vw); }
 
 header .wrap { display: flex; align-items: center; gap: 8px; min-height: 76px; }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.brand svg { width: 28px; height: 28px; color: var(--accent); }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
 nav { display: flex; }
-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--soft); }
+nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--soft); white-space: nowrap; }
 nav a:hover { color: var(--ink); }
-#lang { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: 15px/1 system-ui, "Malgun Gothic", sans-serif; cursor: pointer; }
+#lang { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 15px/1 system-ui, "Malgun Gothic", sans-serif; cursor: pointer; }
 #lang:hover { border-color: var(--soft); }
 
 .hero { background: radial-gradient(900px 480px at 85% 0%, rgba(245,166,35,.13), transparent 70%), radial-gradient(700px 420px at 0% 100%, rgba(95,227,196,.08), transparent 70%); }
@@ -47,13 +49,13 @@ h1 { margin-top: 18px; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.08; l
 h1 span { color: var(--accent); }
 .hero p.lead { margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 30em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3; }
 .btn:hover { border-color: var(--soft); }
 .btn.main { background: var(--accent); border-color: var(--accent); color: #1a1206; }
 .btn.main:hover { background: #ffb840; border-color: #ffb840; }
 .hero .note { margin-top: 16px; font-size: 15px; color: var(--soft); }
 .frame { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
-.frame video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.frame video, .frame img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 section.block { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
 h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -.01em; }
@@ -68,7 +70,7 @@ h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -.01e
 
 .play .wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 .phone { border: 1px solid var(--line); border-radius: 28px; padding: 10px; background: var(--panel); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
-.phone video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.phone video, .phone img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
 .points { margin-top: 28px; display: grid; gap: 22px; }
 .points li { padding-left: 20px; border-left: 3px solid var(--accent); }
 .points h3 { font-size: 19px; line-height: 1.35; }
@@ -93,13 +95,13 @@ dd { overflow-wrap: anywhere; }
 .links li + li { margin-top: 0; }
 footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 
+@media (max-width: 980px) { nav { display: none; } }
 @media (max-width: 860px) {
   .hero .wrap, .studio .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero .frame { order: -1; }
   .about .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
-  nav { display: none; }
   .play .wrap { grid-template-columns: minmax(0, 1fr); }
   .phone { max-width: 280px; margin: 0 auto; }
   .arrow { display: none; }
@@ -110,29 +112,40 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="/"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><path d="M8 20 32 8l24 12v26L32 58 8 46Z"/><path d="m8 20 24 12 24-12M32 32v26"/></svg>One More Box</a>
-<nav aria-label="Main"><a href="#game" data-ko="게임">Game</a><a href="#screens" data-ko="게임 화면">Screens</a><a href="#studio" data-ko="스튜디오">Studio</a><a href="#about" data-ko="회사 정보">Company</a></nav>
-<button type="button" id="lang" lang="ko">한국어</button>
+<a class="brand" href="/"><img src="assets/logo.webp" width="40" height="40" alt="">One More Box</a>
+<nav aria-label="Main"><a href="#game" data-i="navGame">Game</a><a href="#screens" data-i="navScreens">Screens</a><a href="#studio" data-i="navStudio">Studio</a><a href="#about" data-i="company">Company</a></nav>
+<select id="lang" aria-label="Language">
+<option value="en">English</option>
+<option value="ko">한국어</option>
+<option value="ja">日本語</option>
+<option value="zh-TW">繁體中文</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+</select>
 </div></header>
 <main>
 
 <section class="hero" id="game"><div class="wrap">
 <div>
-<span class="tag" data-ko="Android 오픈 테스트 · 빌드 15">Android Open Test · Build 15</span>
+<span class="tag" data-i="tag">Android Open Test · Build 15</span>
 <h1>Local LLM <span>Tycoon</span></h1>
-<p class="lead" data-ko="PC를 조립하고 AI 모델을 돌리며 회사를 키우는 타이쿤 게임입니다. 중고 컴퓨터 한 대로 월세를 벌기 시작해 원룸에서 데이터센터까지 갑니다.">A tycoon game about building PCs and running AI models. Start by making rent with one secondhand computer, then grow from one room to a data center.</p>
+<p class="lead" data-i="lead">A tycoon game about building PCs and running AI models. Start by making rent with one secondhand computer, then grow from one room to a data center.</p>
 <div class="cta">
-<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-ko="Google Play에서 플레이하기">Play on Google Play</a>
-<a class="btn" href="https://www.youtube.com/watch?v=1d9kgens98I" data-ko="YouTube에서 트레일러 보기">Watch the trailer on YouTube</a>
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-i="play">Play on Google Play</a>
+<a class="btn" href="https://www.youtube.com/watch?v=1d9kgens98I" data-i="trailer">Watch the trailer on YouTube</a>
 </div>
-<p class="note" data-ko="무료 오픈 테스트입니다. 아직 개발 중이라 내용이 바뀔 수 있습니다.">Free open test. Still in development, so things may change.</p>
+<p class="note" data-i="note">Free open test. Still in development, so things may change.</p>
 </div>
-<div class="frame"><video id="trailer" src="assets/llm/trailer.mp4" poster="assets/llm/trailer.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" aria-label="Local LLM Tycoon gameplay trailer"></video></div>
+<div class="frame">
+<video id="trailer" src="assets/llm/trailer.mp4" poster="assets/llm/trailer.webp" width="1600" height="900" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon gameplay trailer"></video>
+<img id="banner" width="1200" height="675" alt="Local LLM Tycoon" hidden>
+</div>
 </div></section>
 
 <section class="block" id="screens">
 <div class="wrap"><div class="head">
-<div><h2 data-ko="게임 화면">Inside the game</h2><p class="sub" data-ko="방 꾸미기부터 서버 랙까지, 옆으로 넘겨 보세요.">From decorating your room to filling server racks. Scroll sideways to see more.</p></div>
+<div><h2 data-i="screensH">Inside the game</h2><p class="sub" data-i="screensSub">From decorating your room to filling server racks. Scroll sideways to see more.</p></div>
 <button type="button" class="arrow" id="prev" aria-label="Previous screenshots">&#8592;</button>
 <button type="button" class="arrow" id="next" aria-label="Next screenshots">&#8594;</button>
 </div></div>
@@ -140,56 +153,177 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </section>
 
 <section class="block play"><div class="wrap">
-<div class="phone"><video id="short" src="assets/llm/short.mp4" poster="assets/llm/short.webp" width="900" height="1600" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon short gameplay video"></video></div>
+<div class="phone">
+<video id="short" src="assets/llm/short.mp4" poster="assets/llm/short.webp" width="900" height="1600" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon short gameplay video"></video>
+<img id="still" width="720" height="1280" alt="" loading="lazy" hidden>
+</div>
 <div>
-<h2 data-ko="이런 걸 합니다">What you do</h2>
+<h2 data-i="doH">What you do</h2>
 <ul class="points">
-<li><h3 data-ko="의뢰를 받아 월세를 번다">Take gigs to pay the rent</h3><p data-ko="손으로 하는 일과 PC가 돌리는 일을 함께 받습니다. 번역 같은 AI 의뢰는 그래픽 메모리가 넉넉해야 돌아갑니다.">Run a hands-on job and a PC job at the same time. AI gigs like translation only run if you have the video memory.</p></li>
-<li><h3 data-ko="직접 고친다">Fix it yourself</h3><p data-ko="납땜, 먼지 청소, 서멀 페이스트, 케이블 정리. 짧은 미니게임으로 PC를 손봅니다.">Soldering, dust cleaning, thermal paste, cable management. Short minigames keep your PC running.</p></li>
-<li><h3 data-ko="부품 시세를 본다">Watch the parts market</h3><p data-ko="BTC, XMR, GPU 가격이 계속 움직입니다. 돈이 있어도 파워 용량이 모자라면 못 답니다.">BTC, XMR and GPU prices keep moving. Even with the cash, a part won't fit if your power supply is too small.</p></li>
-<li><h3 data-ko="내 AI 모델을 학습시키고 출시한다">Train and release your own AI</h3><p data-ko="LoRA로 갈지 전체 파인튜닝으로 갈지 고르고, 한정된 VRAM에 어떤 모델을 올릴지 정합니다.">Pick LoRA or a full fine-tune, then decide which models get your limited VRAM.</p></li>
-<li><h3 data-ko="원룸에서 데이터센터까지">From one room to a data center</h3><p data-ko="미니 PC를 묶어 클러스터를 만들고, 서버 랙을 채우고, 서버 한 대에 GPU 8개를 꽂습니다.">Link mini PCs into a cluster, fill your own server racks and fit eight GPUs in one server.</p></li>
+<li><h3 data-i="p1h">Take gigs to pay the rent</h3><p data-i="p1p">Run a hands-on job and a PC job at the same time. AI gigs like translation only run if you have the video memory.</p></li>
+<li><h3 data-i="p2h">Fix it yourself</h3><p data-i="p2p">Soldering, dust cleaning, thermal paste, cable management. Short minigames keep your PC running.</p></li>
+<li><h3 data-i="p3h">Watch the parts market</h3><p data-i="p3p">BTC, XMR and GPU prices keep moving. Even with the cash, a part won't fit if your power supply is too small.</p></li>
+<li><h3 data-i="p4h">Train and release your own AI</h3><p data-i="p4p">Pick LoRA or a full fine-tune, then decide which models get your limited VRAM.</p></li>
+<li><h3 data-i="p5h">From one room to a data center</h3><p data-i="p5p">Link mini PCs into a cluster, fill your own server racks and fit eight GPUs in one server.</p></li>
 </ul>
 <div class="cta">
-<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-ko="Google Play에서 플레이하기">Play on Google Play</a>
-<a class="btn" href="https://discord.gg/jdp7t4ZKFt" data-ko="Discord에서 의견 보내기">Send feedback on Discord</a>
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-i="play">Play on Google Play</a>
+<a class="btn" href="https://discord.gg/jdp7t4ZKFt" data-i="discord">Send feedback on Discord</a>
 </div>
 </div>
 </div></section>
 
 <section class="block studio" id="studio"><div class="wrap">
 <div>
-<h2 data-ko="모바일 게임을 만듭니다">We make mobile games</h2>
-<p class="sub" data-ko="One More Box는 부산에 있는 게임 스튜디오입니다. 안드로이드 게임을 직접 개발하고 배포합니다.">One More Box is a game studio in Busan, Republic of Korea. We develop and publish our own games for Android.</p>
+<h2 data-i="studioH">We make mobile games</h2>
+<p class="sub" data-i="studioSub">One More Box is a game studio in Busan, Republic of Korea. We develop and publish our own games for Android.</p>
 </div>
-<article class="card"><img src="assets/delvebound.webp" width="1000" height="563" loading="lazy" alt="DelveBound: a knight walks past waterfalls in a mossy cave"><div><h3>DelveBound</h3><p data-ko="용사들을 이끌고 지하 던전을 내려가는 방치형 RPG">An idle RPG about leading a party of heroes down a dungeon</p><p class="state" data-ko="출시 준비 중">In development</p></div></article>
+<article class="card"><img src="assets/delvebound.webp" width="1000" height="563" loading="lazy" alt="DelveBound: a knight walks past waterfalls in a mossy cave"><div><h3>DelveBound</h3><p data-i="delveP">An idle RPG about leading a party of heroes down a dungeon</p><p class="state" data-i="delveState">In development</p></div></article>
 </div></section>
 
 <section class="block about" id="about"><div class="wrap">
-<div><h2 data-ko="회사 정보">Company</h2><dl><dt data-ko="이름">Name</dt><dd>One More Box</dd><dt data-ko="위치">Location</dt><dd data-ko="대한민국 부산">Busan, Republic of Korea</dd><dt data-ko="이메일">Email</dt><dd><a href="mailto:onemoreboxplz@gmail.com">onemoreboxplz@gmail.com</a></dd></dl></div>
-<div><h2 data-ko="Local LLM Tycoon 약관">Local LLM Tycoon policies</h2><ul><li><a href="/local-llm-tycoon/privacy-policy" data-ko="개인정보처리방침">Privacy policy</a></li><li><a href="/local-llm-tycoon/terms-of-service" data-ko="이용약관">Terms of service</a></li><li><a href="/local-llm-tycoon/delete-account" data-ko="계정 삭제">Delete your account</a></li></ul></div>
-<div><h2 data-ko="개발 소식 팔로우">Follow development</h2><ul class="links"><li><a href="https://discord.gg/jdp7t4ZKFt">Discord</a></li><li><a href="https://www.youtube.com/@OneMoreBox-dev">YouTube</a></li><li><a href="https://x.com/OneMoreBoxDev">X</a></li><li><a href="https://bsky.app/profile/onemorebox.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/onemoreboxplz/">Instagram</a></li><li><a href="https://www.reddit.com/user/OneMoreBox-Dev/">Reddit</a></li><li><a href="https://onemorebox.itch.io">itch.io</a></li><li><a href="https://github.com/onemoreboxplz-dev">GitHub</a></li></ul></div>
+<div><h2 data-i="company">Company</h2><dl><dt data-i="name">Name</dt><dd>One More Box</dd><dt data-i="location">Location</dt><dd data-i="locationV">Busan, Republic of Korea</dd><dt data-i="email">Email</dt><dd><a href="mailto:onemoreboxplz@gmail.com">onemoreboxplz@gmail.com</a></dd></dl></div>
+<div><h2 data-i="policies">Local LLM Tycoon policies</h2><ul><li><a href="/local-llm-tycoon/privacy-policy" data-i="privacy">Privacy policy</a></li><li><a href="/local-llm-tycoon/terms-of-service" data-i="terms">Terms of service</a></li><li><a href="/local-llm-tycoon/delete-account" data-i="del">Delete your account</a></li></ul></div>
+<div><h2 data-i="follow">Follow development</h2><ul class="links"><li><a href="https://discord.gg/jdp7t4ZKFt">Discord</a></li><li><a href="https://www.youtube.com/@OneMoreBox-dev">YouTube</a></li><li><a href="https://x.com/OneMoreBoxDev">X</a></li><li><a href="https://bsky.app/profile/onemorebox.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/onemoreboxplz/">Instagram</a></li><li><a href="https://www.reddit.com/user/OneMoreBox-Dev/">Reddit</a></li><li><a href="https://onemorebox.itch.io">itch.io</a></li><li><a href="https://github.com/onemoreboxplz-dev">GitHub</a></li></ul></div>
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 One More Box</div></footer>
 <script>
 {
-const btn = document.getElementById('lang'), items = document.querySelectorAll('[data-ko]');
+// Text per language. English is read from the page itself.
+const T = {
+ko: {
+navGame: '게임', navScreens: '게임 화면', navStudio: '스튜디오', company: '회사 정보',
+tag: 'Android 오픈 테스트 · 빌드 15',
+lead: 'PC를 조립하고 AI 모델을 돌리며 회사를 키우는 타이쿤 게임입니다. 중고 컴퓨터 한 대로 월세를 벌기 시작해 원룸에서 데이터센터까지 갑니다.',
+play: 'Google Play에서 플레이하기', trailer: 'YouTube에서 트레일러 보기',
+note: '무료 오픈 테스트입니다. 아직 개발 중이라 내용이 바뀔 수 있습니다.',
+screensH: '게임 화면', screensSub: '방 꾸미기부터 서버 랙까지, 옆으로 넘겨 보세요.',
+doH: '이런 걸 합니다',
+p1h: '의뢰를 받아 월세를 번다', p1p: '손으로 하는 일과 PC가 돌리는 일을 함께 받습니다. 번역 같은 AI 의뢰는 그래픽 메모리가 넉넉해야 돌아갑니다.',
+p2h: '직접 고친다', p2p: '납땜, 먼지 청소, 서멀 페이스트, 케이블 정리. 짧은 미니게임으로 PC를 손봅니다.',
+p3h: '부품 시세를 본다', p3p: 'BTC, XMR, GPU 가격이 계속 움직입니다. 돈이 있어도 파워 용량이 모자라면 못 답니다.',
+p4h: '내 AI 모델을 학습시키고 출시한다', p4p: 'LoRA로 갈지 전체 파인튜닝으로 갈지 고르고, 한정된 VRAM에 어떤 모델을 올릴지 정합니다.',
+p5h: '원룸에서 데이터센터까지', p5p: '미니 PC를 묶어 클러스터를 만들고, 서버 랙을 채우고, 서버 한 대에 GPU 8개를 꽂습니다.',
+discord: 'Discord에서 의견 보내기',
+studioH: '모바일 게임을 만듭니다', studioSub: 'One More Box는 부산에 있는 게임 스튜디오입니다. 안드로이드 게임을 직접 개발하고 배포합니다.',
+delveP: '용사들을 이끌고 지하 던전을 내려가는 방치형 RPG', delveState: '출시 준비 중',
+name: '이름', location: '위치', locationV: '대한민국 부산', email: '이메일',
+policies: 'Local LLM Tycoon 약관', privacy: '개인정보처리방침', terms: '이용약관', del: '계정 삭제', follow: '개발 소식 팔로우',
+shots: ['꿈의 PC를 내 방에', '고양이 밥값이 없다. 퍼리 의뢰라도 받자', '내 AI 모델을 직접 출시', 'BTC, XMR, GPU 가격은 잠들지 않는다', '미니 PC를 묶어 클러스터로', '서버 랙도 내 마음대로', '직접 고치고 돈 벌기', '원룸에서 데이터센터까지', '서버 한 대에 GPU 8개']
+},
+ja: {
+navGame: 'ゲーム', navScreens: 'ゲーム画面', navStudio: 'スタジオ', company: '会社情報',
+tag: 'Android オープンテスト · ビルド15',
+lead: 'PCを組み立て、AIモデルを動かして会社を大きくするタイクーンゲームです。中古のPC1台で家賃を稼ぐところから始めて、ワンルームからデータセンターまで成長させます。',
+play: 'Google Playでプレイ', trailer: 'YouTubeでトレーラーを見る',
+note: '無料のオープンテストです。開発中のため、内容は変わることがあります。',
+screensH: 'ゲーム画面', screensSub: '部屋の模様替えからサーバーラックまで。横にスクロールしてご覧ください。',
+doH: 'こんなことをします',
+p1h: '依頼を受けて家賃を稼ぐ', p1p: '手作業の仕事とPCに任せる仕事を同時に進めます。翻訳などのAI依頼は、ビデオメモリが足りないと動きません。',
+p2h: '自分で直す', p2p: 'はんだ付け、ホコリ掃除、グリス塗り、ケーブル整理。短いミニゲームでPCを手入れします。',
+p3h: 'パーツの相場を見る', p3p: 'BTC、XMR、GPUの価格は動き続けます。お金があっても、電源の容量が足りなければ取り付けられません。',
+p4h: '自分のAIモデルを学習させて公開する', p4p: 'LoRAかフルファインチューニングかを選び、限られたVRAMにどのモデルを載せるかを決めます。',
+p5h: 'ワンルームからデータセンターへ', p5p: 'ミニPCをつないでクラスターを作り、サーバーラックを埋め、1台のサーバーにGPUを8枚挿します。',
+discord: 'Discordで意見を送る',
+studioH: 'モバイルゲームを作っています', studioSub: 'One More Boxは韓国・釜山のゲームスタジオです。Androidゲームを自社で開発・配信しています。',
+delveP: '勇者たちを率いて地下ダンジョンを降りていく放置系RPG', delveState: '開発中',
+name: '名前', location: '所在地', locationV: '大韓民国 釜山', email: 'メール',
+policies: 'Local LLM Tycoon の規約', privacy: 'プライバシーポリシー', terms: '利用規約', del: 'アカウント削除', follow: '開発の最新情報',
+shots: ['夢のPCを自分の部屋に', '猫のごはん代がない。ケモノの依頼を受けよう', '自分のAIモデルを学習させて公開', 'BTC、XMR、GPUの価格は眠らない', 'ミニPCをつないでクラスターに', 'サーバーラックも自分で組む', '自分で直してお金を稼ぐ', 'ワンルームからデータセンターへ', '1台のサーバーにGPUを8枚']
+},
+'zh-TW': {
+navGame: '遊戲', navScreens: '遊戲畫面', navStudio: '工作室', company: '公司資訊',
+tag: 'Android 公開測試 · Build 15',
+lead: '一款組裝電腦、運行 AI 模型並經營公司的大亨遊戲。從用一台二手電腦賺房租開始，一路從套房發展到資料中心。',
+play: '在 Google Play 上遊玩', trailer: '在 YouTube 觀看預告片',
+note: '免費公開測試。遊戲仍在開發中，內容可能會變動。',
+screensH: '遊戲畫面', screensSub: '從佈置房間到裝滿伺服器機櫃，向旁邊滑動看更多。',
+doH: '你會做這些事',
+p1h: '接案賺房租', p1p: '一邊親手處理工作，一邊讓電腦跑另一件。翻譯之類的 AI 案件需要足夠的顯示記憶體才能執行。',
+p2h: '自己動手修', p2p: '焊接、清灰塵、塗散熱膏、整理線材。用簡短的小遊戲保養你的電腦。',
+p3h: '關注零件行情', p3p: 'BTC、XMR 和 GPU 的價格不斷變動。就算有錢，電源供應器容量不夠也裝不上去。',
+p4h: '訓練並發布自己的 AI', p4p: '選擇 LoRA 或完整微調，再決定有限的 VRAM 要載入哪些模型。',
+p5h: '從套房到資料中心', p5p: '把迷你電腦串成叢集、裝滿自己的伺服器機櫃，在一台伺服器上插八張 GPU。',
+discord: '到 Discord 提供意見',
+studioH: '我們製作手機遊戲', studioSub: 'One More Box 是位於韓國釜山的遊戲工作室，自行開發並發行 Android 遊戲。',
+delveP: '帶領勇者們深入地下城的放置型 RPG', delveState: '開發中',
+name: '名稱', location: '所在地', locationV: '大韓民國 釜山', email: '電子郵件',
+policies: 'Local LLM Tycoon 條款', privacy: '隱私權政策', terms: '服務條款', del: '刪除帳號', follow: '追蹤開發消息',
+shots: ['把夢想中的電腦放進房間', '貓沒飯吃了，接下獸控案件吧', '訓練並發布自己的 AI', 'BTC、XMR、GPU 價格從不休息', '把迷你電腦串成叢集', '打造自己的伺服器機櫃', '自己動手修，順便賺錢', '從套房到資料中心', '一台伺服器八張 GPU']
+},
+de: {
+navGame: 'Spiel', navScreens: 'Screenshots', navStudio: 'Studio', company: 'Unternehmen',
+tag: 'Offener Android-Test · Build 15',
+lead: 'Ein Tycoon-Spiel, in dem du PCs baust und KI-Modelle betreibst. Du verdienst zuerst mit einem gebrauchten Rechner die Miete und wächst dann vom Einzimmerapartment zum Rechenzentrum.',
+play: 'Bei Google Play spielen', trailer: 'Trailer auf YouTube ansehen',
+note: 'Kostenloser offener Test. Das Spiel ist noch in Entwicklung, Inhalte können sich ändern.',
+screensH: 'Im Spiel', screensSub: 'Vom Einrichten deines Zimmers bis zum vollen Server-Rack. Scrolle zur Seite, um mehr zu sehen.',
+doH: 'Das machst du',
+p1h: 'Aufträge annehmen, Miete zahlen', p1p: 'Erledige einen Auftrag von Hand, während dein PC einen anderen abarbeitet. KI-Aufträge wie Übersetzungen laufen nur mit genug Grafikspeicher.',
+p2h: 'Selbst reparieren', p2p: 'Löten, Staub entfernen, Wärmeleitpaste auftragen, Kabel ordnen. Kurze Minispiele halten deinen PC in Schuss.',
+p3h: 'Den Teilemarkt beobachten', p3p: 'Die Preise für BTC, XMR und GPUs bewegen sich ständig. Auch mit genug Geld passt ein Teil nicht, wenn dein Netzteil zu schwach ist.',
+p4h: 'Eigene KI trainieren und veröffentlichen', p4p: 'Wähle LoRA oder volles Fine-Tuning und entscheide, welche Modelle deinen knappen VRAM bekommen.',
+p5h: 'Vom Einzimmerapartment zum Rechenzentrum', p5p: 'Verbinde Mini-PCs zu einem Cluster, fülle eigene Server-Racks und stecke acht GPUs in einen Server.',
+discord: 'Feedback auf Discord geben',
+studioH: 'Wir machen Mobile Games', studioSub: 'One More Box ist ein Spielestudio in Busan, Südkorea. Wir entwickeln und veröffentlichen eigene Spiele für Android.',
+delveP: 'Ein Idle-RPG, in dem du eine Heldengruppe in einen Dungeon hinabführst', delveState: 'In Entwicklung',
+name: 'Name', location: 'Standort', locationV: 'Busan, Republik Korea', email: 'E-Mail',
+policies: 'Richtlinien für Local LLM Tycoon', privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', del: 'Konto löschen', follow: 'Entwicklung verfolgen',
+shots: ['Dein Traum-PC in deinem Zimmer', 'Die Katze hat Hunger. Nimm den Furry-Auftrag an', 'Eigene KI trainieren und veröffentlichen', 'BTC, XMR, GPUs: Die Preise schlafen nie', 'Mini-PCs zu einem Cluster verbinden', 'Dein eigenes Server-Rack bauen', 'Selbst reparieren und Geld verdienen', 'Vom Einzimmerapartment zum Rechenzentrum', 'Acht GPUs in einem Server']
+},
+fr: {
+navGame: 'Jeu', navScreens: 'Captures', navStudio: 'Studio', company: 'Société',
+tag: 'Test ouvert Android · Build 15',
+lead: "Un jeu de gestion où vous montez des PC et faites tourner des modèles d'IA. Commencez par payer le loyer avec un ordinateur d'occasion, puis passez du studio au centre de données.",
+play: 'Jouer sur Google Play', trailer: 'Voir la bande-annonce sur YouTube',
+note: 'Test ouvert gratuit. Le jeu est encore en développement et peut changer.',
+screensH: 'Dans le jeu', screensSub: 'De la décoration de votre chambre aux baies de serveurs. Faites défiler sur le côté pour en voir plus.',
+doH: 'Ce que vous faites',
+p1h: 'Accepter des missions pour payer le loyer', p1p: "Faites une mission à la main pendant que votre PC en traite une autre. Les missions d'IA comme la traduction ne tournent que si vous avez assez de mémoire vidéo.",
+p2h: 'Réparer soi-même', p2p: 'Soudure, dépoussiérage, pâte thermique, rangement des câbles. De courts mini-jeux gardent votre PC en état.',
+p3h: 'Surveiller le marché des composants', p3p: "Les prix du BTC, du XMR et des GPU bougent sans arrêt. Même avec l'argent, une pièce ne passe pas si votre alimentation est trop faible.",
+p4h: 'Entraîner et publier votre propre IA', p4p: 'Choisissez LoRA ou un fine-tuning complet, puis décidez quels modèles occupent votre VRAM limitée.',
+p5h: 'Du studio au centre de données', p5p: 'Reliez des mini PC en cluster, remplissez vos baies de serveurs et installez huit GPU dans un seul serveur.',
+discord: 'Donner votre avis sur Discord',
+studioH: 'Nous créons des jeux mobiles', studioSub: 'One More Box est un studio de jeux situé à Busan, en Corée du Sud. Nous développons et publions nos propres jeux pour Android.',
+delveP: "Un RPG idle où vous menez un groupe de héros au fond d'un donjon", delveState: 'En développement',
+name: 'Nom', location: 'Lieu', locationV: 'Busan, République de Corée', email: 'E-mail',
+policies: 'Règles de Local LLM Tycoon', privacy: 'Politique de confidentialité', terms: "Conditions d'utilisation", del: 'Supprimer votre compte', follow: 'Suivre le développement',
+shots: ['Le PC de vos rêves dans votre chambre', 'Le chat a faim. Acceptez la mission furry', 'Entraînez et publiez votre propre IA', 'BTC, XMR, GPU : les prix ne dorment jamais', 'Reliez des mini PC en un cluster', 'Montez votre propre baie de serveurs', 'Réparez vous-même et soyez payé', "D'une pièce au centre de données", 'Huit GPU dans un seul serveur']
+},
+es: {
+navGame: 'Juego', navScreens: 'Capturas', navStudio: 'Estudio', company: 'Empresa',
+tag: 'Prueba abierta en Android · Build 15',
+lead: 'Un juego de gestión en el que montas PC y ejecutas modelos de IA. Empieza pagando el alquiler con un ordenador de segunda mano y crece de una habitación a un centro de datos.',
+play: 'Jugar en Google Play', trailer: 'Ver el tráiler en YouTube',
+note: 'Prueba abierta gratuita. El juego sigue en desarrollo y puede cambiar.',
+screensH: 'Dentro del juego', screensSub: 'Desde decorar tu habitación hasta llenar racks de servidores. Desliza hacia un lado para ver más.',
+doH: 'Lo que haces',
+p1h: 'Acepta encargos para pagar el alquiler', p1p: 'Haz un encargo a mano mientras tu PC procesa otro. Los encargos de IA, como la traducción, solo funcionan si tienes suficiente memoria de vídeo.',
+p2h: 'Arréglalo tú mismo', p2p: 'Soldadura, limpieza de polvo, pasta térmica, orden de cables. Minijuegos cortos mantienen tu PC en marcha.',
+p3h: 'Vigila el mercado de componentes', p3p: 'Los precios de BTC, XMR y las GPU no paran de moverse. Aunque tengas el dinero, una pieza no sirve si tu fuente de alimentación se queda corta.',
+p4h: 'Entrena y publica tu propia IA', p4p: 'Elige LoRA o un fine-tuning completo y decide qué modelos ocupan tu VRAM limitada.',
+p5h: 'De una habitación a un centro de datos', p5p: 'Une mini PC en un clúster, llena tus propios racks de servidores y monta ocho GPU en un solo servidor.',
+discord: 'Enviar comentarios en Discord',
+studioH: 'Hacemos juegos para móviles', studioSub: 'One More Box es un estudio de juegos de Busan, Corea del Sur. Desarrollamos y publicamos nuestros propios juegos para Android.',
+delveP: 'Un RPG idle en el que guías a un grupo de héroes por una mazmorra', delveState: 'En desarrollo',
+name: 'Nombre', location: 'Ubicación', locationV: 'Busan, República de Corea', email: 'Correo',
+policies: 'Políticas de Local LLM Tycoon', privacy: 'Política de privacidad', terms: 'Términos del servicio', del: 'Eliminar tu cuenta', follow: 'Sigue el desarrollo',
+shots: ['El PC de tus sueños en tu habitación', 'El gato tiene hambre. Acepta el encargo furry', 'Entrena y publica tu propia IA', 'BTC, XMR, GPU: los precios nunca duermen', 'Une mini PC en un clúster', 'Monta tu propio rack de servidores', 'Arréglalo tú mismo y cobra', 'De una habitación a un centro de datos', 'Ocho GPU en un solo servidor']
+}
+};
+const EN_SHOTS = ['Your dream PC in your room', 'The cat is hungry. Take the furry gig', 'Train and release your own AI', 'BTC, XMR, GPUs: prices never sleep', 'Link mini PCs into one cluster', 'Build your own server rack', 'Fix it yourself, get paid', 'From one room to a data center', 'Eight GPUs in one server'];
+// Languages whose page shows the English videos. Korean has no Korean video yet, so it shows Korean stills instead.
+const EN_VIDEO = ['en', 'ja', 'zh-TW', 'de', 'fr', 'es'];
+
+const sel = document.getElementById('lang'), items = document.querySelectorAll('[data-i]');
+const trailer = document.getElementById('trailer'), short = document.getElementById('short');
+const banner = document.getElementById('banner'), still = document.getElementById('still');
 items.forEach(e => e.dataset.en = e.textContent);
 
 const shots = document.getElementById('shots');
-const alts = [
-  ['Your dream PC in your room', '꿈의 PC를 내 방에'],
-  ['The cat is hungry. Take the furry gig', '고양이 밥값이 없다. 퍼리 의뢰라도 받자'],
-  ['Train and release your own AI', '내 AI 모델을 직접 출시'],
-  ['BTC, XMR, GPUs: prices never sleep', 'BTC, XMR, GPU 가격은 잠들지 않는다'],
-  ['Link mini PCs into one cluster', '미니 PC를 묶어 클러스터로'],
-  ['Build your own server rack', '서버 랙도 내 마음대로'],
-  ['Fix it yourself, get paid', '직접 고치고 돈 벌기'],
-  ['From one room to a data center', '원룸에서 데이터센터까지'],
-  ['Eight GPUs in one server', '서버 한 대에 GPU 8개']
-];
-const imgs = alts.map(() => {
+const imgs = EN_SHOTS.map(() => {
   const i = new Image(720, 1280);
   i.loading = 'lazy'; i.decoding = 'async';
   shots.append(i);
@@ -199,25 +333,43 @@ const step = d => shots.scrollBy({ left: d * (imgs[0].offsetWidth + 16) * 2, beh
 document.getElementById('prev').onclick = () => step(-1);
 document.getElementById('next').onclick = () => step(1);
 
-const set = ko => {
-  document.documentElement.lang = ko ? 'ko' : 'en';
-  items.forEach(e => e.textContent = ko ? e.dataset.ko : e.dataset.en);
-  btn.textContent = ko ? 'English' : '한국어'; btn.lang = ko ? 'en' : 'ko';
-  imgs.forEach((img, n) => {
-    img.src = 'assets/llm/' + (ko ? 'ko' : 'en') + '/0' + (n + 1) + '.webp';
-    img.alt = alts[n][ko ? 1 : 0];
-  });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const set = lang => {
+  const t = T[lang] || {}, names = t.shots || EN_SHOTS, dir = 'assets/llm/' + lang + '/';
+  document.documentElement.lang = lang;
+  sel.value = lang;
+  items.forEach(e => e.textContent = t[e.dataset.i] || e.dataset.en);
+  imgs.forEach((img, n) => { img.src = dir + '0' + (n + 1) + '.webp'; img.alt = names[n]; });
+  const video = EN_VIDEO.includes(lang);
+  trailer.hidden = short.hidden = !video;
+  banner.hidden = still.hidden = video;
+  if (video) { if (!calm) trailer.play().catch(() => {}); }
+  else {
+    trailer.pause(); short.pause();
+    banner.src = dir + 'banner.webp';
+    still.src = dir + '07.webp'; still.alt = names[6];
+  }
 };
-btn.onclick = () => set(document.documentElement.lang !== 'ko');
-set(navigator.language.startsWith('ko'));
+sel.onchange = () => { try { localStorage.lang = sel.value; } catch (e) {} set(sel.value); };
+
+const pick = () => {
+  try { if (localStorage.lang && (localStorage.lang === 'en' || T[localStorage.lang])) return localStorage.lang; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || 'en']) {
+    const low = l.toLowerCase(), two = low.slice(0, 2);
+    if (two === 'zh') { if (/tw|hk|mo|hant/.test(low)) return 'zh-TW'; continue; }
+    if (two === 'en' || T[two]) return two;
+  }
+  return 'en';
+};
 
 // Videos play (muted) only while they are on screen; never for people who asked for less motion.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+if (!calm && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    if (e.isIntersecting && !e.target.hidden) e.target.play().catch(() => {}); else e.target.pause();
   }), { threshold: .5 });
-  document.querySelectorAll('video').forEach(v => io.observe(v));
+  [trailer, short].forEach(v => io.observe(v));
 }
+set(pick());
 }
 </script>
 </body>
