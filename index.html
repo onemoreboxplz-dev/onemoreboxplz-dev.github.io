@@ -20,9 +20,12 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <style>
-:root { color-scheme: dark; --bg: #120e0c; --panel: #1b1512; --ink: #f6eee3; --soft: #b7ab9c; --line: #34291f; --accent: #f5a623; --teal: #5fe3c4; }
+@font-face { font-family: "Galmuri11"; src: url(assets/fonts/galmuri11-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cubic11"; src: url(assets/fonts/cubic11.woff2) format("woff2"); font-display: swap; }
+:root { --px: "Galmuri11", system-ui, "Malgun Gothic", sans-serif; color-scheme: dark; --bg: #120e0c; --panel: #1b1512; --ink: #f6eee3; --soft: #b7ab9c; --line: #34291f; --accent: #f5a623; --teal: #5fe3c4; }
+:lang(ja), :lang(zh-TW) { --px: "Cubic11", system-ui, "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
 :lang(ko) { word-break: keep-all; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
@@ -33,7 +36,9 @@ img, video { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, 4vw); }
 
-header .wrap { display: flex; align-items: center; gap: 8px; min-height: 76px; }
+header { position: sticky; top: 0; z-index: 5; background: rgba(18,14,12,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 8px; min-height: 68px; }
+header .btn { min-height: 40px; padding: 6px 14px; border-radius: 8px; font-size: 14px; white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .brand img { width: 40px; height: 40px; border-radius: 10px; }
 nav { display: flex; }
@@ -44,12 +49,12 @@ nav a:hover { color: var(--ink); }
 
 .hero { background: radial-gradient(900px 480px at 85% 0%, rgba(245,166,35,.13), transparent 70%), radial-gradient(700px 420px at 0% 100%, rgba(95,227,196,.08), transparent 70%); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); }
-.tag { display: inline-block; padding: 5px 12px; border: 1px solid rgba(95,227,196,.45); border-radius: 999px; color: var(--teal); font-size: 14px; line-height: 1.4; }
-h1 { margin-top: 18px; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.08; letter-spacing: -.025em; }
-h1 span { color: var(--accent); }
+.tag { font-family: var(--px); display: inline-block; padding: 5px 12px; border: 1px solid rgba(95,227,196,.45); border-radius: 999px; color: var(--teal); font-size: 14px; line-height: 1.4; }
+h1 { margin-top: 18px; }
+h1 img { width: min(100%, 480px); height: auto; }
 .hero p.lead { margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 30em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3; }
+.btn { font-family: var(--px); display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3; }
 .btn:hover { border-color: var(--soft); }
 .btn.main { background: var(--accent); border-color: var(--accent); color: #1a1206; }
 .btn.main:hover { background: #ffb840; border-color: #ffb840; }
@@ -58,14 +63,23 @@ h1 span { color: var(--accent); }
 .frame video, .frame img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 section.block { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -.01em; }
+h2 { font-family: var(--px); font-size: clamp(24px, 2.8vw, 33px); line-height: 1.3; }
+h2 em { font-style: normal; color: var(--accent); }
+
+.facts { border-top: 1px solid var(--line); background: var(--panel); }
+.facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts li { padding: 26px 20px; text-align: center; border-left: 1px solid var(--line); }
+.facts li:first-child { border-left: 0; }
+.facts b { display: block; font-family: var(--px); font-size: clamp(30px, 4vw, 44px); line-height: 1.1; color: var(--accent); }
+.facts span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); }
 .sub { margin-top: 8px; color: var(--soft); max-width: 36em; }
 .head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
 .head > div { margin-right: auto; }
 .arrow { flex: none; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
 .arrow:hover { border-color: var(--soft); }
 .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(20px, 4vw) 20px; scroll-padding-left: max(20px, 4vw); scrollbar-color: var(--line) transparent; }
-.shots img { flex: none; width: clamp(210px, 23vw, 290px); height: auto; aspect-ratio: 9 / 16; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--panel); }
+.shots img { cursor: zoom-in; transition: transform .2s, border-color .2s; flex: none; width: clamp(210px, 23vw, 290px); height: auto; aspect-ratio: 9 / 16; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--panel); }
+.shots img:hover { transform: translateY(-4px); border-color: var(--accent); }
 @media (min-width: 1240px) { .shots { padding-left: calc((100vw - 1160px) / 2 + 46px); scroll-padding-left: calc((100vw - 1160px) / 2 + 46px); } }
 
 .play .wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -73,26 +87,44 @@ h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -.01e
 .phone video, .phone img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
 .points { margin-top: 28px; display: grid; gap: 22px; }
 .points li { padding-left: 20px; border-left: 3px solid var(--accent); }
-.points h3 { font-size: 19px; line-height: 1.35; }
+.points h3 { font-family: var(--px); font-size: 18px; line-height: 1.4; }
 .points p { margin-top: 4px; color: var(--soft); }
 
 .studio .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
 .card img { width: 100%; height: auto; }
 .card div { padding: 22px 24px 26px; }
-.card h3 { font-size: 22px; line-height: 1.3; }
+.card h3 { font-family: var(--px); font-size: 21px; line-height: 1.3; }
 .card p { margin-top: 6px; color: var(--soft); }
 .card .state { font-size: 15px; color: var(--accent); }
 
-.about .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.band { background: radial-gradient(700px 320px at 50% 0%, rgba(245,166,35,.16), transparent 70%), var(--panel); text-align: center; }
+.band img { width: 112px; height: 112px; margin: 0 auto 22px; border-radius: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.band .cta { justify-content: center; }
+.band .note { margin: 16px auto 0; max-width: 34em; font-size: 15px; color: var(--soft); }
+
+.social { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.social a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; transition: transform .2s, border-color .2s; }
+.social a:hover { transform: translateY(-3px); border-color: var(--teal); }
+.social b { display: block; font-family: var(--px); font-size: 17px; }
+.social span { display: block; margin-top: 2px; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+
+dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8,6,5,.94); color: var(--ink); }
+dialog::backdrop { background: rgba(8,6,5,.94); }
+dialog[open] { display: flex; align-items: center; justify-content: center; gap: 12px; }
+dialog img { max-width: calc(100vw - 150px); max-height: calc(100vh - 40px); width: auto; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+dialog .x { position: absolute; top: 16px; right: 16px; }
+
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .45s, transform .45s; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+.about .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
 .about h2 { font-size: 20px; margin-bottom: 18px; }
 dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; }
 dt { color: var(--soft); }
 dd { overflow-wrap: anywhere; }
 .about a { text-underline-offset: 4px; }
 .about li + li { margin-top: 10px; }
-.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
-.links li + li { margin-top: 0; }
 footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 
 @media (max-width: 980px) { nav { display: none; } }
@@ -100,19 +132,27 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
   .hero .wrap, .studio .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero .frame { order: -1; }
   .about .wrap { grid-template-columns: minmax(0, 1fr); }
+  .social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts li:nth-child(3) { border-left: 0; }
+  .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 700px) {
   .play .wrap { grid-template-columns: minmax(0, 1fr); }
   .phone { max-width: 280px; margin: 0 auto; }
   .arrow { display: none; }
-  .btn { flex: 1 1 100%; }
+  .cta .btn { flex: 1 1 100%; }
+  dialog img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); }
+  dialog[open] { flex-wrap: wrap; align-content: center; }
+  dialog #lbImg { order: -1; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 460px) { .brand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shots img, .social a { transition: none; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="/"><img src="assets/logo.webp" width="40" height="40" alt="">One More Box</a>
+<a class="brand" href="/"><img src="assets/logo.webp" width="40" height="40" alt=""><span>One More Box</span></a>
 <nav aria-label="Main"><a href="#game" data-i="navGame">Game</a><a href="#screens" data-i="navScreens">Screens</a><a href="#studio" data-i="navStudio">Studio</a><a href="#about" data-i="company">Company</a></nav>
 <select id="lang" aria-label="Language">
 <option value="en">English</option>
@@ -123,19 +163,19 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <option value="fr">Français</option>
 <option value="es">Español</option>
 </select>
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="playShort">Google Play</a>
 </div></header>
 <main>
 
 <section class="hero" id="game"><div class="wrap">
 <div>
 <span class="tag" data-i="tag">Android Open Test · Build 15</span>
-<h1>Local LLM <span>Tycoon</span></h1>
+<h1><img src="assets/llm/title.webp" width="996" height="148" alt="Local LLM Tycoon"></h1>
 <p class="lead" data-i="lead">A tycoon game about building PCs and running AI models. Start by making rent with one secondhand computer, then grow from one room to a data center.</p>
 <div class="cta">
-<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-i="play">Play on Google Play</a>
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a>
 <a class="btn" href="https://www.youtube.com/watch?v=1d9kgens98I" data-i="trailer">Watch the trailer on YouTube</a>
 </div>
-<p class="note" data-i="note">Free open test. Still in development, so things may change.</p>
 </div>
 <div class="frame">
 <video id="trailer" src="assets/llm/trailer.mp4" poster="assets/llm/trailer.webp" width="1600" height="900" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon gameplay trailer"></video>
@@ -143,7 +183,14 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </div>
 </div></section>
 
-<section class="block" id="screens">
+<section class="facts" aria-label="Facts"><div class="wrap"><ul>
+<li><b>9</b><span data-i="f1">homes and server rooms</span></li>
+<li><b>4</b><span data-i="f2">pets at most</span></li>
+<li><b>97</b><span data-i="f3">achievements</span></li>
+<li><b>7</b><span data-i="f4">languages</span></li>
+</ul></div></section>
+
+<section class="block reveal" id="screens">
 <div class="wrap"><div class="head">
 <div><h2 data-i="screensH">Inside the game</h2><p class="sub" data-i="screensSub">From decorating your room to filling server racks. Scroll sideways to see more.</p></div>
 <button type="button" class="arrow" id="prev" aria-label="Previous screenshots">&#8592;</button>
@@ -152,7 +199,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <div class="shots" id="shots" tabindex="0" role="group" aria-label="Screenshots"></div>
 </section>
 
-<section class="block play"><div class="wrap">
+<section class="block play reveal"><div class="wrap">
 <div class="phone">
 <video id="short" src="assets/llm/short.mp4" poster="assets/llm/short.webp" width="900" height="1600" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon short gameplay video"></video>
 <img id="still" width="720" height="1280" alt="" loading="lazy" hidden>
@@ -167,13 +214,35 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <li><h3 data-i="p5h">From one room to a data center</h3><p data-i="p5p">Link mini PCs into a cluster, fill your own server racks and fit eight GPUs in one server.</p></li>
 </ul>
 <div class="cta">
-<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-i="play">Play on Google Play</a>
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a>
 <a class="btn" href="https://discord.gg/jdp7t4ZKFt" data-i="discord">Send feedback on Discord</a>
 </div>
 </div>
 </div></section>
 
-<section class="block studio" id="studio"><div class="wrap">
+<section class="block band reveal"><div class="wrap">
+<img src="assets/llm/icon.webp" width="256" height="256" loading="lazy" alt="">
+<h2 data-i="bandH">Can your AI pay the rent?</h2>
+<div class="cta"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a></div>
+<p class="note" data-i="note">Free to download, with ads and in-app purchases. Still in development, so things may change.</p>
+</div></section>
+
+<section class="block reveal" id="follow"><div class="wrap">
+<h2 data-i="follow">Follow development</h2>
+<p class="sub" data-i="followSub">Build notes, clips and feedback threads. Pick the place you already use.</p>
+<div class="social">
+<a href="https://discord.gg/jdp7t4ZKFt"><b>Discord</b><span>discord.gg/jdp7t4ZKFt</span></a>
+<a href="https://www.youtube.com/@OneMoreBox-dev"><b>YouTube</b><span>@OneMoreBox-dev</span></a>
+<a href="https://x.com/OneMoreBoxDev"><b>X</b><span>@OneMoreBoxDev</span></a>
+<a href="https://bsky.app/profile/onemorebox.bsky.social"><b>Bluesky</b><span>@onemorebox.bsky.social</span></a>
+<a href="https://www.instagram.com/onemoreboxplz/"><b>Instagram</b><span>@onemoreboxplz</span></a>
+<a href="https://www.reddit.com/user/OneMoreBox-Dev/"><b>Reddit</b><span>u/OneMoreBox-Dev</span></a>
+<a href="https://onemorebox.itch.io"><b>itch.io</b><span>onemorebox</span></a>
+<a href="https://github.com/onemoreboxplz-dev"><b>GitHub</b><span>onemoreboxplz-dev</span></a>
+</div>
+</div></section>
+
+<section class="block studio reveal" id="studio"><div class="wrap">
 <div>
 <h2 data-i="studioH">We make mobile games</h2>
 <p class="sub" data-i="studioSub">One More Box is a game studio in Busan, Republic of Korea. We develop and publish our own games for Android.</p>
@@ -184,28 +253,42 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <section class="block about" id="about"><div class="wrap">
 <div><h2 data-i="company">Company</h2><dl><dt data-i="name">Name</dt><dd>One More Box</dd><dt data-i="location">Location</dt><dd data-i="locationV">Busan, Republic of Korea</dd><dt data-i="email">Email</dt><dd><a href="mailto:onemoreboxplz@gmail.com">onemoreboxplz@gmail.com</a></dd></dl></div>
 <div><h2 data-i="policies">Local LLM Tycoon policies</h2><ul><li><a href="/local-llm-tycoon/privacy-policy" data-i="privacy">Privacy policy</a></li><li><a href="/local-llm-tycoon/terms-of-service" data-i="terms">Terms of service</a></li><li><a href="/local-llm-tycoon/delete-account" data-i="del">Delete your account</a></li></ul></div>
-<div><h2 data-i="follow">Follow development</h2><ul class="links"><li><a href="https://discord.gg/jdp7t4ZKFt">Discord</a></li><li><a href="https://www.youtube.com/@OneMoreBox-dev">YouTube</a></li><li><a href="https://x.com/OneMoreBoxDev">X</a></li><li><a href="https://bsky.app/profile/onemorebox.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/onemoreboxplz/">Instagram</a></li><li><a href="https://www.reddit.com/user/OneMoreBox-Dev/">Reddit</a></li><li><a href="https://onemorebox.itch.io">itch.io</a></li><li><a href="https://github.com/onemoreboxplz-dev">GitHub</a></li></ul></div>
+
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 One More Box</div></footer>
+<dialog id="lb" aria-label="Screenshot">
+<button type="button" class="arrow" id="lbPrev" aria-label="Previous screenshot">&#8592;</button>
+<img id="lbImg" alt="">
+<button type="button" class="arrow" id="lbNext" aria-label="Next screenshot">&#8594;</button>
+<button type="button" class="arrow x" id="lbClose" aria-label="Close">&#10005;</button>
+</dialog>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"One More Box","url":"https://onemoreboxplz-dev.github.io/","logo":"https://onemoreboxplz-dev.github.io/assets/logo-180.png","email":"onemoreboxplz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Busan","addressCountry":"KR"},"sameAs":["https://x.com/OneMoreBoxDev","https://bsky.app/profile/onemorebox.bsky.social","https://www.youtube.com/@OneMoreBox-dev","https://www.instagram.com/onemoreboxplz/","https://onemorebox.itch.io","https://github.com/onemoreboxplz-dev"]},
+{"@type":"VideoGame","name":"Local LLM Tycoon","description":"A tycoon game about building PCs and running AI models.","operatingSystem":"Android","applicationCategory":"GameApplication","gamePlatform":"Android","inLanguage":["en","ko","ja","zh-TW","de","fr","es"],"image":"https://onemoreboxplz-dev.github.io/assets/social.jpg","url":"https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon","publisher":{"@type":"Organization","name":"One More Box"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+]}
+</script>
 <script>
 {
 // Text per language. English is read from the page itself.
 const T = {
 ko: {
+playShort: 'Google Play', f1: '곳의 집과 서버실', f2: '마리까지 반려동물', f3: '개의 업적', f4: '개 언어',
+bandH: 'AI로 월세를 낼 수 있을까요?', followSub: '빌드 소식, 짧은 영상, 의견 나눔. 평소 쓰는 곳에서 만나요.',
 navGame: '게임', navScreens: '게임 화면', navStudio: '스튜디오', company: '회사 정보',
 tag: 'Android 오픈 테스트 · 빌드 15',
-lead: 'PC를 조립하고 AI 모델을 돌리며 회사를 키우는 타이쿤 게임입니다. 중고 컴퓨터 한 대로 월세를 벌기 시작해 원룸에서 데이터센터까지 갑니다.',
+lead: '삼촌이 물려준 낡은 PC 한 대와 작은 방에서 시작합니다. 알바로 월세를 막고, 부품을 사 모으고, AI 모델을 돌려서 원룸을 데이터센터까지 키워 가는 타이쿤 게임입니다.',
 play: 'Google Play에서 플레이하기', trailer: 'YouTube에서 트레일러 보기',
-note: '무료 오픈 테스트입니다. 아직 개발 중이라 내용이 바뀔 수 있습니다.',
-screensH: '게임 화면', screensSub: '방 꾸미기부터 서버 랙까지, 옆으로 넘겨 보세요.',
-doH: '이런 걸 합니다',
-p1h: '의뢰를 받아 월세를 번다', p1p: '손으로 하는 일과 PC가 돌리는 일을 함께 받습니다. 번역 같은 AI 의뢰는 그래픽 메모리가 넉넉해야 돌아갑니다.',
-p2h: '직접 고친다', p2p: '납땜, 먼지 청소, 서멀 페이스트, 케이블 정리. 짧은 미니게임으로 PC를 손봅니다.',
-p3h: '부품 시세를 본다', p3p: 'BTC, XMR, GPU 가격이 계속 움직입니다. 돈이 있어도 파워 용량이 모자라면 못 답니다.',
-p4h: '내 AI 모델을 학습시키고 출시한다', p4p: 'LoRA로 갈지 전체 파인튜닝으로 갈지 고르고, 한정된 VRAM에 어떤 모델을 올릴지 정합니다.',
-p5h: '원룸에서 데이터센터까지', p5p: '미니 PC를 묶어 클러스터를 만들고, 서버 랙을 채우고, 서버 한 대에 GPU 8개를 꽂습니다.',
-discord: 'Discord에서 의견 보내기',
+note: '무료로 받을 수 있고, 광고와 인앱 구매가 있습니다. 아직 개발 중이라 내용이 바뀔 수 있어요.',
+screensH: '게임 화면', screensSub: '방 꾸미기부터 서버 랙까지. 옆으로 넘겨 보고, 누르면 크게 볼 수 있어요.',
+doH: '게임은 이렇게 흘러갑니다',
+p1h: '월세부터 막아야죠', p1p: '손으로 하는 알바를 뛰는 동안 PC는 번역 같은 AI 의뢰를 돌립니다. 그래픽 메모리가 모자라면 그 의뢰는 못 받아요.',
+p2h: 'PC는 내 손으로 고칩니다', p2p: '납땜하고, 먼지 털고, 서멀 바르고, 케이블을 정리합니다. 전부 짧은 미니게임이에요.',
+p3h: '시세는 쉬지 않습니다', p3p: 'BTC, XMR, GPU 가격이 날마다 출렁입니다. 돈을 모아 와도 파워 용량이 모자라면 그 GPU는 못 답니다.',
+p4h: '내 AI 모델도 직접 만듭니다', p4p: 'LoRA로 가볍게 갈지, 전체 파인튜닝을 할지 고르세요. VRAM은 한정돼 있으니 어떤 모델을 올릴지도 정해야 합니다.',
+p5h: '원룸에서 데이터센터까지', p5p: '미니 PC 여러 대를 클러스터로 묶고, 랙에 서버를 채우고, 서버 한 대에 GPU 8개까지 꽂아 보세요.',
+discord: 'Discord에서 의견 남기기',
 studioH: '모바일 게임을 만듭니다', studioSub: 'One More Box는 부산에 있는 게임 스튜디오입니다. 안드로이드 게임을 직접 개발하고 배포합니다.',
 delveP: '용사들을 이끌고 지하 던전을 내려가는 방치형 RPG', delveState: '출시 준비 중',
 name: '이름', location: '위치', locationV: '대한민국 부산', email: '이메일',
@@ -213,11 +296,13 @@ policies: 'Local LLM Tycoon 약관', privacy: '개인정보처리방침', terms:
 shots: ['꿈의 PC를 내 방에', '고양이 밥값이 없다. 퍼리 의뢰라도 받자', '내 AI 모델을 직접 출시', 'BTC, XMR, GPU 가격은 잠들지 않는다', '미니 PC를 묶어 클러스터로', '서버 랙도 내 마음대로', '직접 고치고 돈 벌기', '원룸에서 데이터센터까지', '서버 한 대에 GPU 8개']
 },
 ja: {
+playShort: 'Google Play', f1: 'か所の家とサーバールーム', f2: '匹までのペット', f3: '個の実績', f4: '言語に対応',
+bandH: 'あなたのAIは家賃を払えますか？', followSub: 'ビルド情報、短い動画、ご意見の場。普段お使いの場所でどうぞ。',
 navGame: 'ゲーム', navScreens: 'ゲーム画面', navStudio: 'スタジオ', company: '会社情報',
 tag: 'Android オープンテスト · ビルド15',
 lead: 'PCを組み立て、AIモデルを動かして会社を大きくするタイクーンゲームです。中古のPC1台で家賃を稼ぐところから始めて、ワンルームからデータセンターまで成長させます。',
 play: 'Google Playでプレイ', trailer: 'YouTubeでトレーラーを見る',
-note: '無料のオープンテストです。開発中のため、内容は変わることがあります。',
+note: '無料でダウンロードできます。広告とアプリ内課金があります。開発中のため、内容は変わることがあります。',
 screensH: 'ゲーム画面', screensSub: '部屋の模様替えからサーバーラックまで。横にスクロールしてご覧ください。',
 doH: 'こんなことをします',
 p1h: '依頼を受けて家賃を稼ぐ', p1p: '手作業の仕事とPCに任せる仕事を同時に進めます。翻訳などのAI依頼は、ビデオメモリが足りないと動きません。',
@@ -233,11 +318,13 @@ policies: 'Local LLM Tycoon の規約', privacy: 'プライバシーポリシー
 shots: ['夢のPCを自分の部屋に', '猫のごはん代がない。ケモノの依頼を受けよう', '自分のAIモデルを学習させて公開', 'BTC、XMR、GPUの価格は眠らない', 'ミニPCをつないでクラスターに', 'サーバーラックも自分で組む', '自分で直してお金を稼ぐ', 'ワンルームからデータセンターへ', '1台のサーバーにGPUを8枚']
 },
 'zh-TW': {
+playShort: 'Google Play', f1: '個住家與機房', f2: '隻寵物（最多）', f3: '項成就', f4: '種語言',
+bandH: '你的 AI 付得起房租嗎？', followSub: '版本消息、短片與意見交流，選你平常用的平台。',
 navGame: '遊戲', navScreens: '遊戲畫面', navStudio: '工作室', company: '公司資訊',
 tag: 'Android 公開測試 · Build 15',
 lead: '一款組裝電腦、運行 AI 模型並經營公司的大亨遊戲。從用一台二手電腦賺房租開始，一路從套房發展到資料中心。',
 play: '在 Google Play 上遊玩', trailer: '在 YouTube 觀看預告片',
-note: '免費公開測試。遊戲仍在開發中，內容可能會變動。',
+note: '免費下載，含廣告與應用程式內購買。遊戲仍在開發中，內容可能會變動。',
 screensH: '遊戲畫面', screensSub: '從佈置房間到裝滿伺服器機櫃，向旁邊滑動看更多。',
 doH: '你會做這些事',
 p1h: '接案賺房租', p1p: '一邊親手處理工作，一邊讓電腦跑另一件。翻譯之類的 AI 案件需要足夠的顯示記憶體才能執行。',
@@ -253,11 +340,13 @@ policies: 'Local LLM Tycoon 條款', privacy: '隱私權政策', terms: '服務�
 shots: ['把夢想中的電腦放進房間', '貓沒飯吃了，接下獸控案件吧', '訓練並發布自己的 AI', 'BTC、XMR、GPU 價格從不休息', '把迷你電腦串成叢集', '打造自己的伺服器機櫃', '自己動手修，順便賺錢', '從套房到資料中心', '一台伺服器八張 GPU']
 },
 de: {
+playShort: 'Google Play', f1: 'Wohnungen und Serverräume', f2: 'Haustiere maximal', f3: 'Erfolge', f4: 'Sprachen',
+bandH: 'Kann deine KI die Miete zahlen?', followSub: 'Build-Notizen, Clips und Feedback. Wähle den Ort, den du ohnehin nutzt.',
 navGame: 'Spiel', navScreens: 'Screenshots', navStudio: 'Studio', company: 'Unternehmen',
 tag: 'Offener Android-Test · Build 15',
 lead: 'Ein Tycoon-Spiel, in dem du PCs baust und KI-Modelle betreibst. Du verdienst zuerst mit einem gebrauchten Rechner die Miete und wächst dann vom Einzimmerapartment zum Rechenzentrum.',
 play: 'Bei Google Play spielen', trailer: 'Trailer auf YouTube ansehen',
-note: 'Kostenloser offener Test. Das Spiel ist noch in Entwicklung, Inhalte können sich ändern.',
+note: 'Kostenloser Download, mit Werbung und In-App-Käufen. Das Spiel ist noch in Entwicklung, Inhalte können sich ändern.',
 screensH: 'Im Spiel', screensSub: 'Vom Einrichten deines Zimmers bis zum vollen Server-Rack. Scrolle zur Seite, um mehr zu sehen.',
 doH: 'Das machst du',
 p1h: 'Aufträge annehmen, Miete zahlen', p1p: 'Erledige einen Auftrag von Hand, während dein PC einen anderen abarbeitet. KI-Aufträge wie Übersetzungen laufen nur mit genug Grafikspeicher.',
@@ -273,11 +362,13 @@ policies: 'Richtlinien für Local LLM Tycoon', privacy: 'Datenschutzerklärung',
 shots: ['Dein Traum-PC in deinem Zimmer', 'Die Katze hat Hunger. Nimm den Furry-Auftrag an', 'Eigene KI trainieren und veröffentlichen', 'BTC, XMR, GPUs: Die Preise schlafen nie', 'Mini-PCs zu einem Cluster verbinden', 'Dein eigenes Server-Rack bauen', 'Selbst reparieren und Geld verdienen', 'Vom Einzimmerapartment zum Rechenzentrum', 'Acht GPUs in einem Server']
 },
 fr: {
+playShort: 'Google Play', f1: 'logements et salles de serveurs', f2: 'animaux au maximum', f3: 'succès', f4: 'langues',
+bandH: 'Votre IA peut-elle payer le loyer ?', followSub: 'Notes de version, extraits et retours. Choisissez la plateforme que vous utilisez déjà.',
 navGame: 'Jeu', navScreens: 'Captures', navStudio: 'Studio', company: 'Société',
 tag: 'Test ouvert Android · Build 15',
 lead: "Un jeu de gestion où vous montez des PC et faites tourner des modèles d'IA. Commencez par payer le loyer avec un ordinateur d'occasion, puis passez du studio au centre de données.",
 play: 'Jouer sur Google Play', trailer: 'Voir la bande-annonce sur YouTube',
-note: 'Test ouvert gratuit. Le jeu est encore en développement et peut changer.',
+note: 'Téléchargement gratuit, avec publicités et achats intégrés. Le jeu est encore en développement et peut changer.',
 screensH: 'Dans le jeu', screensSub: 'De la décoration de votre chambre aux baies de serveurs. Faites défiler sur le côté pour en voir plus.',
 doH: 'Ce que vous faites',
 p1h: 'Accepter des missions pour payer le loyer', p1p: "Faites une mission à la main pendant que votre PC en traite une autre. Les missions d'IA comme la traduction ne tournent que si vous avez assez de mémoire vidéo.",
@@ -293,11 +384,13 @@ policies: 'Règles de Local LLM Tycoon', privacy: 'Politique de confidentialité
 shots: ['Le PC de vos rêves dans votre chambre', 'Le chat a faim. Acceptez la mission furry', 'Entraînez et publiez votre propre IA', 'BTC, XMR, GPU : les prix ne dorment jamais', 'Reliez des mini PC en un cluster', 'Montez votre propre baie de serveurs', 'Réparez vous-même et soyez payé', "D'une pièce au centre de données", 'Huit GPU dans un seul serveur']
 },
 es: {
+playShort: 'Google Play', f1: 'casas y salas de servidores', f2: 'mascotas como máximo', f3: 'logros', f4: 'idiomas',
+bandH: '¿Puede tu IA pagar el alquiler?', followSub: 'Notas de versión, clips y comentarios. Elige el sitio que ya usas.',
 navGame: 'Juego', navScreens: 'Capturas', navStudio: 'Estudio', company: 'Empresa',
 tag: 'Prueba abierta en Android · Build 15',
 lead: 'Un juego de gestión en el que montas PC y ejecutas modelos de IA. Empieza pagando el alquiler con un ordenador de segunda mano y crece de una habitación a un centro de datos.',
 play: 'Jugar en Google Play', trailer: 'Ver el tráiler en YouTube',
-note: 'Prueba abierta gratuita. El juego sigue en desarrollo y puede cambiar.',
+note: 'Descarga gratuita, con anuncios y compras en la app. El juego sigue en desarrollo y puede cambiar.',
 screensH: 'Dentro del juego', screensSub: 'Desde decorar tu habitación hasta llenar racks de servidores. Desliza hacia un lado para ver más.',
 doH: 'Lo que haces',
 p1h: 'Acepta encargos para pagar el alquiler', p1p: 'Haz un encargo a mano mientras tu PC procesa otro. Los encargos de IA, como la traducción, solo funcionan si tienes suficiente memoria de vídeo.',
@@ -333,12 +426,25 @@ const step = d => shots.scrollBy({ left: d * (imgs[0].offsetWidth + 16) * 2, beh
 document.getElementById('prev').onclick = () => step(-1);
 document.getElementById('next').onclick = () => step(1);
 
+// Screenshot viewer.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+let at = 0;
+const show = n => { at = (n + imgs.length) % imgs.length; lbImg.src = imgs[at].src; lbImg.alt = imgs[at].alt; };
+imgs.forEach((img, n) => img.onclick = () => { show(n); lb.showModal(); });
+document.getElementById('lbPrev').onclick = () => show(at - 1);
+document.getElementById('lbNext').onclick = () => show(at + 1);
+document.getElementById('lbClose').onclick = () => lb.close();
+lb.onclick = e => { if (e.target === lb) lb.close(); };
+lb.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+
+const plays = document.querySelectorAll('[data-play]');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const set = lang => {
   const t = T[lang] || {}, names = t.shots || EN_SHOTS, dir = 'assets/llm/' + lang + '/';
   document.documentElement.lang = lang;
   sel.value = lang;
   items.forEach(e => e.textContent = t[e.dataset.i] || e.dataset.en);
+  plays.forEach(a => a.href = 'https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon&hl=' + lang);
   imgs.forEach((img, n) => { img.src = dir + '0' + (n + 1) + '.webp'; img.alt = names[n]; });
   const video = EN_VIDEO.includes(lang);
   trailer.hidden = short.hidden = !video;
@@ -368,6 +474,10 @@ if (!calm && 'IntersectionObserver' in window) {
     if (e.isIntersecting && !e.target.hidden) e.target.play().catch(() => {}); else e.target.pause();
   }), { threshold: .5 });
   [trailer, short].forEach(v => io.observe(v));
+  // Sections fade in as they come on screen.
+  document.documentElement.classList.add('js');
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.reveal').forEach(e => ro.observe(e));
 }
 set(pick());
 }
