@@ -20,8 +20,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <style>
-@font-face { font-family: "Galmuri11"; src: url(assets/fonts/galmuri11-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Cubic11"; src: url(assets/fonts/cubic11.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Galmuri11"; src: url(assets/fonts/galmuri11-bold.woff2?v=2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cubic11"; src: url(assets/fonts/cubic11.woff2?v=2) format("woff2"); font-display: swap; }
 :root { --px: "Galmuri11", system-ui, "Malgun Gothic", sans-serif; color-scheme: dark; --bg: #120e0c; --panel: #1b1512; --ink: #f6eee3; --soft: #b7ab9c; --line: #34291f; --accent: #f5a623; --teal: #5fe3c4; }
 :lang(ja), :lang(zh-TW) { --px: "Cubic11", system-ui, "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
 * { box-sizing: border-box; min-width: 0; }
@@ -91,6 +91,17 @@ h2 em { font-style: normal; color: var(--accent); }
 .points h3 { font-family: var(--px); font-size: 18px; line-height: 1.4; }
 .points p { margin-top: 4px; color: var(--soft); }
 
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.tabs button { font: inherit; font-family: var(--px); font-size: 16px; line-height: 1.3; min-height: 46px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--soft); cursor: pointer; }
+.tabs button:hover { border-color: var(--soft); color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1a1206; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: 26px; }
+.feature[hidden] { display: none; }
+.feature h3 { font-family: var(--px); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; }
+.feature p { margin-top: 12px; color: var(--soft); }
+.sub.more { margin: 48px 0 20px; }
+#build16 h2 { margin-top: 14px; }
+
 .studio .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
 .card img { width: 100%; height: auto; }
@@ -130,7 +141,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 
 @media (max-width: 980px) { nav { display: none; } }
 @media (max-width: 860px) {
-  .hero .wrap, .studio .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .studio .wrap, .feature { grid-template-columns: minmax(0, 1fr); }
   .hero .frame { order: -1; }
   .about .wrap { grid-template-columns: minmax(0, 1fr); }
   .social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -142,6 +153,8 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
   .play .wrap { grid-template-columns: minmax(0, 1fr); }
   .phone { max-width: 280px; margin: 0 auto; }
   .arrow { display: none; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs button { padding: 10px 8px; }
   .cta .btn { flex: 1 1 100%; }
   dialog img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); }
   dialog[open] { flex-wrap: wrap; align-content: center; }
@@ -154,7 +167,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><img src="assets/logo.webp" width="40" height="40" alt=""><span>One More Box</span></a>
-<nav aria-label="Main"><a href="#game" data-i="navGame">Game</a><a href="#screens" data-i="navScreens">Screens</a><a href="#studio" data-i="navStudio">Studio</a><a href="#about" data-i="company">Company</a></nav>
+<nav aria-label="Main"><a href="#game" data-i="navGame">Game</a><a href="#screens" data-i="navScreens">Screens</a><a href="#build16">Build 16</a><a href="#studio" data-i="navStudio">Studio</a><a href="#about" data-i="company">Company</a></nav>
 <select id="lang" aria-label="Language">
 <option value="en">English</option>
 <option value="ko">한국어</option>
@@ -170,7 +183,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 
 <section class="hero" id="game"><div class="wrap">
 <div>
-<span class="tag" data-i="tag">Android Open Test · Build 15</span>
+<span class="tag" data-i="tag">Android Open Test · Build 16</span>
 <h1><img src="assets/llm/title.webp" width="996" height="148" alt="Local LLM Tycoon"></h1>
 <p class="lead" data-i="lead">A tycoon game about building PCs and running AI models. Start by making rent with one secondhand computer, then grow from one room to a data center.</p>
 <div class="cta">
@@ -179,8 +192,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </div>
 </div>
 <div class="frame">
-<video id="trailer" src="assets/llm/trailer.mp4" poster="assets/llm/trailer.webp" width="1600" height="900" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon gameplay trailer"></video>
-<img id="banner" width="1200" height="675" alt="Local LLM Tycoon" hidden>
+<video id="trailer" data-v="trailer" width="1600" height="900" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon gameplay trailer"></video>
 </div>
 </div></section>
 
@@ -202,8 +214,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 
 <section class="block play reveal"><div class="wrap">
 <div class="phone">
-<video id="short" src="assets/llm/short.mp4" poster="assets/llm/short.webp" width="900" height="1600" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon short gameplay video"></video>
-<img id="still" width="720" height="1280" alt="" loading="lazy" hidden>
+<video id="short" data-v="short" width="900" height="1600" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon short gameplay video"></video>
 </div>
 <div>
 <h2 data-i="doH">What you do</h2>
@@ -221,6 +232,37 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </div>
 </div></section>
 
+<section class="block reveal" id="build16"><div class="wrap">
+<span class="tag" data-i="b16Tag">New in Build 16</span>
+<h2 data-i="b16H">Now your AI goes out into the world</h2>
+<p class="sub" data-i="b16Sub">Build 16 adds four things to do with the models you train. Pick one to watch.</p>
+<div class="tabs" role="tablist" aria-label="Build 16">
+<button type="button" role="tab" id="t-hackathon" aria-controls="f-hackathon" aria-selected="true" data-f="hackathon" data-i="fHackT">Hackathon</button>
+<button type="button" role="tab" id="t-prism" aria-controls="f-prism" aria-selected="false" data-f="prism" data-i="fPrismT">Open Prism</button>
+<button type="button" role="tab" id="t-hub" aria-controls="f-hub" aria-selected="false" data-f="hub" data-i="fHubT">Model Hub</button>
+<button type="button" role="tab" id="t-creator" aria-controls="f-creator" aria-selected="false" data-f="creator" data-i="fCreT">AI Creator</button>
+</div>
+<div class="feature" id="f-hackathon" role="tabpanel" aria-labelledby="t-hackathon">
+<div class="frame"><video data-v="hackathon" width="1280" height="720" playsinline controls preload="none"></video></div>
+<div><h3 data-i="fHackH">Take your model to a hackathon</h3><p data-i="fHackP">You get six hours. Split them between the model, the demo and testing, and bring teammates who each take a share of the prize. When the venue Wi-Fi drops or you hit the API limit, you decide what to do next. Only the top teams reach the finals.</p></div>
+</div>
+<div class="feature" id="f-prism" role="tabpanel" aria-labelledby="t-prism" hidden>
+<div class="frame"><video data-v="prism" width="1280" height="720" playsinline controls preload="none"></video></div>
+<div><h3 data-i="fPrismH">One public model, built by every player</h3><p data-i="fPrismP">Every week all players work towards one goal. Sort data early in the week, lend your GPUs midweek and run the evaluation on Sunday. How far the world gets decides whether a 12B or a 40B model comes out, and contributors get it first.</p></div>
+</div>
+<div class="feature" id="f-hub" role="tabpanel" aria-labelledby="t-hub" hidden>
+<div class="frame"><video data-v="hub" width="1280" height="720" playsinline controls preload="none"></video></div>
+<div><h3 data-i="fHubH">Sell your model, or give it away</h3><p data-i="fHubP">Put a model you trained on the hub. Selling earns more at once, and releasing it for free brings three times the downloads. Run the nine benchmarks and publish the scores to earn more, then see if they hold when the community tests them again.</p></div>
+</div>
+<div class="feature" id="f-creator" role="tabpanel" aria-labelledby="t-creator" hidden>
+<div class="frame"><video data-v="creator" width="1280" height="720" playsinline controls preload="none"></video></div>
+<div><h3 data-i="fCreH">Your model runs a channel</h3><p data-i="fCreP">Pick a trending topic and let your model make photos, shorts, song covers and live streams. Followers bring in money every hour. Sponsors pay well, but the wrong deal costs your channel its trust.</p></div>
+</div>
+<p class="sub more" data-i="cardsH">More from Build 16: benchmarks, the hub and your channel. Tap a card to enlarge it.</p>
+</div>
+<div class="shots" id="cards" tabindex="0" role="group" aria-label="Build 16"></div>
+</section>
+
 <section class="block band reveal"><div class="wrap">
 <img src="assets/llm/icon.webp" width="256" height="256" loading="lazy" alt="">
 <h2 data-i="bandH">Can your AI pay the rent?</h2>
@@ -228,21 +270,6 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <p class="note" data-i="note">Free to download, with ads and in-app purchases. Still in development, so things may change.</p>
 </div></section>
 
-<section class="block reveal" id="build16"><div class="wrap">
-<span class="tag" data-i="b16Tag">Build 16 preview · multiplayer</span>
-<h2 data-i="b16H">Not solo only: multiplayer is coming in Build 16</h2>
-<p class="sub" data-i="b16Sub">Build 16 is still in preview and is not on Google Play yet. Build 15 is live now — free, with optional in-app purchases.</p>
-<ul class="points">
-<li><h3 data-i="b16p1h">Open Prism: a weekly global goal</h3><p data-i="b16p1p">Pool your GPU power with players around the world towards a weekly global goal and a 40B public model.</p></li>
-<li><h3 data-i="b16p2h">Hackathon team play</h3><p data-i="b16p2p">Team up for hackathon play instead of building your data center alone.</p></li>
-<li><h3 data-i="b16p3h">Preview first, Play later</h3><p data-i="b16p3p">Build 16 is not on Google Play yet, so for now play the live Build 15: free, with optional in-app purchases.</p></li>
-</ul>
-<div class="cta">
-<a class="btn main" href="https://www.youtube.com/shorts/x5gZO3HHCbc" data-i="b16Short">Watch the Build 16 Short on YouTube</a>
-<a class="btn" href="https://onemorebox.itch.io/local-llm-tycoon" data-i="b16Itch">Local LLM Tycoon on itch.io</a>
-<a class="btn" href="https://discord.gg/jdp7t4ZKFt" data-i="b16Discord">Join the Discord</a>
-</div>
-</div></section>
 <section class="block reveal" id="follow"><div class="wrap">
 <h2 data-i="follow">Follow development</h2>
 <p class="sub" data-i="followSub">Build notes, clips and feedback threads. Pick the place you already use.</p>
@@ -294,7 +321,7 @@ ko: {
 playShort: 'Google Play', f1: '곳의 집과 서버실', f2: '마리까지 반려동물', f3: '개의 업적', f4: '개 언어',
 bandH: 'AI로 월세를 낼 수 있을까요?', followSub: '빌드 소식, 짧은 영상, 의견 나눔. 평소 쓰는 곳에서 만나요.',
 navGame: '게임', navScreens: '게임 화면', navStudio: '스튜디오', company: '회사 정보',
-tag: 'Android 오픈 테스트 · 빌드 15',
+tag: 'Android 오픈 테스트 · 빌드 16',
 lead: '삼촌이 물려준 낡은 PC 한 대와 작은 방에서 시작합니다. 알바로 월세를 막고, 부품을 사 모으고, AI 모델을 돌려서 원룸을 데이터센터까지 키워 가는 타이쿤 게임입니다.',
 play: 'Google Play에서 플레이하기', trailer: 'YouTube에서 트레일러 보기',
 note: '무료로 받을 수 있고, 광고와 인앱 구매가 있습니다. 아직 개발 중이라 내용이 바뀔 수 있어요.',
@@ -306,24 +333,23 @@ p3h: '시세는 쉬지 않습니다', p3p: 'BTC, XMR, GPU 가격이 날마다 �
 p4h: '내 AI 모델도 직접 만듭니다', p4p: 'LoRA로 가볍게 갈지, 전체 파인튜닝을 할지 고르세요. VRAM은 한정돼 있으니 어떤 모델을 올릴지도 정해야 합니다.',
 p5h: '원룸에서 데이터센터까지', p5p: '미니 PC 여러 대를 클러스터로 묶고, 랙에 서버를 채우고, 서버 한 대에 GPU 8개까지 꽂아 보세요.',
 discord: 'Discord에서 의견 남기기',
-b16Tag: '빌드 16 프리뷰 · 멀티플레이어',
-b16H: '혼자만이 아닙니다: 빌드 16에 멀티플레이어가 옵니다',
-b16Sub: '빌드 16은 아직 프리뷰 단계라 Google Play에는 없습니다. 빌드 15는 지금 라이브이며, 무료로 플레이할 수 있고 선택형 인앱 구매가 있습니다.',
-b16p1h: 'Open Prism: 주간 글로벌 목표', b16p1p: '전 세계 플레이어와 GPU 파워를 모아 주간 글로벌 목표와 40B 공개 모델을 향해 함께 나아갑니다.',
-b16p2h: '해커톤 팀 플레이', b16p2p: '혼자 데이터센터를 짓는 대신, 팀을 이뤄 해커톤 플레이를 즐깁니다.',
-b16p3h: '프리뷰 먼저, Play는 나중에', b16p3p: '빌드 16은 아직 Google Play에 없으니, 지금은 라이브인 빌드 15를 플레이하세요. 무료이며 선택형 인앱 구매가 있습니다.',
-b16Short: 'YouTube에서 빌드 16 쇼츠 보기', b16Itch: 'itch.io에서 Local LLM Tycoon 보기', b16Discord: 'Discord 참여하기',
 studioH: '모바일 게임을 만듭니다', studioSub: 'One More Box는 부산에 있는 게임 스튜디오입니다. 안드로이드 게임을 직접 개발하고 배포합니다.',
 delveP: '용사들을 이끌고 지하 던전을 내려가는 방치형 RPG', delveState: '출시 준비 중',
 name: '이름', location: '위치', locationV: '대한민국 부산', email: '이메일',
 policies: 'Local LLM Tycoon 약관', privacy: '개인정보처리방침', terms: '이용약관', del: '계정 삭제', follow: '개발 소식 팔로우',
+b16Tag: '빌드 16에서 새로 생긴 것', b16H: '이제 내 AI가 방 밖으로 나갑니다', b16Sub: '직접 만든 모델로 할 수 있는 일이 네 가지 늘었습니다. 하나씩 눌러서 영상으로 보세요.',
+fHackT: '해커톤', fHackH: '내 모델을 들고 해커톤에 나갑니다', fHackP: '개발 시간은 6시간뿐입니다. 모델, 시연, 테스트에 시간을 어떻게 나눌지 정하고, 상금을 나눠 가질 팀원도 구하세요. 행사장 Wi-Fi가 끊기거나 API 한도에 걸리면 어떻게 할지도 직접 고릅니다. 상위 팀만 결선에 올라갑니다.',
+fPrismT: '오픈 프리즘', fPrismH: '모든 플레이어가 함께 만드는 공개 모델', fPrismP: '매주 모든 플레이어가 하나의 목표에 도전합니다. 주초에는 데이터를 정리하고, 주중에는 GPU를 보태고, 일요일에는 평가를 돌립니다. 전 세계 진행률에 따라 12B 모델이 나올지 40B 모델이 나올지 정해지고, 기여한 사람이 먼저 받습니다.',
+fHubT: '모델 장터', fHubH: '내 모델을 팔까요, 공개할까요?', fHubP: '직접 학습시킨 모델을 장터에 올리세요. 팔면 한 번에 버는 돈이 많고, 무료로 공개하면 다운로드가 3배입니다. 벤치마크 9종 점수를 공개하면 수익이 오르고, 커뮤니티가 같은 시험을 다시 돌려 검증합니다.',
+fCreT: 'AI 인플루언서', fCreH: '내 모델이 채널을 운영합니다', fCreP: '유행하는 주제를 고르고 사진, 숏폼, 노래 커버, 라이브 방송을 내 모델에게 맡기세요. 팔로워가 늘면 시간마다 수입이 들어옵니다. 협찬금은 크지만 잘못 받으면 채널 신뢰도가 떨어집니다.',
+cardsH: '빌드 16 화면 더 보기: 벤치마크, 장터, 채널. 누르면 크게 볼 수 있습니다.',
 shots: ['꿈의 PC를 내 방에', '고양이 밥값이 없다. 퍼리 의뢰라도 받자', '내 AI 모델을 직접 출시', 'BTC, XMR, GPU 가격은 잠들지 않는다', '미니 PC를 묶어 클러스터로', '서버 랙도 내 마음대로', '직접 고치고 돈 벌기', '원룸에서 데이터센터까지', '서버 한 대에 GPU 8개']
 },
 ja: {
 playShort: 'Google Play', f1: 'か所の家とサーバールーム', f2: '匹までのペット', f3: '個の実績', f4: '言語に対応',
 bandH: 'あなたのAIは家賃を払えますか？', followSub: 'ビルド情報、短い動画、ご意見の場。普段お使いの場所でどうぞ。',
 navGame: 'ゲーム', navScreens: 'ゲーム画面', navStudio: 'スタジオ', company: '会社情報',
-tag: 'Android オープンテスト · ビルド15',
+tag: 'Android オープンテスト · ビルド16',
 lead: 'PCを組み立て、AIモデルを動かして会社を大きくするタイクーンゲームです。中古のPC1台で家賃を稼ぐところから始めて、ワンルームからデータセンターまで成長させます。',
 play: 'Google Playでプレイ', trailer: 'YouTubeでトレーラーを見る',
 note: '無料でダウンロードできます。広告とアプリ内課金があります。開発中のため、内容は変わることがあります。',
@@ -339,13 +365,19 @@ studioH: 'モバイルゲームを作っています', studioSub: 'One More Box�
 delveP: '勇者たちを率いて地下ダンジョンを降りていく放置系RPG', delveState: '開発中',
 name: '名前', location: '所在地', locationV: '大韓民国 釜山', email: 'メール',
 policies: 'Local LLM Tycoon の規約', privacy: 'プライバシーポリシー', terms: '利用規約', del: 'アカウント削除', follow: '開発の最新情報',
+b16Tag: 'ビルド16の新要素', b16H: '自分のAIが部屋の外へ', b16Sub: '自分で作ったモデルでできることが4つ増えました。ひとつ選んで動画でご覧ください。',
+fHackT: 'ハッカソン', fHackH: '自分のモデルでハッカソンに出場', fHackP: '開発時間は6時間だけ。モデル、デモ、テストに時間をどう配分するか決め、賞金を分け合うチームメイトも集めましょう。会場のWi-Fiが切れたりAPIの上限に達したりしたら、どうするかも自分で選びます。決勝に進めるのは上位チームだけです。',
+fPrismT: 'オープンプリズム', fPrismH: '全プレイヤーで作る公開モデル', fPrismP: '毎週、全プレイヤーがひとつの目標に挑みます。週の前半はデータ整理、中盤はGPUの提供、日曜日は評価です。世界全体の進み具合で12Bモデルになるか40Bモデルになるかが決まり、貢献した人から先に受け取れます。',
+fHubT: 'モデルハブ', fHubH: 'モデルを売るか、無料で公開するか', fHubP: '自分で学習させたモデルをハブに出しましょう。販売すれば一度に稼げる額が大きく、無料公開ならダウンロード数が3倍になります。9種類のベンチマークの点数を公開すると収益が上がり、コミュニティが同じテストでもう一度検証します。',
+fCreT: 'AIインフルエンサー', fCreH: '自分のモデルがチャンネルを運営', fCreP: '流行りのテーマを選び、写真、ショート動画、歌のカバー、ライブ配信をモデルに任せましょう。フォロワーが増えると毎時間収入が入ります。案件の報酬は大きいですが、選び方を誤るとチャンネルの信頼度が下がります。',
+cardsH: 'ビルド16の画面をもっと見る:ベンチマーク、ハブ、チャンネル。タップで拡大できます。',
 shots: ['夢のPCを自分の部屋に', '猫のごはん代がない。ケモノの依頼を受けよう', '自分のAIモデルを学習させて公開', 'BTC、XMR、GPUの価格は眠らない', 'ミニPCをつないでクラスターに', 'サーバーラックも自分で組む', '自分で直してお金を稼ぐ', 'ワンルームからデータセンターへ', '1台のサーバーにGPUを8枚']
 },
 'zh-TW': {
 playShort: 'Google Play', f1: '個住家與機房', f2: '隻寵物（最多）', f3: '項成就', f4: '種語言',
 bandH: '你的 AI 付得起房租嗎？', followSub: '版本消息、短片與意見交流，選你平常用的平台。',
 navGame: '遊戲', navScreens: '遊戲畫面', navStudio: '工作室', company: '公司資訊',
-tag: 'Android 公開測試 · Build 15',
+tag: 'Android 公開測試 · Build 16',
 lead: '一款組裝電腦、運行 AI 模型並經營公司的大亨遊戲。從用一台二手電腦賺房租開始，一路從套房發展到資料中心。',
 play: '在 Google Play 上遊玩', trailer: '在 YouTube 觀看預告片',
 note: '免費下載，含廣告與應用程式內購買。遊戲仍在開發中，內容可能會變動。',
@@ -361,13 +393,19 @@ studioH: '我們製作手機遊戲', studioSub: 'One More Box 是位於韓國釜
 delveP: '帶領勇者們深入地下城的放置型 RPG', delveState: '開發中',
 name: '名稱', location: '所在地', locationV: '大韓民國 釜山', email: '電子郵件',
 policies: 'Local LLM Tycoon 條款', privacy: '隱私權政策', terms: '服務條款', del: '刪除帳號', follow: '追蹤開發消息',
+b16Tag: 'Build 16 新內容', b16H: '你的 AI 要走出房間了', b16Sub: '自己做的模型多了四種用法。選一個，看影片了解。',
+fHackT: '黑客松', fHackH: '帶著自己的模型參加黑客松', fHackP: '開發時間只有 6 小時。決定模型、展示和測試各用多少時間，再找隊友一起分獎金。會場 Wi-Fi 斷線或撞到 API 上限時，要怎麼處理也由你決定。只有排名前面的隊伍能進決賽。',
+fPrismT: 'Open Prism', fPrismH: '所有玩家一起打造的公開模型', fPrismP: '每週所有玩家一起挑戰同一個目標。週初整理資料，週間貢獻 GPU，週日進行評測。全世界的進度會決定推出 12B 還是 40B 模型，有貢獻的人可以先拿到。',
+fHubT: '模型市集', fHubH: '模型要賣，還是免費公開？', fHubP: '把自己訓練的模型放上市集。販售一次賺得比較多，免費公開則有 3 倍下載量。公開 9 項基準測試的分數可以提高收益，之後社群會用同樣的測試再驗證一次。',
+fCreT: 'AI 網紅', fCreH: '讓你的模型經營頻道', fCreP: '挑一個正在流行的主題，把照片、短影音、翻唱和直播交給你的模型。粉絲變多，每小時都有收入。業配酬勞很高，但接錯了會讓頻道的信任度下降。',
+cardsH: '更多 Build 16 畫面：基準測試、市集和頻道。點一下可以放大。',
 shots: ['把夢想中的電腦放進房間', '貓沒飯吃了，接下獸控案件吧', '訓練並發布自己的 AI', 'BTC、XMR、GPU 價格從不休息', '把迷你電腦串成叢集', '打造自己的伺服器機櫃', '自己動手修，順便賺錢', '從套房到資料中心', '一台伺服器八張 GPU']
 },
 de: {
 playShort: 'Google Play', f1: 'Wohnungen und Serverräume', f2: 'Haustiere maximal', f3: 'Erfolge', f4: 'Sprachen',
 bandH: 'Kann deine KI die Miete zahlen?', followSub: 'Build-Notizen, Clips und Feedback. Wähle den Ort, den du ohnehin nutzt.',
 navGame: 'Spiel', navScreens: 'Screenshots', navStudio: 'Studio', company: 'Unternehmen',
-tag: 'Offener Android-Test · Build 15',
+tag: 'Offener Android-Test · Build 16',
 lead: 'Ein Tycoon-Spiel, in dem du PCs baust und KI-Modelle betreibst. Du verdienst zuerst mit einem gebrauchten Rechner die Miete und wächst dann vom Einzimmerapartment zum Rechenzentrum.',
 play: 'Bei Google Play spielen', trailer: 'Trailer auf YouTube ansehen',
 note: 'Kostenloser Download, mit Werbung und In-App-Käufen. Das Spiel ist noch in Entwicklung, Inhalte können sich ändern.',
@@ -383,13 +421,19 @@ studioH: 'Wir machen Mobile Games', studioSub: 'One More Box ist ein Spielestudi
 delveP: 'Ein Idle-RPG, in dem du eine Heldengruppe in einen Dungeon hinabführst', delveState: 'In Entwicklung',
 name: 'Name', location: 'Standort', locationV: 'Busan, Republik Korea', email: 'E-Mail',
 policies: 'Richtlinien für Local LLM Tycoon', privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', del: 'Konto löschen', follow: 'Entwicklung verfolgen',
+b16Tag: 'Neu in Build 16', b16H: 'Jetzt geht deine KI vor die Tür', b16Sub: 'Mit deinen eigenen Modellen kannst du vier neue Dinge tun. Wähle eins aus und sieh es dir im Video an.',
+fHackT: 'Hackathon', fHackH: 'Mit deinem Modell zum Hackathon', fHackP: 'Du hast sechs Stunden. Teile sie zwischen Modell, Demo und Tests auf und hol dir Teammitglieder, die einen Teil des Preisgelds bekommen. Fällt das WLAN aus oder ist das API-Limit erreicht, entscheidest du, wie es weitergeht. Nur die besten Teams kommen ins Finale.',
+fPrismT: 'Open Prism', fPrismH: 'Ein öffentliches Modell von allen Spielern', fPrismP: 'Jede Woche arbeiten alle Spieler an einem gemeinsamen Ziel. Am Wochenanfang sortierst du Daten, zur Wochenmitte leihst du deine GPUs und am Sonntag läuft die Auswertung. Der weltweite Fortschritt entscheidet, ob ein 12B- oder ein 40B-Modell erscheint, und wer mitgeholfen hat, bekommt es zuerst.',
+fHubT: 'Modell-Hub', fHubH: 'Modell verkaufen oder verschenken?', fHubP: 'Stell ein selbst trainiertes Modell in den Hub. Der Verkauf bringt auf einmal mehr Geld, die kostenlose Freigabe dreimal so viele Downloads. Veröffentliche die Ergebnisse der neun Benchmarks, um mehr zu verdienen. Danach prüft die Community sie mit denselben Tests noch einmal.',
+fCreT: 'KI-Influencer', fCreH: 'Dein Modell führt einen Kanal', fCreP: 'Wähle ein Trendthema und überlass deinem Modell Fotos, Kurzvideos, Song-Cover und Livestreams. Follower bringen jede Stunde Geld. Sponsoren zahlen gut, aber der falsche Deal kostet deinen Kanal Vertrauen.',
+cardsH: 'Mehr aus Build 16: Benchmarks, Hub und Kanal. Tippe auf eine Karte, um sie zu vergrößern.',
 shots: ['Dein Traum-PC in deinem Zimmer', 'Die Katze hat Hunger. Nimm den Furry-Auftrag an', 'Eigene KI trainieren und veröffentlichen', 'BTC, XMR, GPUs: Die Preise schlafen nie', 'Mini-PCs zu einem Cluster verbinden', 'Dein eigenes Server-Rack bauen', 'Selbst reparieren und Geld verdienen', 'Vom Einzimmerapartment zum Rechenzentrum', 'Acht GPUs in einem Server']
 },
 fr: {
 playShort: 'Google Play', f1: 'logements et salles de serveurs', f2: 'animaux au maximum', f3: 'succès', f4: 'langues',
 bandH: 'Votre IA peut-elle payer le loyer ?', followSub: 'Notes de version, extraits et retours. Choisissez la plateforme que vous utilisez déjà.',
 navGame: 'Jeu', navScreens: 'Captures', navStudio: 'Studio', company: 'Société',
-tag: 'Test ouvert Android · Build 15',
+tag: 'Test ouvert Android · Build 16',
 lead: "Un jeu de gestion où vous montez des PC et faites tourner des modèles d'IA. Commencez par payer le loyer avec un ordinateur d'occasion, puis passez du studio au centre de données.",
 play: 'Jouer sur Google Play', trailer: 'Voir la bande-annonce sur YouTube',
 note: 'Téléchargement gratuit, avec publicités et achats intégrés. Le jeu est encore en développement et peut changer.',
@@ -405,13 +449,19 @@ studioH: 'Nous créons des jeux mobiles', studioSub: 'One More Box est un studio
 delveP: "Un RPG idle où vous menez un groupe de héros au fond d'un donjon", delveState: 'En développement',
 name: 'Nom', location: 'Lieu', locationV: 'Busan, République de Corée', email: 'E-mail',
 policies: 'Règles de Local LLM Tycoon', privacy: 'Politique de confidentialité', terms: "Conditions d'utilisation", del: 'Supprimer votre compte', follow: 'Suivre le développement',
+b16Tag: 'Nouveau dans le Build 16', b16H: 'Votre IA sort enfin de la chambre', b16Sub: 'Vos modèles ont quatre nouveaux usages. Choisissez-en un et regardez la vidéo.',
+fHackT: 'Hackathon', fHackH: 'Emmenez votre modèle au hackathon', fHackP: 'Vous avez six heures. Répartissez-les entre le modèle, la démo et les tests, et recrutez des coéquipiers qui toucheront une part du prix. Si le Wi-Fi tombe ou si la limite de l’API est atteinte, c’est vous qui décidez de la suite. Seules les meilleures équipes vont en finale.',
+fPrismT: 'Open Prism', fPrismH: 'Un modèle public créé par tous les joueurs', fPrismP: 'Chaque semaine, tous les joueurs visent le même objectif. Triez des données en début de semaine, prêtez vos GPU en milieu de semaine et lancez l’évaluation le dimanche. La progression mondiale décide si un modèle 12B ou 40B est publié, et les contributeurs le reçoivent en premier.',
+fHubT: 'Hub de modèles', fHubH: 'Vendre votre modèle ou l’offrir ?', fHubP: 'Mettez sur le hub un modèle que vous avez entraîné. La vente rapporte plus d’un coup, la publication gratuite triple les téléchargements. Publiez les scores des neuf benchmarks pour gagner plus, puis la communauté les vérifie avec les mêmes tests.',
+fCreT: 'Influenceur IA', fCreH: 'Votre modèle tient une chaîne', fCreP: 'Choisissez un sujet tendance et confiez à votre modèle les photos, les vidéos courtes, les reprises de chansons et les lives. Les abonnés rapportent de l’argent chaque heure. Les sponsors paient bien, mais un mauvais contrat fait baisser la confiance envers votre chaîne.',
+cardsH: 'D’autres écrans du Build 16 : benchmarks, hub et chaîne. Touchez une carte pour l’agrandir.',
 shots: ['Le PC de vos rêves dans votre chambre', 'Le chat a faim. Acceptez la mission furry', 'Entraînez et publiez votre propre IA', 'BTC, XMR, GPU : les prix ne dorment jamais', 'Reliez des mini PC en un cluster', 'Montez votre propre baie de serveurs', 'Réparez vous-même et soyez payé', "D'une pièce au centre de données", 'Huit GPU dans un seul serveur']
 },
 es: {
 playShort: 'Google Play', f1: 'casas y salas de servidores', f2: 'mascotas como máximo', f3: 'logros', f4: 'idiomas',
 bandH: '¿Puede tu IA pagar el alquiler?', followSub: 'Notas de versión, clips y comentarios. Elige el sitio que ya usas.',
 navGame: 'Juego', navScreens: 'Capturas', navStudio: 'Estudio', company: 'Empresa',
-tag: 'Prueba abierta en Android · Build 15',
+tag: 'Prueba abierta en Android · Build 16',
 lead: 'Un juego de gestión en el que montas PC y ejecutas modelos de IA. Empieza pagando el alquiler con un ordenador de segunda mano y crece de una habitación a un centro de datos.',
 play: 'Jugar en Google Play', trailer: 'Ver el tráiler en YouTube',
 note: 'Descarga gratuita, con anuncios y compras en la app. El juego sigue en desarrollo y puede cambiar.',
@@ -427,16 +477,22 @@ studioH: 'Hacemos juegos para móviles', studioSub: 'One More Box es un estudio 
 delveP: 'Un RPG idle en el que guías a un grupo de héroes por una mazmorra', delveState: 'En desarrollo',
 name: 'Nombre', location: 'Ubicación', locationV: 'Busan, República de Corea', email: 'Correo',
 policies: 'Políticas de Local LLM Tycoon', privacy: 'Política de privacidad', terms: 'Términos del servicio', del: 'Eliminar tu cuenta', follow: 'Sigue el desarrollo',
+b16Tag: 'Novedades del Build 16', b16H: 'Ahora tu IA sale de la habitación', b16Sub: 'Tus modelos tienen cuatro usos nuevos. Elige uno y míralo en vídeo.',
+fHackT: 'Hackatón', fHackH: 'Lleva tu modelo a un hackatón', fHackP: 'Tienes seis horas. Repártelas entre el modelo, la demo y las pruebas, y busca compañeros de equipo que se llevarán una parte del premio. Si se cae el wifi o llegas al límite de la API, tú decides qué hacer. Solo los mejores equipos pasan a la final.',
+fPrismT: 'Open Prism', fPrismH: 'Un modelo público hecho entre todos los jugadores', fPrismP: 'Cada semana todos los jugadores van a por un mismo objetivo. Ordena datos al principio de la semana, presta tus GPU a mitad de semana y lanza la evaluación el domingo. El progreso mundial decide si sale un modelo 12B o uno 40B, y quienes aportan lo reciben primero.',
+fHubT: 'Hub de modelos', fHubH: '¿Vender tu modelo o regalarlo?', fHubP: 'Sube al hub un modelo que hayas entrenado. Venderlo da más dinero de una vez y publicarlo gratis triplica las descargas. Publica las puntuaciones de los nueve benchmarks para ganar más; después la comunidad las comprueba con las mismas pruebas.',
+fCreT: 'Influencer de IA', fCreH: 'Tu modelo lleva un canal', fCreP: 'Elige un tema de moda y deja que tu modelo haga fotos, vídeos cortos, versiones de canciones y directos. Los seguidores dan dinero cada hora. Los patrocinios pagan bien, pero un mal acuerdo le quita confianza a tu canal.',
+cardsH: 'Más pantallas del Build 16: benchmarks, hub y canal. Toca una tarjeta para ampliarla.',
 shots: ['El PC de tus sueños en tu habitación', 'El gato tiene hambre. Acepta el encargo furry', 'Entrena y publica tu propia IA', 'BTC, XMR, GPU: los precios nunca duermen', 'Une mini PC en un clúster', 'Monta tu propio rack de servidores', 'Arréglalo tú mismo y cobra', 'De una habitación a un centro de datos', 'Ocho GPU en un solo servidor']
 }
 };
 const EN_SHOTS = ['Your dream PC in your room', 'The cat is hungry. Take the furry gig', 'Train and release your own AI', 'BTC, XMR, GPUs: prices never sleep', 'Link mini PCs into one cluster', 'Build your own server rack', 'Fix it yourself, get paid', 'From one room to a data center', 'Eight GPUs in one server'];
-// Languages whose page shows the English videos. Korean has no Korean video yet, so it shows Korean stills instead.
-const EN_VIDEO = ['en', 'ja', 'zh-TW', 'de', 'fr', 'es'];
+const EN_CARDS = ['Where does my AI rank?', 'Expected income before and after publishing scores', 'Sell the model or release it for free', 'The community tests the scores again', 'Income from downloads', 'A sponsorship offer and its cost in trust', 'Picking the next video', 'Hourly income from models and the channel'];
+const KO_CARDS = ['내가 만든 AI는 몇 위일까?', '점수 공개 전후의 예상 수익', '내 모델을 팔까, 공개할까?', '커뮤니티가 점수를 다시 검증', '다운로드로 버는 수익', '협찬금과 신뢰도', '내 AI가 쓰는 다음 영상', '모델과 채널로 버는 시간당 수입'];
 
 const sel = document.getElementById('lang'), items = document.querySelectorAll('[data-i]');
 const trailer = document.getElementById('trailer'), short = document.getElementById('short');
-const banner = document.getElementById('banner'), still = document.getElementById('still');
+const vids = document.querySelectorAll('video[data-v]');
 items.forEach(e => e.dataset.en = e.textContent);
 
 const shots = document.getElementById('shots');
@@ -446,15 +502,32 @@ const imgs = EN_SHOTS.map(() => {
   shots.append(i);
   return i;
 });
+const cardBox = document.getElementById('cards');
+const cards = EN_CARDS.map(() => {
+  const i = new Image(720, 1280);
+  i.loading = 'lazy'; i.decoding = 'async';
+  cardBox.append(i);
+  return i;
+});
 const step = d => shots.scrollBy({ left: d * (imgs[0].offsetWidth + 16) * 2, behavior: 'smooth' });
 document.getElementById('prev').onclick = () => step(-1);
 document.getElementById('next').onclick = () => step(1);
 
 // Screenshot viewer.
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
-let at = 0;
-const show = n => { at = (n + imgs.length) % imgs.length; lbImg.src = imgs[at].src; lbImg.alt = imgs[at].alt; };
-imgs.forEach((img, n) => img.onclick = () => { show(n); lb.showModal(); });
+let at = 0, group = imgs;
+const show = n => { at = (n + group.length) % group.length; lbImg.src = group[at].src; lbImg.alt = group[at].alt; };
+[imgs, cards].forEach(list => list.forEach((img, n) => img.onclick = () => { group = list; show(n); lb.showModal(); }));
+
+// Build 16 tabs: one video at a time.
+const tabs = [...document.querySelectorAll('.tabs button')];
+const tab = name => tabs.forEach(b => {
+  const on = b.dataset.f === name, panel = document.getElementById('f-' + b.dataset.f);
+  b.setAttribute('aria-selected', on);
+  panel.hidden = !on;
+  if (!on) panel.querySelector('video').pause();
+});
+tabs.forEach(b => b.onclick = () => tab(b.dataset.f));
 document.getElementById('lbPrev').onclick = () => show(at - 1);
 document.getElementById('lbNext').onclick = () => show(at + 1);
 document.getElementById('lbClose').onclick = () => lb.close();
@@ -463,6 +536,7 @@ lb.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'Ar
 
 const plays = document.querySelectorAll('[data-play]');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vnow = '';
 const set = lang => {
   const t = T[lang] || {}, names = t.shots || EN_SHOTS, dir = 'assets/llm/' + lang + '/';
   document.documentElement.lang = lang;
@@ -470,15 +544,15 @@ const set = lang => {
   items.forEach(e => e.textContent = t[e.dataset.i] || e.dataset.en);
   plays.forEach(a => a.href = 'https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon&hl=' + lang);
   imgs.forEach((img, n) => { img.src = dir + '0' + (n + 1) + '.webp'; img.alt = names[n]; });
-  const video = EN_VIDEO.includes(lang);
-  trailer.hidden = short.hidden = !video;
-  banner.hidden = still.hidden = video;
-  if (video) { if (!calm) trailer.play().catch(() => {}); }
-  else {
-    trailer.pause(); short.pause();
-    banner.src = dir + 'banner.webp';
-    still.src = dir + '07.webp'; still.alt = names[6];
+  // Videos and Build 16 cards exist in Korean and English; other languages get the English ones.
+  const ko = lang === 'ko', vdir = 'assets/llm/b16/' + (ko ? 'ko' : 'en') + '/';
+  if (vdir !== vnow) {
+    vnow = vdir;
+    vids.forEach(v => { v.pause(); v.poster = vdir + v.dataset.v + '.webp'; v.src = vdir + v.dataset.v + '.mp4'; });
+    cards.forEach((c, n) => c.src = vdir + 'c' + (n + 1) + '.webp');
+    if (!calm) trailer.play().catch(() => {});
   }
+  cards.forEach((c, n) => c.alt = (ko ? KO_CARDS : EN_CARDS)[n]);
 };
 sel.onchange = () => { try { localStorage.lang = sel.value; } catch (e) {} set(sel.value); };
 
