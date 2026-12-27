@@ -54,7 +54,9 @@ nav a:hover { color: var(--ink); }
 h1 { margin-top: 18px; }
 h1 img { width: min(100%, 480px); height: auto; }
 .hero p.lead { margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 30em; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+/* Buttons side by side are the same size. */
+.cta { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; margin-top: 28px; max-width: 100%; }
+.hero .cta { grid-auto-flow: row; }
 .btn { font-family: var(--px); display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3; }
 .btn:hover { border-color: var(--soft); }
 .btn.main { background: var(--accent); border-color: var(--accent); color: #1a1206; }
@@ -113,7 +115,6 @@ h2 em { font-style: normal; color: var(--accent); }
 
 .band { background: radial-gradient(700px 320px at 50% 0%, rgba(245,166,35,.16), transparent 70%), var(--panel); text-align: center; }
 .band img { width: 112px; height: 112px; margin: 0 auto 22px; border-radius: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
-.band .cta { justify-content: center; }
 .band .note { margin: 16px auto 0; max-width: 34em; font-size: 15px; color: var(--soft); }
 
 .social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
@@ -159,7 +160,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
   .arrow { display: none; }
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs button { padding: 10px 8px; }
-  .cta .btn { flex: 1 1 100%; }
+  .cta { display: grid; grid-auto-flow: row; }
   dialog img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); }
   dialog[open] { flex-wrap: wrap; align-content: center; }
   dialog #lbImg { order: -1; }
