@@ -1,0 +1,5 @@
+Local LLM Tycoon 1.1.0, build 19 (open test on Google Play since 2026-12-27).
+Pictures 01-08, trailer, play: the game in the Unity editor, 2026-12-27, commit 11020e1e4 (Korean pictures and play: daae3d8d2). Not a phone.
+vram: the game in the Unity editor, commit d9e5d695c, the last scene 11020e1e4. dc: the same, commit a3fcd1b19, with a film camera.
+fan, pad: drawn from the game's own 3D models, not a capture. Each film says so at its end.
+The pages were set up for the pictures (money, PC, models). Made smaller for the web on 2026-12-27; nothing else was changed.
