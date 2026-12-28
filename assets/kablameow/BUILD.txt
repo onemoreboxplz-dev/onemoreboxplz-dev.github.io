@@ -1,0 +1,3 @@
+Kablameow! (com.onemorebox.kablameow), 2026-12-29. Everything comes from the game's own files.
+title.webp, key.webp, social.jpg: drawn with the game's cats and lettering. cats.png: the 15 cats of the game (awake, blinking, pulled).
+long1-4, den, level: the pictures on Google Play since 2026-12-29. trailer.mp4: the official trailer in each language, made smaller for the web.

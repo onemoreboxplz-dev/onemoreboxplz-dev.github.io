@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kablameow! | One More Box</title>
+<meta name="description" content="Stretch a cat, let go, and smash up the house while your hooman is away. 15 cats with their own skills and 50 rooms. On Google Play.">
+<link rel="canonical" href="https://onemoreboxplz-dev.github.io/kablameow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One More Box">
+<meta property="og:title" content="Kablameow!">
+<meta property="og:description" content="Stretch a cat, let go, and smash up the house while your hooman is away.">
+<meta property="og:url" content="https://onemoreboxplz-dev.github.io/kablameow/">
+<meta property="og:image" content="https://onemoreboxplz-dev.github.io/assets/kablameow/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kablameow!: five pixel cats under a comic burst">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@OneMoreBoxDev">
+<meta name="theme-color" content="#fabe3e">
+<link rel="icon" type="image/webp" href="/assets/kablameow/icon.webp">
+<link rel="apple-touch-icon" href="/assets/kablameow/icon-180.png">
+<style>
+@font-face { font-family: "Jua"; src: url(/assets/fonts/jua.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url(/assets/fonts/fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Rounded Mplus"; src: url(/assets/fonts/mplus-rounded.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Huninn"; src: url(/assets/fonts/huninn.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: light; --cream: #fff6e0; --ink: #2a222b; --soft: #64534f; --coral: #c93c22; --gold: #fabe3e; --teal: #1b5350; --rd: "Fredoka", system-ui, sans-serif; --rw: 600; }
+:lang(ko) { --rd: "Jua", system-ui, "Malgun Gothic", sans-serif; --rw: 400; word-break: keep-all; }
+:lang(ja) { --rd: "Rounded Mplus", system-ui, sans-serif; --rw: 700; }
+:lang(zh-TW) { --rd: "Huninn", system-ui, sans-serif; --rw: 400; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; overflow-x: clip; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, 4vw); }
+h2 { font: var(--rw) clamp(28px, 3.4vw, 42px)/1.25 var(--rd); text-wrap: balance; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px; border: 3px solid var(--ink); border-radius: 16px; background: var(--coral); color: #fff; font: var(--rw) 20px/1.25 var(--rd); text-align: center; text-decoration: none; box-shadow: 0 5px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+.btn:hover { background: #b23019; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+
+header { background: var(--cream); border-bottom: 3px solid var(--ink); }
+header .wrap { display: flex; align-items: center; gap: 10px 18px; min-height: 64px; max-width: none; padding: 0 20px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.other { display: flex; align-items: center; min-height: 44px; text-underline-offset: 5px; white-space: nowrap; }
+#lang { min-height: 44px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font: 16px/1 system-ui, "Malgun Gothic", sans-serif; cursor: pointer; }
+
+.hero { position: relative; background: repeating-conic-gradient(from 3deg at 30% 60%, #fabe3e 0 8deg, #fcc95c 8deg 16deg); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 4vw, 56px); align-items: center; padding-top: clamp(28px, 4vw, 56px); padding-bottom: 150px; }
+.film { grid-column: 2; grid-row: 1 / span 2; border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; background: var(--ink); box-shadow: 0 8px 0 var(--ink); }
+.film video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.top { align-self: end; }
+.top img { width: min(100%, 440px); height: auto; }
+.pill { display: inline-block; margin-top: 14px; padding: 6px 20px; border-radius: 999px; background: var(--ink); color: var(--cream); font: var(--rw) clamp(17px, 1.6vw, 21px)/1.4 var(--rd); }
+.text { align-self: start; }
+.text .btn { margin-top: 22px; }
+.peek { position: absolute; left: 50%; bottom: -34px; translate: -50% 0; display: flex; align-items: flex-end; pointer-events: none; }
+.peek i.c { --s: 4; margin-inline: -6px; }
+.peek i.c:nth-child(3) { --s: 5; }
+
+/* One long cat across four pictures. */
+.long { position: relative; border-block: 4px solid var(--ink); background: var(--ink); }
+.strip { display: flex; overflow-x: auto; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip img { flex: none; width: auto; max-width: none; height: clamp(290px, 38vw, 560px); aspect-ratio: 16 / 9; }
+.arrow { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 56px; border: 3px solid var(--ink); border-radius: 50%; background: var(--cream); font-size: 22px; line-height: 1; cursor: pointer; }
+.arrow:hover { background: var(--gold); }
+.arrow[disabled] { display: none; }
+#prev { left: 20px; } #next { right: 20px; }
+
+/* The line-up. The sheet has 15 cats across and three rows: awake, blinking, pulled. */
+i.c { --s: 2; flex: none; display: block; width: calc(36px * var(--s)); height: calc(36px * var(--s)); background: url(/assets/kablameow/cats.png) calc(var(--n) * 100% / 14) 0 / 1500% 300%; image-rendering: pixelated; animation: blink 5s calc(var(--n) * -1.37s) infinite; }
+@keyframes blink { 0%, 95.9% { background-position-y: 0; } 96%, 100% { background-position-y: 50%; } }
+.cats { padding: clamp(44px, 6vw, 80px) 0 0; background: #d8cab2; }
+.cats h2, .cats p { text-align: center; }
+.cats .hint { margin-top: 4px; }
+.wall { overflow: hidden; margin-top: 22px; padding-top: 10px; background: repeating-linear-gradient(#0000 0 38px, #2a222b30 38px 40px); }
+.row { display: flex; flex-wrap: wrap; justify-content: center; max-width: 960px; margin: 0 auto; }
+.row button { display: grid; place-items: end center; width: 120px; height: 120px; padding: 0; border: 0; background: none; cursor: pointer; }
+.row i.c { --s: 3; margin-inline: -20px; transition: transform .15s; }
+.row button:hover i { transform: translateY(-8px); }
+.row button[aria-pressed="true"] i { animation: none; background-position-y: 100%; transform: translateY(-16px); }
+.floor { background: #6d5a52; border-top: 4px solid var(--ink); padding: 26px 0 40px; }
+.card { display: flex; align-items: center; gap: 20px; width: min(100%, 620px); min-height: 156px; margin: 0 auto; padding: 18px 26px; border: 4px solid var(--ink); border-radius: 20px; background: var(--cream); }
+.card i.c { --s: 3; }
+.card b { display: block; font: var(--rw) 26px/1.25 var(--rd); }
+.card span { display: block; margin-top: 4px; line-height: 1.5; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: var(--ink); border-top: 4px solid var(--ink); }
+.pair img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+.bill { background: var(--teal); color: var(--cream); text-align: center; padding: clamp(52px, 7vw, 92px) 0; border-top: 4px solid var(--ink); }
+.bill .btn { margin-top: 26px; }
+.bill p { margin: 20px auto 0; max-width: 36em; font-size: 15px; }
+footer { background: var(--ink); color: #d9ccc0; padding: 34px 0 44px; font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+footer a { padding: 4px 0; text-underline-offset: 4px; }
+footer hr { width: 100%; margin: 8px 0; border: 0; border-top: 1px solid #54464f; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 104px; }
+  .film { grid-column: 1; grid-row: auto; border-width: 3px; border-radius: 16px; }
+  .top { text-align: center; }
+  .top img { width: min(84%, 340px); margin: 0 auto; }
+  .text .btn { display: flex; }
+  .peek { bottom: -14px; } .peek i.c { --s: 2; margin-inline: -4px; } .peek i.c:nth-child(3) { --s: 3; margin-bottom: -10px; }
+  .long .arrow { display: none; }
+  .row button { width: 20%; height: 88px; } .row i.c { --s: 2; }
+  .card { padding: 14px 18px; gap: 14px; min-height: 140px; }
+  .card b { font-size: 22px; }
+}
+@media (max-width: 560px) {
+  header .wrap { padding: 0 14px; gap: 10px; }
+  #lang { max-width: 112px; padding: 0 6px; }
+  .card { padding: 12px 12px; gap: 10px; }
+  .card b { font-size: 20px; }
+  .brand span { display: none; }
+  .other { font-size: 14px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 345px) { .card b { font-size: 18px; overflow-wrap: anywhere; } .btn { padding-inline: 14px; font-size: 18px; } #lang { max-width: 96px; } .other { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { i.c { animation: none; } .row button i, .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/" aria-label="One More Box"><img src="/assets/logo.webp" width="40" height="40" alt=""><span>One More Box</span></a>
+<a class="other" href="/llm-tycoon/">Local LLM Tycoon</a>
+<select id="lang" aria-label="Language">
+<option value="en">English</option>
+<option value="ko">한국어</option>
+<option value="ja">日本語</option>
+<option value="zh-TW">繁體中文</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+</select>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="top"><h1><img id="title" src="/assets/kablameow/en/title.webp" width="900" height="158" alt="Kablameow!"></h1><p class="pill" data-i="sub">While the hooman is away</p></div>
+<div class="film"><video id="film" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Kablameow! trailer"></video></div>
+<div class="text"><p data-i="lead">The door closes. The hooman is gone. Showtime. Pull your stretchy cat back, take aim and let go. Vases, picture frames, the TV that isn’t paid off yet: everything goes kablameow.</p><a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.onemorebox.kablameow" data-i="play">Play on Google Play</a></div>
+</div>
+<div class="peek" aria-hidden="true"><i class="c" style="--n:1"></i><i class="c" style="--n:3"></i><i class="c" style="--n:0"></i><i class="c" style="--n:2"></i><i class="c" style="--n:11"></i></div>
+</section>
+
+<section class="long" aria-label="Kablameow!">
+<div class="strip" id="strip" tabindex="0" role="group" aria-label="Pictures"></div>
+<button type="button" class="arrow" id="prev" aria-label="Back" disabled>&#8592;</button>
+<button type="button" class="arrow" id="next" aria-label="Next">&#8594;</button>
+</section>
+
+<section class="cats"><div class="wrap">
+<h2 data-i="catsH">15 cats</h2><p class="hint" data-i="catsP">Tap a cat to see its skill.</p>
+</div>
+<div class="wall"><div class="row" id="row"></div></div>
+<div class="floor"><div class="wrap"><div class="card" aria-live="polite"><i class="c" id="who" style="--n:0"></i><div><b id="cat">Black Cat</b><span id="skill">Solid all-rounder that does fine anywhere</span></div></div></div></div>
+</section>
+
+<section class="pair" id="pair" aria-label="Kablameow!"></section>
+
+<section class="bill"><div class="wrap">
+<h2 data-i="billH">The repair bill? Not your problem</h2>
+<a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.onemorebox.kablameow" data-i="play">Play on Google Play</a>
+<p data-i="note">Some items can be purchased for real money. This game contains ads.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<a href="https://discord.gg/bjd5V8k2GS">Discord</a><a href="https://www.youtube.com/@OneMoreBox-dev">YouTube</a><a href="https://x.com/OneMoreBoxDev">X</a><a href="https://www.instagram.com/onemoreboxplz/">Instagram</a><a href="mailto:onemoreboxplz@gmail.com">onemoreboxplz@gmail.com</a>
+<hr>
+<a data-cat="privacy" href="https://slingcats.onemoreboxplz.workers.dev/privacy" data-i="privacy">Privacy policy</a><a data-cat="terms" href="https://slingcats.onemoreboxplz.workers.dev/terms" data-i="terms">Terms of service</a><a data-cat="delete-account" href="https://slingcats.onemoreboxplz.workers.dev/delete-account" data-i="del">Delete your account</a>
+<hr>
+<a href="/">© 2026 One More Box</a>
+</div></footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Kablameow!","alternateName":["냥장창!","にゃんクラッシュ！","喵星大破壞！","Miau-Crash!","Miaou Crash !","¡Miau Crash!"],"description":"Stretch a cat, let go, and smash up the house while your hooman is away.","operatingSystem":"Android","applicationCategory":"GameApplication","gamePlatform":"Android","image":"https://onemoreboxplz-dev.github.io/assets/kablameow/social.jpg","url":"https://play.google.com/store/apps/details?id=com.onemorebox.kablameow","publisher":{"@type":"Organization","name":"One More Box","url":"https://onemoreboxplz-dev.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script>
+{
+const T = {
+'ko': {"sub":"집사가 나간 사이","lead":"집사가 문을 닫고 나가는 순간, 우리 세상이 시작됩니다. 말랑하게 늘어나는 고양이를 쭉 당겼다가 놓으세요. 화병도, 액자도, 할부가 남은 TV도 와장창!","catsH":"고양이 15마리","catsP":"눌러서 스킬을 보세요.","billH":"수리비는 집사 몫","note":"일부 아이템은 유료로 구매할 수 있으며, 게임에는 광고가 포함되어 있습니다.","policies":"냥장창! 약관","play":"Google Play에서 플레이하기","privacy":"개인정보처리방침","terms":"이용약관","del":"계정 삭제","title":"냥장창!","long":["당기고.","놓고.","냥장창!","모른 척."],"pair":["쓰다듬고, 집도 꾸미고","키울수록 길어진다"],"cats":[["검은냥","기본기가 탄탄해 어디서나 무난해요"],["뚱냥이","무거워서 강화유리도 뚫고 지나가요"],["삼색이","벽과 바닥에서 통통 튕겨요"],["치즈냥","바로 아래로 내려찍어요"],["아기냥","공중에서 한 번 더 뛰어올라요"],["슈퍼 롱캣","긴 몸으로 한 줄을 쓸어버려요"],["우다다 3남매","뛰면 셋으로 갈라져요"],["하악질 폭탄냥","하악! 둘레에 있는 물건을 한꺼번에 깨요"],["정전기 털복숭이","가벼운 물건을 붙였다가 내려앉을 때 던져요"],["잠꾸러기냥","당기는 동안 시간이 느려져요"],["털뿜 식빵냥","몸이 크게 부풀어 둘레를 부숴요"],["유령냥","잠깐 벽과 유리를 통과해요"],["레이저 추격냥","누른 자리로 방향을 확 꺾어요"],["벽타기 스핑크스","벽에 붙으면 거기서 한 번 더 뛸 수 있어요"],["회오리 메인쿤","꼬리를 돌려 둘레를 휩쓸어요"]]},
+'en': {"sub":"While the hooman is away","lead":"The door closes. The hooman is gone. Showtime. Pull your stretchy cat back, take aim and let go. Vases, picture frames, the TV that isn’t paid off yet: everything goes kablameow.","catsH":"15 cats","catsP":"Tap a cat to see its skill.","billH":"The repair bill? Not your problem","note":"Some items can be purchased for real money. This game contains ads.","policies":"Kablameow! policies","play":"Play on Google Play","privacy":"Privacy policy","terms":"Terms of service","del":"Delete your account","title":"Kablameow!","long":["Pull.","Release.","Kablameow!","Act innocent."],"pair":["Pet them, decorate their home","Level up, stretch longer"],"cats":[["Black Cat","Solid all-rounder that does fine anywhere"],["Chonky","So heavy it smashes even through tough glass"],["Calico","Bounces off walls and floors"],["Cheese Tabby","Slams straight down"],["Kitten","Jumps once more in mid-air"],["Super Longcat","Sweeps a whole row with its long body"],["Zoomie Triplets","Splits into three when it jumps"],["Hiss Bomb Cat","Hiss! Breaks everything nearby at once"],["Static Fluff","Picks up light things and flings them on landing"],["Sleepyhead","Time slows down while you pull"],["Floofy Loaf","Puffs up huge and smashes what's around"],["Ghost Cat","Passes through walls and glass for a moment"],["Laser Chaser","Turns sharply toward the spot you tap"],["Wall-Cling Sphynx","Sticks to walls and can jump again from there"],["Whirlwind Maine Coon","Spins its tail and sweeps everything around"]]},
+'ja': {"sub":"飼い主の留守中に","lead":"ドアが閉まった。飼い主が出かけた。ここからはねこの時間です。びよーんとのびるねこを引っぱって、ねらって、放すだけ。花瓶も、額縁も、ローンが残ったテレビもガッシャーン！","catsH":"ネコは全部で15匹","catsP":"タップするとスキルが見られます。","billH":"修理代は飼い主もち","note":"一部のアイテムは有料です。ゲーム内に広告が表示されます。","policies":"にゃんクラッシュ！の規約","play":"Google Playでプレイ","privacy":"プライバシーポリシー","terms":"利用規約","del":"アカウント削除","title":"にゃんクラッシュ！","long":["引っぱって。","離して。","にゃんクラッシュ！","知らんぷり。"],"pair":["なでて、お部屋も飾って","育てるほど、のびる"],"cats":[["くろにゃん","基本がしっかり。どこでも無難にこなします"],["ぽちゃにゃん","重いので強化ガラスも突き破ります"],["みけにゃん","壁や床でポンポンはね返ります"],["ちゃとらにゃん","まっすぐ下にたたきつけます"],["こにゃんこ","空中でもう一回ジャンプします"],["スーパーロングキャット","長い体で一列まるごとなぎ払います"],["どたばた3きょうだい","ジャンプすると三匹に分かれます"],["シャーッと爆弾にゃん","シャーッ！まわりの物をまとめて壊します"],["バチバチもふもふ","軽い物をくっつけて、着地で飛ばします"],["ねぼすけにゃん","引っぱっている間、時間がゆっくりになります"],["もふもふ食パンにゃん","体が大きくふくらんで、まわりを壊します"],["おばけにゃん","少しの間、壁やガラスをすり抜けます"],["レーザーハンターにゃん","タップした場所へ急カーブします"],["かべのぼりスフィンクス","壁にくっつくと、そこからもう一回跳べます"],["たつまきメインクーン","しっぽを回してまわりをなぎ払います"]]},
+'zh-TW': {"sub":"趁貓奴出門的時候","lead":"門一關，貓奴出門了，貓的時間開始了。把軟綿綿的貓咪拉長，瞄準，放手。花瓶、相框、還沒繳完分期的電視，通通嘩啦啦！","catsH":"15 隻貓咪","catsP":"點一下貓咪，看看牠的技能。","billH":"修理費？找貓奴","note":"部分道具需付費購買，遊戲內含廣告。","policies":"喵星大破壞！條款","play":"在 Google Play 上遊玩","privacy":"隱私權政策","terms":"服務條款","del":"刪除帳號","title":"喵星大破壞！","long":["拉緊。","放手。","喵星大破壞！","裝無辜。"],"pair":["摸摸貓，佈置小窩","越養越長"],"cats":[["小黑喵","基本功紮實，在哪都穩"],["大胖喵","身體夠重，連強化玻璃也能撞穿"],["三花喵","在牆壁和地板上彈來彈去"],["起司喵","筆直向下猛砸"],["奶貓","在空中再跳一次"],["超級長貓","用長長的身體掃掉一整排"],["暴衝三兄妹","一跳就會分成三隻"],["哈氣炸彈喵","哈！一口氣打碎周圍的東西"],["靜電毛球","黏住輕的東西，落地時甩出去"],["愛睏喵","拉動時時間會變慢"],["爆毛吐司喵","身體膨脹變大，撞碎周圍的東西"],["幽靈喵","短暫穿過牆壁和玻璃"],["雷射追擊喵","急轉向你點的位置"],["飛簷斯芬克斯","貼在牆上後可以再跳一次"],["旋風緬因貓","甩動尾巴橫掃周圍"]]},
+'de': {"sub":"Wenn der Dosenöffner weg ist","lead":"Die Tür fällt zu. Der Dosenöffner ist weg. Jetzt gehört die Wohnung dir. Zieh deine dehnbare Katze nach hinten, ziele und lass los. Vasen, Bilderrahmen, der Fernseher auf Raten: Alles geht zu Bruch.","catsH":"15 Katzen","catsP":"Tippe auf eine Katze und sieh dir ihre Fähigkeit an.","billH":"Die Rechnung zahlt der Dosenöffner","note":"Einige Gegenstände können gekauft werden. Das Spiel enthält Werbung.","policies":"Richtlinien für Miau-Crash!","play":"Bei Google Play spielen","privacy":"Datenschutzerklärung","terms":"Nutzungsbedingungen","del":"Konto löschen","title":"Miau-Crash!","long":["Ziehen.","Loslassen.","Miau-Crash!","Unschuldig tun."],"pair":["Streicheln & einrichten","Mehr Level, längere Katze"],"cats":[["Schwarzkatze","Solider Allrounder, passt überall"],["Pummelkatze","So schwer, dass sogar Panzerglas bricht"],["Glückskatze","Prallt von Wänden und Böden ab"],["Käsekatze","Rammt senkrecht nach unten"],["Kätzchen","Springt in der Luft noch einmal"],["Super-Langkatze","Fegt mit dem langen Körper eine ganze Reihe leer"],["Flitzer-Drillinge","Teilt sich beim Sprung in drei"],["Fauch-Bombe","Fauch! Zerbricht alles ringsum auf einmal"],["Statik-Flauschi","Sammelt Leichtes ein und schleudert es beim Landen"],["Schlafmütze","Beim Ziehen läuft die Zeit langsamer"],["Brotlaib-Flauschi","Bläht sich riesig auf und zertrümmert alles ringsum"],["Geisterkatze","Gleitet kurz durch Wände und Glas"],["Laser-Jäger","Schwenkt scharf zu der Stelle, die du antippst"],["Kletter-Sphynx","Haftet an Wänden und kann von dort noch mal springen"],["Wirbel-Maine-Coon","Wirbelt mit dem Schwanz alles ringsum weg"]]},
+'fr': {"sub":"Quand le maître est sorti","lead":"La porte se ferme. Le maître est sorti. À toi de jouer. Tire ton chat élastique en arrière, vise et lâche. Vases, cadres, la télé encore à crédit : tout vole en éclats.","catsH":"15 chats","catsP":"Touche un chat pour voir son talent.","billH":"La facture ? Pour le maître","note":"Certains objets sont payants. Le jeu contient de la publicité.","policies":"Règles de Miaou Crash !","play":"Jouer sur Google Play","privacy":"Politique de confidentialité","terms":"Conditions d'utilisation","del":"Supprimer ton compte","title":"Miaou Crash !","long":["Tire.","Lâche.","Miaou Crash !","Air innocent."],"pair":["Caresse-les, décore leur maison","Monte de niveau, il s’allonge"],"cats":[["Chat noir","Polyvalent, à l'aise partout"],["Gros-matou","Si lourd qu'il traverse même le verre renforcé"],["Tricolore","Rebondit sur les murs et le sol"],["Roux","Frappe droit vers le bas"],["Chaton","Saute une deuxième fois en l'air"],["Super Long-chat","Balaie toute une rangée avec son long corps"],["Trio Zoomie","Se divise en trois quand il saute"],["Chat-bombe","Pchhh ! Casse tout autour d'un coup"],["Boule statique","Attire les objets légers et les lance à l'atterrissage"],["Chat dormeur","Le temps ralentit pendant que tu tires"],["Chat-brioche","Gonfle énormément et casse tout autour"],["Chat fantôme","Traverse murs et vitres un instant"],["Chasseur laser","Vire net vers l'endroit touché"],["Sphynx grimpeur","S'accroche aux murs et peut en ressauter"],["Maine Coon tornade","Fait tournoyer sa queue et balaie tout autour"]]},
+'es': {"sub":"Mientras no estás","lead":"Se cierra la puerta. Tu humano se ha ido. Empieza la función. Estira hacia atrás a tu gato elástico, apunta y suelta. Jarrones, cuadros, la tele a plazos: todo salta en pedazos.","catsH":"15 gatos","catsP":"Toca un gato para ver su habilidad.","billH":"¿La factura? Para el humano","note":"Algunos objetos se compran con dinero real. El juego contiene anuncios.","policies":"Políticas de ¡Miau Crash!","play":"Jugar en Google Play","privacy":"Política de privacidad","terms":"Términos del servicio","del":"Eliminar tu cuenta","title":"¡Miau Crash!","long":["Tira.","Suelta.","¡Miau Crash!","Como si nada."],"pair":["Acarícialos y decora su casa","Sube de nivel y se estira más"],"cats":[["Gato Negro","Todoterreno, cumple en cualquier sala"],["Gordigato","Pesa tanto que atraviesa hasta el cristal reforzado"],["Tricolor","Rebota en paredes y suelos"],["Gato Naranja","Cae en picado hacia abajo"],["Gatito","Salta otra vez en el aire"],["Súper Gato Largo","Barre una fila entera con su cuerpo largo"],["Trío Travieso","Se divide en tres al saltar"],["Gato Bomba","¡Bufido! Rompe todo lo que hay alrededor"],["Peludo Estático","Pega cosas ligeras y las lanza al caer"],["Gato Dormilón","El tiempo va más lento mientras tiras"],["Gato Hogaza","Se infla muchísimo y rompe lo de alrededor"],["Gato Fantasma","Atraviesa paredes y cristal un momento"],["Gato Láser","Gira de golpe hacia donde toques"],["Esfinge Escalador","Se pega a la pared y puede saltar otra vez desde ahí"],["Maine Coon Ciclón","Gira la cola y barre todo alrededor"]]}
+};
+const $ = id => document.getElementById(id), all = q => document.querySelectorAll(q), sel = $('lang'), film = $('film');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pics = (n, box, wrap) => Array.from({ length: n }, () => { const i = new Image(1280, 720); i.decoding = 'async'; box.append(wrap ? wrap(i) : i); return i; });
+
+const strip = $('strip'), long = pics(4, strip);
+const step = d => strip.scrollBy({ left: d * long[0].offsetWidth, behavior: calm ? 'auto' : 'smooth' });
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+strip.onscroll = () => { $('prev').disabled = strip.scrollLeft < 8; $('next').disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8; };
+
+const pair = pics(2, $('pair'));
+pair.forEach(i => i.loading = 'lazy');
+
+let now = 'en', cat = 0;
+const cats = T.en.cats.map((_, n) => { const b = document.createElement('button'), i = document.createElement('i'); b.type = 'button'; i.className = 'c'; i.style.setProperty('--n', n); b.append(i); b.onclick = () => meet(n); $('row').append(b); return b; });
+const meet = n => {
+  cat = n;
+  cats.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
+  $('who').style.setProperty('--n', n);
+  [$('cat').textContent, $('skill').textContent] = T[now].cats[n];
+};
+
+const set = l => {
+  const t = T[now = l], dir = '/assets/kablameow/' + l + '/';
+  document.documentElement.lang = l; sel.value = l;
+  document.title = t.title + ' | One More Box';
+  all('[data-i]').forEach(e => e.textContent = t[e.dataset.i]);
+  $('title').src = dir + 'title.webp'; $('title').alt = t.title;
+  long.forEach((i, n) => { i.src = dir + 'long' + (n + 1) + '.webp'; i.alt = t.long[n]; });
+  pair.forEach((i, n) => { i.src = dir + (n ? 'level' : 'den') + '.webp'; i.alt = t.pair[n]; });
+  cats.forEach((b, n) => b.setAttribute('aria-label', t.cats[n][0]));
+  meet(cat);
+  all('[data-play]').forEach(a => a.href = 'https://play.google.com/store/apps/details?id=com.onemorebox.kablameow&hl=' + l);
+  all('[data-cat]').forEach(a => a.href = 'https://slingcats.onemoreboxplz.workers.dev/' + a.dataset.cat + '?lang=' + (l === 'zh-TW' ? 'zh-Hant' : l));
+  film.pause(); film.poster = dir + 'trailer.webp'; film.src = dir + 'trailer.mp4';
+  if (!calm) film.play().catch(() => {});
+};
+sel.onchange = () => { try { localStorage.lang = sel.value; } catch (e) {} set(sel.value); };
+const pick = () => {
+  try { if (T[localStorage.lang]) return localStorage.lang; } catch (e) {}
+  for (const l of navigator.languages || ['en']) {
+    const low = l.toLowerCase(), two = low.slice(0, 2);
+    if (two === 'zh') { if (/tw|hk|mo|hant/.test(low)) return 'zh-TW'; continue; }
+    if (T[two]) return two;
+  }
+  return 'en';
+};
+set(pick());
+// The film plays (muted) only while it is on screen.
+if (!calm && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) film.play().catch(() => {}); else film.pause(); }), { threshold: .4 }).observe(film);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local LLM Tycoon | One More Box</title>
+<meta name="description" content="Build PCs, train your own AI and grow from one room to a data center. Local LLM Tycoon by One More Box is in open test for Android on Google Play and for iPhone on TestFlight.">
+<link rel="canonical" href="https://onemoreboxplz-dev.github.io/llm-tycoon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One More Box">
+<meta property="og:title" content="Local LLM Tycoon, a game by One More Box">
+<meta property="og:description" content="Build PCs, train your own AI and grow from one room to a data center. In open test for Android on Google Play and for iPhone on TestFlight.">
+<meta property="og:url" content="https://onemoreboxplz-dev.github.io/llm-tycoon/">
+<meta property="og:image" content="https://onemoreboxplz-dev.github.io/assets/social-b19.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local LLM Tycoon: a cat sits on a gaming PC next to a desk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@OneMoreBoxDev">
+<meta name="theme-color" content="#120e0c">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<style>
+@font-face { font-family: "Galmuri11"; src: url(/assets/fonts/galmuri11-bold.woff2?v=4) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cubic11"; src: url(/assets/fonts/cubic11.woff2?v=4) format("woff2"); font-display: swap; }
+:root { --px: "Galmuri11", system-ui, "Malgun Gothic", sans-serif; color-scheme: dark; --bg: #120e0c; --panel: #1b1512; --ink: #f6eee3; --soft: #b7ab9c; --line: #34291f; --accent: #f5a623; --teal: #5fe3c4; }
+:lang(ja), :lang(zh-TW) { --px: "Cubic11", system-ui, "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
+:lang(ko) { word-break: keep-all; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(20px, 4vw); }
+
+header { position: sticky; top: 0; z-index: 5; background: rgba(18,14,12,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 8px; min-height: 68px; }
+header .btn { min-height: 40px; padding: 6px 14px; border-radius: 8px; font-size: 14px; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+nav { display: flex; }
+nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--soft); white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+#lang { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 15px/1 system-ui, "Malgun Gothic", sans-serif; cursor: pointer; }
+#lang:hover { border-color: var(--soft); }
+
+.hero { background: radial-gradient(900px 480px at 85% 0%, rgba(245,166,35,.13), transparent 70%), radial-gradient(700px 420px at 0% 100%, rgba(95,227,196,.08), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); }
+.tag { font-family: var(--px); display: inline-block; padding: 5px 12px; border: 1px solid rgba(95,227,196,.45); border-radius: 999px; color: var(--teal); font-size: 14px; line-height: 1.4; }
+h1 { margin-top: 18px; }
+h1 img { width: min(100%, 480px); height: auto; }
+.hero p.lead { margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 30em; }
+/* Buttons side by side are the same size. */
+.cta { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; margin-top: 28px; max-width: 100%; }
+.hero .cta { grid-auto-flow: row; }
+.btn { font-family: var(--px); display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3; }
+.btn:hover { border-color: var(--soft); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: #1a1206; }
+.btn.main:hover { background: #ffb840; border-color: #ffb840; }
+.hero .note { margin-top: 16px; font-size: 15px; color: var(--soft); }
+.frame { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.frame video, .frame img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+section.block { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
+h2 { font-family: var(--px); font-size: clamp(24px, 2.8vw, 33px); line-height: 1.3; text-wrap: balance; }
+h2 em { font-style: normal; color: var(--accent); }
+
+.facts { border-top: 1px solid var(--line); background: var(--panel); }
+.facts ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.facts li { padding: 26px 20px; text-align: center; border-left: 1px solid var(--line); }
+.facts li:first-child { border-left: 0; }
+.facts b { display: block; font-family: var(--px); font-size: clamp(30px, 4vw, 44px); line-height: 1.1; color: var(--accent); }
+.facts span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); }
+.sub { margin-top: 8px; color: var(--soft); max-width: 36em; }
+.head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+.head > div { margin-right: auto; }
+.arrow { flex: none; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.arrow:hover { border-color: var(--soft); }
+.shots { max-width: 1160px; margin: 0 auto; scrollbar-width: thin; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(20px, 4vw) 20px; scroll-padding-left: max(20px, 4vw); scrollbar-color: var(--line) transparent; }
+.shots img { cursor: zoom-in; transition: transform .2s, border-color .2s; flex: none; width: clamp(210px, 23vw, 290px); height: auto; aspect-ratio: 9 / 16; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--panel); }
+.shots img:hover { transform: translateY(-4px); border-color: var(--accent); }
+@media (min-width: 1000px) { .shots img { width: calc((100% - 48px) / 4); } }
+.shots:focus-visible { outline-offset: -2px; border-radius: 18px; }
+
+.play .wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.phone { border: 1px solid var(--line); border-radius: 28px; padding: 10px; background: var(--panel); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.phone video, .phone img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.points { margin-top: 28px; display: grid; gap: 22px; }
+.points li { padding-left: 20px; border-left: 3px solid var(--accent); }
+.points h3 { font-family: var(--px); font-size: 18px; line-height: 1.4; }
+.points p { margin-top: 4px; color: var(--soft); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.tabs button { font: inherit; font-family: var(--px); font-size: 16px; line-height: 1.3; min-height: 46px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--soft); cursor: pointer; }
+.tabs button:hover { border-color: var(--soft); color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1a1206; }
+.feature { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; margin-top: 30px; }
+.feature .phone { order: -1; }
+.feature[hidden] { display: none; }
+.feature h3 { font-family: var(--px); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; }
+.feature p { margin-top: 12px; color: var(--soft); }
+.sub.more { margin-top: 32px; }
+#build19 h2 { margin-top: 14px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.cards li { padding: 24px 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.cards h3 { font-family: var(--px); font-size: 18px; line-height: 1.4; color: var(--teal); }
+.cards p { margin-top: 8px; color: var(--soft); }
+
+
+.band { background: radial-gradient(700px 320px at 50% 0%, rgba(245,166,35,.16), transparent 70%), var(--panel); text-align: center; }
+.band img { width: 112px; height: 112px; margin: 0 auto 22px; border-radius: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.band .note { margin: 16px auto 0; max-width: 34em; font-size: 15px; color: var(--soft); }
+
+.social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.social a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; transition: transform .2s, border-color .2s; }
+.social a:hover { transform: translateY(-3px); border-color: var(--teal); }
+.social b { display: block; font-family: var(--px); font-size: 17px; }
+.social span { display: block; margin-top: 2px; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+
+dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8,6,5,.94); color: var(--ink); }
+dialog::backdrop { background: rgba(8,6,5,.94); }
+dialog[open] { display: flex; align-items: center; justify-content: center; gap: 12px; }
+dialog img { max-width: calc(100vw - 150px); max-height: calc(100vh - 40px); width: auto; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+dialog .x { position: absolute; top: 16px; right: 16px; }
+
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .45s, transform .45s; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+.about .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+.about h2 { font-size: 20px; margin-bottom: 18px; }
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; }
+dt { color: var(--soft); }
+dd { overflow-wrap: anywhere; }
+.about a { text-underline-offset: 4px; }
+.about li + li { margin-top: 10px; }
+footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+
+@media (max-width: 980px) { nav { display: none; } }
+@media (max-width: 860px) {
+  .hero .wrap, .feature { grid-template-columns: minmax(0, 1fr); }
+  .hero .frame { order: -1; }
+  .about .wrap { grid-template-columns: minmax(0, 1fr); }
+  .feature .phone { order: 0; }
+  .social, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .social a:last-child { grid-column: 1 / -1; }
+  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts li:nth-child(odd) { border-left: 0; }
+  .facts li:last-child { grid-column: 1 / -1; }
+  .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .play .wrap, .cards { grid-template-columns: minmax(0, 1fr); }
+  .phone { max-width: 280px; margin: 0 auto; }
+  .arrow { display: none; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs button { padding: 10px 8px; }
+  .cta { display: grid; grid-auto-flow: row; }
+  dialog img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); }
+  dialog[open] { flex-wrap: wrap; align-content: center; }
+  dialog #lbImg { order: -1; }
+}
+@media (max-width: 460px) { .brand span { display: none; } }
+@media (max-width: 360px) { .tabs button { padding: 10px 4px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shots img, .social a { transition: none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/assets/logo.webp" width="40" height="40" alt=""><span>One More Box</span></a>
+<nav aria-label="Main"><a href="#screens" data-i="navScreens">Screens</a><a href="#build19" data-i="navNew">Build 19</a><a href="/kablameow/" data-i="other">Kablameow!</a></nav>
+<select id="lang" aria-label="Language">
+<option value="en">English</option>
+<option value="ko">한국어</option>
+<option value="ja">日本語</option>
+<option value="zh-TW">繁體中文</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+</select>
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="playShort">Google Play</a>
+</div></header>
+<main>
+
+<section class="hero" id="game"><div class="wrap">
+<div>
+<span class="tag" data-i="tag">Android &amp; iPhone open test</span>
+<h1><img src="/assets/llm/title.webp" width="996" height="148" alt="Local LLM Tycoon"></h1>
+<p class="lead" data-i="lead">Uncle Dave hands you an old PC and a cramped room. This tycoon game starts with a text from him, and paycheck by paycheck you build your own AI company.</p>
+<div class="cta">
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a>
+<a class="btn" data-ios data-i="ios">Play on iPhone</a>
+<a class="btn" href="https://www.youtube.com/@OneMoreBox-dev" data-i="videos">More videos on YouTube</a>
+</div>
+<p class="note" data-i="iosNote">On iPhone, install Apple's TestFlight app first. You need iOS 16 or later.</p>
+</div>
+<div class="frame">
+<video id="trailer" data-v="trailer" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon gameplay trailer"></video>
+</div>
+</div></section>
+
+<section class="facts" aria-label="Facts"><div class="wrap"><ul>
+<li><b>318</b><span data-i="f0">3D PC parts</span></li>
+<li><b>8</b><span data-i="f1">homes and server rooms</span></li>
+<li><b>12</b><span data-i="f2">pets at most</span></li>
+<li><b>100+</b><span data-i="f3">achievements</span></li>
+<li><b>7</b><span data-i="f4">languages</span></li>
+</ul></div></section>
+
+<section class="block reveal" id="screens">
+<div class="wrap"><div class="head">
+<div><h2 data-i="screensH">Inside the game</h2><p class="sub" data-i="screensSub">From the first room to a large data center. Scroll sideways, and tap to enlarge.</p></div>
+<button type="button" class="arrow" id="prev" aria-label="Previous screenshots">&#8592;</button>
+<button type="button" class="arrow" id="next" aria-label="Next screenshots">&#8594;</button>
+</div></div>
+<div class="shots" id="shots" tabindex="0" role="group" aria-label="Screenshots"></div>
+</section>
+
+<section class="block play reveal"><div class="wrap">
+<div class="phone">
+<video id="short" data-v="play" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon short gameplay video"></video>
+</div>
+<div>
+<h2 data-i="doH">What you do</h2>
+<ul class="points">
+<li><h3 data-i="p1h">Earn the cat food first</h3><p data-i="p1p">Go out on a delivery while your PC runs an AI job at home. Spend the pay on parts that can run bigger models.</p></li>
+<li><h3 data-i="p2h">Fix it yourself</h3><p data-i="p2p">Soldering, dust cleaning, thermal paste, cable management. Short minigames keep your PC running.</p></li>
+<li><h3 data-i="p3h">Watch the parts market</h3><p data-i="p3p">BTC, GPU and RAM prices keep moving. Even with the cash in hand, you may need a stronger power supply first.</p></li>
+<li><h3 data-i="p4h">Train and release your own AI</h3><p data-i="p4p">Your first model, trained from scratch, writes half nonsense. So you download an open model, quantize it to fit your GPU and fine-tune it on your own data.</p></li>
+<li><h3 data-i="p5h">From one room to a data center</h3><p data-i="p5p">Link mini PCs into a cluster, then fill your racks with servers. Eight places in all, from a tiny studio to a large data center.</p></li>
+</ul>
+<div class="cta">
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a>
+<a class="btn" href="https://discord.gg/jdp7t4ZKFt" data-i="discord">Send feedback on Discord</a>
+</div>
+</div>
+</div></section>
+
+<section class="block reveal" id="build19"><div class="wrap">
+<span class="tag" data-i="newTag">New in Build 19</span>
+<h2 data-i="newH">More to do with your own hands</h2>
+<p class="sub" data-i="newSub">Pick one to watch.</p>
+<div class="tabs" role="tablist" aria-label="Build 19">
+<button type="button" role="tab" id="t-pad" aria-controls="f-pad" aria-selected="true" data-f="pad" data-i="padT">Phase-change pad</button>
+<button type="button" role="tab" id="t-vram" aria-controls="f-vram" aria-selected="false" data-f="vram" data-i="vramT">VRAM mod</button>
+<button type="button" role="tab" id="t-fan" aria-controls="f-fan" aria-selected="false" data-f="fan" data-i="fanT">Fan direction</button>
+<button type="button" role="tab" id="t-dc" aria-controls="f-dc" aria-selected="false" data-f="dc" data-i="dcT">Data center</button>
+</div>
+<div class="feature" id="f-pad" role="tabpanel" aria-labelledby="t-pad">
+<div><h3 data-i="padH">From the fridge to the CPU</h3><p data-i="padP">Cut the cold phase-change pad to the size of your CPU, peel off the film and lay it on. Heat melts it into the gaps, and the CPU runs cooler.</p></div>
+<div class="phone"><video data-v="pad" width="576" height="1024" playsinline controls preload="none"></video></div>
+</div>
+<div class="feature" id="f-vram" role="tabpanel" aria-labelledby="t-vram" hidden>
+<div><h3 data-i="vramH">Swap the memory chips for more VRAM</h3><p data-i="vramP">Lift the chips off with hot air and set bigger ones in their place. You can no longer skip the job, so the result is up to your hands. One slip can break the GPU.</p></div>
+<div class="phone"><video data-v="vram" width="576" height="1024" playsinline controls preload="none"></video></div>
+</div>
+<div class="feature" id="f-fan" role="tabpanel" aria-labelledby="t-fan" hidden>
+<div><h3 data-i="fanH">Put one fan in backwards and it gets hot</h3><p data-i="fanP">Side and bottom mounts take reverse-blade fans. Turn on the airflow view to see where the air goes and how hot each part is.</p></div>
+<div class="phone"><video data-v="fan" width="576" height="1024" playsinline controls preload="none"></video></div>
+</div>
+<div class="feature" id="f-dc" role="tabpanel" aria-labelledby="t-dc" hidden>
+<div><h3 data-i="dcH">Built in five stages, starting with the land</h3><p data-i="dcP">Land, power, cooling, the building, then the server hall. When your large data center is done, give it a name.</p></div>
+<div class="phone"><video data-one="dc" width="576" height="1024" playsinline controls preload="none"></video></div>
+</div>
+<p class="sub more" data-i="newMore">Also new: voltage tuning, RAM overclocking, a new cable job, a NAS for your desk and a clumsy AI that tidies your files.</p>
+</div></section>
+
+<section class="block reveal" id="more"><div class="wrap">
+<h2 data-i="moreH">There is more to do</h2>
+<ul class="cards">
+<li><h3 data-i="hackT">Hackathon</h3><p data-i="hackP">Every Saturday. You have two hours to build and trouble to deal with on the way, then you show your demo on stage. Teammates get a share of the prize.</p></li>
+<li><h3 data-i="prismT">Open Prism</h3><p data-i="prismP">Every week all players train one open model together. Clean data or lend your GPUs to help. Everyone gets the finished model, and those who helped get it first.</p></li>
+<li><h3 data-i="hubT">Model hub</h3><p data-i="hubP">Sell a model you tuned, or release it for free. Good benchmark scores bring more downloads, and the community checks them again.</p></li>
+<li><h3 data-i="creT">AI influencer</h3><p data-i="creP">Let your AI make the photos, shorts, song covers and live streams. You can make your pet the star, too. Pick your sponsors with care.</p></li>
+<li><h3 data-i="rankT">Rankings</h3><p data-i="rankP">Your AI takes one test a day. Three weight classes, with daily and weekly rankings, and a reward for everyone who joins.</p></li>
+<li><h3 data-i="petT">Cats and dogs</h3><p data-i="petP">A neighborhood cat drops by on day one. Take in cats and dogs and give them names. They nap on the warm PC and answer when you tap them.</p></li>
+</ul>
+</div></section>
+
+<section class="block band reveal"><div class="wrap">
+<img src="/assets/llm/icon.webp" width="256" height="256" loading="lazy" alt="">
+<h2 data-i="bandH">Can your AI pay for the cat food?</h2>
+<div class="cta"><a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a><a class="btn" data-ios data-i="ios">Play on iPhone</a></div>
+<p class="note" data-i="note">No ads and no purchases during the open test. Still in development, so things may change.</p>
+</div></section>
+
+<section class="block reveal" id="follow"><div class="wrap">
+<h2 data-i="follow">Follow development</h2>
+<p class="sub" data-i="followSub">Build notes, clips and feedback threads. Pick the place you already use.</p>
+<div class="social">
+<a href="https://discord.gg/jdp7t4ZKFt"><b>Discord</b><span>discord.gg/jdp7t4ZKFt</span></a>
+<a href="https://www.youtube.com/@OneMoreBox-dev"><b>YouTube</b><span>@OneMoreBox-dev</span></a>
+<a href="https://x.com/OneMoreBoxDev"><b>X</b><span>@OneMoreBoxDev</span></a>
+<a href="https://bsky.app/profile/onemorebox.bsky.social"><b>Bluesky</b><span>@onemorebox.bsky.social</span></a>
+<a href="https://www.instagram.com/onemoreboxplz/"><b>Instagram</b><span>@onemoreboxplz</span></a>
+<a href="https://www.reddit.com/user/OneMoreBox-Dev/"><b>Reddit</b><span>u/OneMoreBox-Dev</span></a>
+<a href="https://onemorebox.itch.io/local-llm-tycoon"><b>itch.io</b><span>onemorebox</span></a>
+<a href="https://github.com/onemoreboxplz-dev"><b>GitHub</b><span>onemoreboxplz-dev</span></a>
+<a href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon&hl=en" data-play><b>Google Play</b><span>Local LLM Tycoon</span></a>
+</div>
+</div></section>
+
+<section class="block about" id="about"><div class="wrap">
+<div><h2 data-i="policies">Local LLM Tycoon policies</h2><ul><li><a href="/local-llm-tycoon/privacy-policy" data-legal="privacy-policy" data-i="privacy">Privacy policy</a></li><li><a href="/local-llm-tycoon/terms-of-service" data-legal="terms-of-service" data-i="terms">Terms of service</a></li><li><a href="/local-llm-tycoon/delete-account" data-legal="delete-account" data-i="del">Delete your account</a></li></ul></div>
+
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 One More Box</div></footer>
+<dialog id="lb" aria-label="Screenshot">
+<button type="button" class="arrow" id="lbPrev" aria-label="Previous screenshot">&#8592;</button>
+<img id="lbImg" alt="">
+<button type="button" class="arrow" id="lbNext" aria-label="Next screenshot">&#8594;</button>
+<button type="button" class="arrow x" id="lbClose" aria-label="Close">&#10005;</button>
+</dialog>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"One More Box","url":"https://onemoreboxplz-dev.github.io/","logo":"https://onemoreboxplz-dev.github.io/assets/logo-180.png","email":"onemoreboxplz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Busan","addressCountry":"KR"},"sameAs":["https://x.com/OneMoreBoxDev","https://bsky.app/profile/onemorebox.bsky.social","https://www.youtube.com/@OneMoreBox-dev","https://www.instagram.com/onemoreboxplz/","https://onemorebox.itch.io/local-llm-tycoon","https://github.com/onemoreboxplz-dev"]},
+{"@type":"VideoGame","name":"Local LLM Tycoon","description":"A tycoon game about building PCs and running AI models.","operatingSystem":"Android, iOS","applicationCategory":"GameApplication","gamePlatform":["Android","iOS"],"inLanguage":["en","ko","ja","zh-TW","de","fr","es"],"image":"https://onemoreboxplz-dev.github.io/assets/social-b19.jpg","url":"https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon","publisher":{"@type":"Organization","name":"One More Box"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+]}
+</script>
+<script>
+{
+// Text per language. English is read from the page itself.
+const T = {
+ko: {
+other: '냥장창!',
+navScreens: '게임 화면',
+navNew: '빌드 19',
+playShort: 'Google Play',
+tag: 'Android·iPhone 공개 테스트',
+lead: '삼촌 Dave가 낡은 PC 한 대와 비좁은 방을 물려줍니다. 첫날 삼촌과 나눈 문자 한 통으로 시작해, 알바비부터 모아 AI 회사를 키워 가는 타이쿤 게임입니다.',
+play: 'Google Play에서 플레이하기',
+videos: 'YouTube에서 영상 더 보기',
+f0: '종의 3D PC 부품',
+f1: '곳의 집과 서버실',
+f2: '마리까지 반려동물',
+f3: '업적',
+f4: '개 언어',
+screensH: '게임 화면',
+screensSub: '첫 방부터 대형 데이터센터까지. 옆으로 넘겨 보고, 누르면 크게 볼 수 있어요.',
+doH: '게임은 이렇게 흘러갑니다',
+p1h: '고양이 밥값부터 벌어야죠',
+p1p: '내가 배달을 뛰는 동안 PC는 집에서 AI 알바를 돌립니다. 그렇게 번 돈으로 부품을 사고, 더 큰 모델을 돌리세요.',
+p2h: 'PC는 내 손으로 고칩니다',
+p2p: '납땜하고, 먼지 털고, 서멀 바르고, 케이블을 정리합니다. 전부 짧은 미니게임이에요.',
+p3h: '시세는 쉬지 않습니다',
+p3p: 'BTC, GPU, RAM 가격이 날마다 출렁입니다. 돈을 모아 와도 파워 용량이 모자라면 파워부터 바꿔야 해요.',
+p4h: '내 AI 모델도 직접 만듭니다',
+p4p: '처음부터 학습한 첫 AI는 반쯤 헛소리를 씁니다. 그래서 공개 모델을 받아 내 GPU에 맞게 양자화하고, 내 데이터로 파인튜닝합니다.',
+p5h: '원룸에서 데이터센터까지',
+p5p: '미니 PC 여러 대를 클러스터로 묶고, 랙을 서버로 가득 채워 보세요. 작은 원룸부터 대형 데이터센터까지 모두 8곳입니다.',
+discord: 'Discord에서 의견 남기기',
+newTag: '빌드 19에서 새로 생긴 것',
+newH: '손으로 하는 일이 더 많아졌습니다',
+newSub: '하나씩 눌러 영상으로 보세요.',
+padT: '상변화 패드',
+vramT: 'VRAM 개조',
+fanT: '팬 방향',
+dcT: '데이터센터',
+padH: '냉장고에서 꺼내 CPU에 붙입니다',
+padP: '차갑게 둔 패드를 CPU 크기에 맞게 자르고, 필름을 벗겨 붙이세요. 열을 받으면 녹아서 빈틈을 메우고, CPU가 더 시원해집니다.',
+vramH: '메모리 칩을 바꿔 VRAM을 늘립니다',
+vramP: '열풍기로 칩을 떼고 더 큰 칩을 올립니다. 이제 건너뛸 수 없어서 결과는 솜씨에 달렸습니다. 실수하면 GPU가 고장 날 수도 있어요.',
+fanH: '팬 하나만 거꾸로 달아도 뜨거워집니다',
+fanP: '옆면과 하단에는 리버스 팬을 답니다. 공기 흐름을 켜면 바람이 지나는 길과 부품 온도가 보입니다.',
+dcH: '땅부터 시작해 다섯 단계로 짓습니다',
+dcP: '땅, 전력, 냉각, 건물, 서버 홀 순서로 대형 데이터센터를 짓고 이름도 직접 붙여 보세요.',
+newMore: '그 밖에 전압 조절, RAM 오버클럭, 새 케이블 정리, 책상 NAS, 서툴게 파일을 치우는 정리 AI도 들어왔습니다.',
+moreH: '이런 것도 합니다',
+hackT: '해커톤',
+hackP: '토요일마다 열립니다. 만드는 시간은 2시간. 중간에 터지는 일을 넘기고 무대에서 데모를 보여 주세요. 상금은 팀원과 나눕니다.',
+prismT: '오픈 프리즘',
+prismP: '모든 플레이어가 매주 공개 모델 하나를 함께 학습시킵니다. 데이터를 정리하거나 GPU를 보태세요. 완성본은 모두가 받고, 도운 사람은 먼저 받습니다.',
+hubT: '모델 장터',
+hubP: '직접 튜닝한 모델을 팔거나 무료로 공개하세요. 벤치마크 점수가 좋으면 다운로드가 늘고, 커뮤니티가 그 점수를 다시 확인합니다.',
+creT: 'AI 인플루언서',
+creP: '사진, 숏폼, 노래 커버, 라이브 방송을 내 AI에게 맡기세요. 우리 집 고양이를 스타로 키울 수도 있습니다. 협찬은 잘 골라 받으세요.',
+rankT: '순위',
+rankP: '내 AI가 하루에 한 번 시험을 봅니다. 체급은 셋이고, 매일과 매주 순위가 나옵니다. 참가만 해도 보상을 받아요.',
+petT: '고양이와 강아지',
+petP: '첫날부터 동네 고양이가 찾아옵니다. 고양이와 강아지를 들이고 이름을 지어 주세요. 따뜻한 PC 위에서 낮잠을 자고, 톡 누르면 대답합니다.',
+bandH: '내 AI가 고양이 밥값을 벌 수 있을까요?',
+note: '공개 테스트 기간에는 결제와 광고가 없습니다. 아직 개발 중이라 내용이 바뀔 수 있어요.',
+follow: '개발 소식 팔로우',
+followSub: '빌드 소식, 짧은 영상, 의견 나눔. 평소 쓰는 곳에서 만나요.',
+policies: 'Local LLM Tycoon 약관',
+privacy: '개인정보처리방침',
+terms: '이용약관',
+del: '계정 삭제',
+ios: 'iPhone에서 플레이하기',
+iosNote: 'iPhone은 Apple의 TestFlight 앱을 먼저 설치하세요. iOS 16 이상이어야 합니다.',
+shots: ['이 PC가 밥값을 번다', 'GPU부터 팬 방향까지', '내 방에서 데이터센터까지', '내 첫 AI가 한 말', '내 AI 실력은?', 'CPU에 딱 맞게 자르기', '내 AI로 키우는 채널', '처음 살던 방, 지금의 내 방']
+},
+ja: {
+other: 'にゃんクラッシュ！',
+navScreens: 'ゲーム画面',
+navNew: 'ビルド19',
+playShort: 'Google Play',
+tag: 'Android・iPhone オープンテスト',
+lead: 'デイブおじさんから、古いPC1台と小さな部屋を譲り受けます。初日に届くメッセージひとつから始まり、コツコツ稼いでAIの会社を大きくしていくタイクーンゲームです。',
+play: 'Google Playでプレイ',
+videos: 'YouTubeで動画をもっと見る',
+f0: '種の3D PCパーツ',
+f1: 'か所の家とサーバールーム',
+f2: '匹までのペット',
+f3: '実績',
+f4: '言語に対応',
+screensH: 'ゲーム画面',
+screensSub: '最初の部屋から大型データセンターまで。横にスクロールし、タップすると拡大できます。',
+doH: 'こんなことをします',
+p1h: 'まずは猫のごはん代から',
+p1p: '自分が配達に出ている間、家のPCはAIの仕事で稼ぎます。そのお金でパーツを買い、もっと大きなモデルを動かしましょう。',
+p2h: '自分で直す',
+p2p: 'はんだ付け、ホコリ掃除、グリス塗り、ケーブル整理。短いミニゲームでPCを手入れします。',
+p3h: 'パーツの相場を見る',
+p3p: 'BTC、GPU、RAMの価格は動き続けます。お金があっても、電源の容量が足りなければ先に電源を替えることになります。',
+p4h: '自分のAIモデルを学習させて公開する',
+p4p: 'ゼロから学習した最初のAIは、半分でたらめを書きます。そこで公開モデルをダウンロードし、GPUに合わせて量子化して、自分のデータでファインチューニングします。',
+p5h: 'ワンルームからデータセンターへ',
+p5p: 'ミニPCをつないでクラスターを作り、ラックをサーバーで埋めましょう。小さなワンルームから大型データセンターまで、全部で8か所あります。',
+discord: 'Discordで意見を送る',
+newTag: 'ビルド19の新要素',
+newH: '自分の手でやることが増えました',
+newSub: 'ひとつ選んで動画でご覧ください。',
+padT: '相変化シート',
+vramT: 'VRAM改造',
+fanT: 'ファンの向き',
+dcT: 'データセンター',
+padH: '冷蔵庫から出してCPUへ',
+padP: '冷やしておいたシートをCPUの大きさに切り、フィルムをはがして貼ります。熱で溶けてすき間を埋め、CPUの温度が下がります。',
+vramH: 'メモリチップを交換してVRAMを増やす',
+vramP: '熱風でチップを外し、容量の大きいチップを載せます。スキップはできなくなったので、結果は腕しだい。失敗するとGPUが壊れることもあります。',
+fanH: 'ファンを1つ逆に付けるだけで熱くなります',
+fanP: '側面と底面にはリバースファンを付けます。空気の流れを表示すると、風の通り道とパーツの温度が見えます。',
+dcH: '土地から始めて5段階で建てます',
+dcP: '土地、電力、冷却、建物、サーバーホールの順に大型データセンターを建て、名前も自分で付けましょう。',
+newMore: 'ほかにも、電圧調整、RAMオーバークロック、新しい配線作業、机に置くNAS、ちょっと不器用なファイル整理AIが加わりました。',
+moreH: 'ほかにもこんなことができます',
+hackT: 'ハッカソン',
+hackP: '毎週土曜に開催。制作時間は2時間です。途中のトラブルを乗り越え、ステージでデモを見せましょう。賞金はチームメイトと分け合います。',
+prismT: 'オープンプリズム',
+prismP: '毎週、全プレイヤーでひとつの公開モデルを育てます。データ整理やGPUの提供で参加しましょう。完成したモデルは全員がもらえ、手伝った人は先に受け取れます。',
+hubT: 'モデルハブ',
+hubP: '自分でチューニングしたモデルを販売するか、無料で公開しましょう。ベンチマークの点数がよければダウンロードが増え、コミュニティがその点数を確かめます。',
+creT: 'AIインフルエンサー',
+creP: '写真、ショート動画、歌のカバー、ライブ配信を自分のAIに任せましょう。うちの猫をスターにすることもできます。案件は慎重に選んでください。',
+rankT: 'ランキング',
+rankP: '自分のAIが1日1回テストを受けます。階級は3つで、デイリーと週間のランキングがあります。参加するだけで報酬がもらえます。',
+petT: '猫と犬',
+petP: '初日から近所の猫が遊びに来ます。猫や犬を迎えて名前をつけましょう。暖かいPCの上で昼寝をして、タップすると返事をします。',
+bandH: 'あなたのAIは猫のごはん代を稼げますか？',
+note: 'オープンテスト中は課金も広告もありません。開発中のため、内容は変わることがあります。',
+follow: '開発の最新情報',
+followSub: 'ビルド情報、短い動画、ご意見の場。普段お使いの場所でどうぞ。',
+policies: 'Local LLM Tycoon の規約',
+privacy: 'プライバシーポリシー',
+terms: '利用規約',
+del: 'アカウント削除',
+ios: 'iPhoneでプレイ',
+iosNote: 'iPhoneの場合は、先にAppleのTestFlightアプリをインストールしてください。iOS 16以降が必要です。',
+shots: ['このPCがごはん代を稼ぐ', 'GPUもファンの向きも自分で', '自分の部屋からデータセンターへ', '初めて作ったAIのひと言', '自分のAIの実力は？', 'CPUに合わせてシートをカット', '自分のAIでチャンネルを育てる', '最初の部屋と今の部屋']
+},
+'zh-TW': {
+other: '喵星大破壞！',
+navScreens: '遊戲畫面',
+playShort: 'Google Play',
+tag: 'Android 與 iPhone 公開測試',
+lead: 'Dave 叔叔把一台舊電腦和一間小房間交給了你。從第一天和叔叔傳訊息開始，靠一份份酬勞，把自己的 AI 公司慢慢做大的大亨遊戲。',
+play: '在 Google Play 上遊玩',
+videos: '在 YouTube 看更多影片',
+f0: '種 3D 電腦零件',
+f1: '個住家與機房',
+f2: '隻寵物（最多）',
+f3: '項成就',
+f4: '種語言',
+screensH: '遊戲畫面',
+screensSub: '從第一個房間到大型資料中心。向旁邊滑動瀏覽，點一下可以放大。',
+doH: '你會做這些事',
+p1h: '先賺貓咪的飯錢',
+p1p: '你出門跑外送時，家裡的電腦也在跑 AI 案子。用賺來的錢買零件，跑更大的模型。',
+p2h: '自己動手修',
+p2p: '焊接、清灰塵、塗散熱膏、整理線材。用簡短的小遊戲保養你的電腦。',
+p3h: '關注零件行情',
+p3p: 'BTC、GPU 和記憶體的價格不斷變動。就算有錢，電源供應器容量不夠，也得先換電源。',
+p4h: '訓練並發布自己的 AI',
+p4p: '從零訓練的第一個 AI，寫出來一半是胡言亂語。所以先下載公開模型，量化成顯示卡裝得下的大小，再用自己的資料微調。',
+p5h: '從套房到資料中心',
+p5p: '把迷你電腦串成叢集，再用伺服器填滿機櫃。從小套房到大型資料中心，一共 8 個據點。',
+discord: '到 Discord 提供意見',
+newTag: 'Build 19 新內容',
+newH: '親手做的事變多了',
+newSub: '選一個，看影片了解。',
+padT: '相變導熱片',
+vramT: 'VRAM 改裝',
+fanT: '風扇方向',
+dcT: '資料中心',
+padH: '從冰箱拿出來，貼到 CPU 上',
+padP: '把冰過的導熱片裁成 CPU 的大小，撕掉膠膜再貼上。受熱後會融化、填滿縫隙，CPU 就更涼。',
+vramH: '更換記憶體晶片，擴充 VRAM',
+vramP: '用熱風槍取下晶片，換上容量更大的。這項作業不能再跳過，成果全看你的手藝，失手時 GPU 也可能故障。',
+fanH: '只要裝反一個風扇，機殼就會變熱',
+fanP: '側面和底部要裝反葉風扇。打開氣流顯示，就能看到空氣怎麼走、每個零件有多熱。',
+dcH: '從土地開始，分五個階段興建',
+dcP: '依序完成土地、電力、冷卻、廠房和伺服器機房，再替你的大型資料中心取個名字。',
+newMore: '另外還有電壓調整、記憶體超頻、全新理線、桌上型 NAS，以及笨手笨腳的檔案整理 AI。',
+moreH: '還能做這些事',
+hackT: '黑客松',
+hackP: '每週六舉行，製作時間 2 小時。處理途中的突發狀況，再上台展示成果。獎金會分一部分給隊友。',
+prismP: '每週所有玩家一起訓練一個公開模型。你可以整理資料或提供 GPU。完成後人人都能拿到，出過力的人先拿到。',
+hubT: '模型市集',
+hubP: '把自己微調的模型拿來賣，或免費公開。基準測試分數好，下載量就會增加，社群也會再驗證一次分數。',
+creT: 'AI 網紅',
+creP: '把照片、短影音、翻唱和直播交給你的 AI。也可以把家裡的貓咪捧成明星。業配要慎選。',
+rankT: '排行榜',
+rankP: '你的 AI 每天接受一次測試。分成三個量級，有每日和每週排行，只要參加就有獎勵。',
+petT: '貓咪與狗狗',
+petP: '第一天就有附近的貓咪來串門子。領養貓咪和狗狗，幫牠們取名字。牠們會窩在暖暖的電腦上打盹，點一下還會回應你。',
+bandH: '你的 AI 賺得到貓咪的飯錢嗎？',
+note: '公開測試期間沒有內購，也沒有廣告。遊戲仍在開發中，內容可能會變動。',
+follow: '追蹤開發消息',
+followSub: '版本消息、短片與意見交流，選你平常用的平台。',
+policies: 'Local LLM Tycoon 條款',
+privacy: '隱私權政策',
+terms: '服務條款',
+del: '刪除帳號',
+ios: '在 iPhone 上遊玩',
+iosNote: 'iPhone 請先安裝 Apple 的 TestFlight App，並需要 iOS 16 以上版本。',
+shots: ['這台電腦賺貓罐頭錢', '從 GPU 到風扇方向都能調', '從房間到資料中心', '我的第一個 AI 這麼說', '我的 AI 有多強？', '照 CPU 尺寸裁切導熱片', '用自己的 AI 經營頻道', '最初的房間，現在的家']
+},
+de: {
+other: 'Miau-Crash!',
+navScreens: 'Screenshots',
+playShort: 'Google Play',
+tag: 'Offener Test für Android und iPhone',
+lead: 'Onkel Dave überlässt dir seinen alten PC und ein winziges Zimmer. Dieses Tycoon-Spiel beginnt mit einem kurzen Chat mit ihm, und Auftrag für Auftrag baust du deine eigene KI-Firma auf.',
+play: 'Bei Google Play spielen',
+videos: 'Mehr Videos auf YouTube',
+f0: '3D-PC-Teile',
+f1: 'Wohnungen und Serverräume',
+f2: 'Haustiere maximal',
+f3: 'Erfolge',
+f4: 'Sprachen',
+screensH: 'Im Spiel',
+screensSub: 'Vom ersten Zimmer bis zum großen Rechenzentrum. Scrolle zur Seite und tippe zum Vergrößern.',
+doH: 'Das machst du',
+p1h: 'Erst das Katzenfutter verdienen',
+p1p: 'Während du Lieferungen ausfährst, erledigt dein PC zu Hause einen KI-Job. Vom Lohn kaufst du Teile, die größere Modelle schaffen.',
+p2h: 'Selbst reparieren',
+p2p: 'Löten, Staub entfernen, Wärmeleitpaste auftragen, Kabel ordnen. Kurze Minispiele halten deinen PC in Schuss.',
+p3h: 'Den Teilemarkt beobachten',
+p3p: 'Die Preise für BTC, GPUs und RAM bewegen sich ständig. Auch mit genug Geld brauchst du manchmal erst ein stärkeres Netzteil.',
+p4h: 'Eigene KI trainieren und veröffentlichen',
+p4p: 'Deine erste KI, von null trainiert, schreibt halb Unsinn. Also lädst du ein offenes Modell herunter, quantisierst es passend für deine GPU und trainierst es mit eigenen Daten nach.',
+p5h: 'Vom Einzimmerapartment zum Rechenzentrum',
+p5p: 'Verbinde Mini-PCs zu einem Cluster und fülle deine Racks mit Servern. Insgesamt acht Orte, vom kleinen Zimmer bis zum großen Rechenzentrum.',
+discord: 'Feedback auf Discord geben',
+newTag: 'Neu in Build 19',
+newH: 'Mehr Handarbeit für dich',
+newSub: 'Wähle eins aus und sieh es dir im Video an.',
+padT: 'Phasenwechsel-Pad',
+vramT: 'VRAM-Mod',
+fanT: 'Lüfterrichtung',
+dcT: 'Rechenzentrum',
+padH: 'Vom Kühlschrank auf die CPU',
+padP: 'Schneide das gekühlte Pad auf die Größe deiner CPU zu, zieh die Folie ab und leg es auf. Durch die Wärme schmilzt es in die Lücken, und die CPU bleibt kühler.',
+vramH: 'Neue Speicherchips, mehr VRAM',
+vramP: 'Löse die Chips mit Heißluft und setz größere ein. Überspringen geht nicht mehr, es kommt auf dein Geschick an. Ein Fehler kann die GPU beschädigen.',
+fanH: 'Ein Lüfter falsch herum, und es wird heiß',
+fanP: 'An die Seite und den Boden kommen Reverse-Lüfter. Die Luftstrom-Ansicht zeigt, wohin die Luft zieht und wie heiß jedes Teil ist.',
+dcH: 'In fünf Phasen gebaut, vom Grundstück an',
+dcP: 'Grundstück, Strom, Kühlung, Gebäude, dann die Serverhalle. Am Ende gibst du deinem großen Rechenzentrum einen Namen.',
+newMore: 'Außerdem neu: Spannung einstellen, RAM übertakten, neue Verkabelung, ein NAS für den Schreibtisch und eine tollpatschige KI, die deine Dateien aufräumt.',
+moreH: 'Und das gibt es auch noch',
+hackP: 'Jeden Samstag. Du hast zwei Stunden zum Bauen, meisterst Pannen und zeigst dann deine Demo auf der Bühne. Dein Team bekommt einen Teil des Preisgelds.',
+prismP: 'Jede Woche trainieren alle Spieler gemeinsam ein offenes Modell. Hilf mit, indem du Daten aufräumst oder GPUs leihst. Das fertige Modell bekommen alle, Helfer zuerst.',
+hubT: 'Modell-Hub',
+hubP: 'Verkauf dein getuntes Modell oder gib es kostenlos frei. Gute Benchmark-Werte bringen mehr Downloads, und die Community prüft sie nach.',
+creT: 'KI-Influencer',
+creP: 'Überlass deiner KI Fotos, Kurzvideos, Song-Cover und Livestreams. Auch dein Haustier kann zum Star werden. Such dir Sponsoren gut aus.',
+rankT: 'Ranglisten',
+rankP: 'Deine KI macht einen Test pro Tag. Drei Gewichtsklassen, Tages- und Wochenrangliste, und wer mitmacht, bekommt eine Belohnung.',
+petT: 'Katzen und Hunde',
+petP: 'Schon am ersten Tag schaut eine Nachbarskatze vorbei. Nimm Katzen und Hunde auf und gib ihnen Namen. Sie dösen auf dem warmen PC und antworten, wenn du sie antippst.',
+bandH: 'Kann deine KI das Katzenfutter bezahlen?',
+note: 'Während des offenen Tests gibt es weder Werbung noch Käufe. Das Spiel ist noch in Entwicklung, Inhalte können sich ändern.',
+follow: 'Entwicklung verfolgen',
+followSub: 'Build-Notizen, Clips und Feedback. Wähle den Ort, den du ohnehin nutzt.',
+policies: 'Richtlinien für Local LLM Tycoon',
+privacy: 'Datenschutzerklärung',
+terms: 'Nutzungsbedingungen',
+del: 'Konto löschen',
+ios: 'Auf dem iPhone spielen',
+iosNote: 'Auf dem iPhone installierst du zuerst die App TestFlight von Apple. Du brauchst iOS 16 oder neuer.',
+shots: ['Dieser PC zahlt das Katzenfutter', 'GPU wählen, Luftstrom lenken', 'Vom Zimmer zum Rechenzentrum', 'Was meine erste KI sagte', 'Wie gut ist meine KI?', 'Pad passend zur CPU schneiden', 'Mit KI einen Kanal aufbauen', 'Mein Zimmer, damals und heute']
+},
+fr: {
+other: 'Miaou Crash !',
+navScreens: 'Captures',
+playShort: 'Google Play',
+tag: 'Test ouvert Android et iPhone',
+lead: 'L\'oncle Dave te laisse son vieux PC et une petite pièce. Ce jeu de gestion commence par un simple message de sa part et, paie après paie, tu bâtis ta propre entreprise d\'IA.',
+play: 'Jouer sur Google Play',
+videos: 'Plus de vidéos sur YouTube',
+f0: 'pièces PC en 3D',
+f1: 'logements et salles de serveurs',
+f2: 'animaux au maximum',
+f3: 'succès',
+f4: 'langues',
+screensH: 'Dans le jeu',
+screensSub: 'De la première pièce au grand data center. Fais défiler sur le côté et touche une image pour l’agrandir.',
+doH: 'Ce que tu fais',
+p1h: 'D\'abord, payer les croquettes',
+p1p: 'Pendant que tu livres des commandes, ton PC fait un job IA à la maison. Avec la paie, achète des pièces capables de faire tourner de plus gros modèles.',
+p2h: 'Tout réparer toi-même',
+p2p: 'Soudure, dépoussiérage, pâte thermique, rangement des câbles. De courts mini-jeux gardent ton PC en état.',
+p3h: 'Surveiller le marché des composants',
+p3p: 'Les prix du BTC, des GPU et de la RAM bougent sans arrêt. Même avec l\'argent, il te faudra parfois d\'abord une alimentation plus puissante.',
+p4h: 'Entraîner et publier ta propre IA',
+p4p: 'Ta première IA, entraînée de zéro, raconte une bêtise sur deux. Alors tu télécharges un modèle ouvert, tu le quantifies pour ta carte graphique et tu l\'affines avec tes propres données.',
+p5h: 'Du studio au centre de données',
+p5p: 'Relie des mini-PC en cluster, puis remplis tes baies de serveurs. Huit lieux en tout, du petit studio au grand data center.',
+discord: 'Donner ton avis sur Discord',
+newTag: 'Nouveau dans le Build 19',
+newH: 'Encore plus à faire de tes mains',
+newSub: 'Choisis-en un et regarde la vidéo.',
+padT: 'Pad thermique',
+vramT: 'Mod VRAM',
+fanT: 'Sens des ventilos',
+padH: 'Du frigo au CPU',
+padP: 'Découpe le pad à changement de phase bien froid à la taille du CPU, retire le film et pose-le. La chaleur le fait fondre dans les creux, et le CPU chauffe moins.',
+vramH: 'Change les puces mémoire, gagne en VRAM',
+vramP: 'Décolle les puces à l’air chaud et pose-en de plus grosses. Impossible de passer l’étape désormais : tout dépend de ton habileté. Un faux geste peut casser le GPU.',
+fanH: 'Un seul ventilo à l\'envers, et ça chauffe',
+fanP: 'Sur le côté et en bas, on monte des ventilateurs inversés. La vue du flux d\'air montre par où passe l\'air et la température de chaque pièce.',
+dcH: 'Cinq étapes, en commençant par le terrain',
+dcP: 'Terrain, énergie, refroidissement, bâtiment, puis salle des serveurs. Et à toi de donner un nom à ton grand data center.',
+newMore: 'Aussi au programme : réglage de la tension, overclocking de la RAM, nouveau câblage, NAS de bureau et une IA maladroite qui range tes fichiers.',
+moreH: 'Et ce n’est pas tout',
+hackP: 'Chaque samedi. Deux heures pour construire, des imprévus à gérer, puis ta démo sur scène. Tes coéquipiers touchent une part du prix.',
+prismP: 'Chaque semaine, tous les joueurs entraînent ensemble un modèle ouvert. Trie des données ou prête tes GPU. Tout le monde reçoit le modèle fini, et ceux qui ont aidé l’ont en premier.',
+hubT: 'Hub de modèles',
+hubP: 'Vends un modèle que tu as affiné, ou publie-le gratuitement. De bons scores aux benchmarks attirent plus de téléchargements, et la communauté les vérifie.',
+creT: 'Influenceur IA',
+creP: 'Confie à ton IA les photos, les vidéos courtes, les reprises et les lives. Ton animal aussi peut devenir une star. Choisis bien tes sponsors.',
+rankT: 'Classements',
+rankP: 'Ton IA passe un test par jour. Trois catégories, un classement du jour et de la semaine, et une récompense pour chaque participant.',
+petT: 'Chats et chiens',
+petP: 'Dès le premier jour, un chat du quartier passe te voir. Adopte des chats et des chiens et donne-leur un nom. Ils dorment sur le PC bien chaud et te répondent quand tu les touches.',
+bandH: 'Ton IA peut-elle payer les croquettes ?',
+note: 'Ni pub ni achats pendant le test ouvert. Le jeu est encore en développement et peut changer.',
+follow: 'Suivre le développement',
+followSub: 'Notes de version, extraits et retours. Choisis la plateforme que tu utilises déjà.',
+policies: 'Règles de Local LLM Tycoon',
+privacy: 'Politique de confidentialité',
+terms: 'Conditions d\'utilisation',
+del: 'Supprimer ton compte',
+ios: 'Jouer sur iPhone',
+iosNote: 'Sur iPhone, installe d\'abord l\'app TestFlight d\'Apple. Il faut iOS 16 ou une version plus récente.',
+shots: ['Ce PC paie les croquettes', 'Du GPU au sens des ventilos', 'De ma chambre au datacenter', 'La réponse de ma première IA', 'Que vaut mon IA ?', 'Découpe le pad à la taille du CPU', 'Fais grandir ta chaîne avec l\'IA', 'Ma chambre, avant et après']
+},
+es: {
+other: '¡Miau Crash!',
+navScreens: 'Capturas',
+playShort: 'Google Play',
+tag: 'Prueba abierta en Android y iPhone',
+lead: 'El tío Dave te deja su PC viejo y un cuartito. Este juego de gestión empieza con un mensaje suyo y, pago a pago, levantas tu propia empresa de IA.',
+play: 'Jugar en Google Play',
+videos: 'Más videos en YouTube',
+f0: 'piezas de PC en 3D',
+f1: 'casas y salas de servidores',
+f2: 'mascotas como máximo',
+f3: 'logros',
+f4: 'idiomas',
+screensH: 'Dentro del juego',
+screensSub: 'Del primer cuarto a un gran centro de datos. Desliza hacia un lado y toca para ampliar.',
+doH: 'Lo que haces',
+p1h: 'Primero, la comida del gato',
+p1p: 'Mientras haces entregas, tu PC trabaja en casa con un encargo de IA. Con lo que ganes, compra piezas que muevan modelos más grandes.',
+p2h: 'Arréglalo tú mismo',
+p2p: 'Soldadura, limpieza de polvo, pasta térmica, orden de cables. Minijuegos cortos mantienen tu PC en marcha.',
+p3h: 'Vigila el mercado de componentes',
+p3p: 'Los precios del BTC, las GPU y la RAM no paran de moverse. Aunque tengas el dinero, a veces necesitas primero una fuente más potente.',
+p4h: 'Entrena y publica tu propia IA',
+p4p: 'Tu primera IA, entrenada desde cero, escribe disparates la mitad del tiempo. Así que descargas un modelo abierto, lo cuantizas para tu GPU y lo ajustas con tus propios datos.',
+p5h: 'De una habitación a un centro de datos',
+p5p: 'Une mini PC en un clúster y llena tus racks de servidores. Ocho lugares en total, desde un cuarto pequeño hasta un gran centro de datos.',
+discord: 'Enviar comentarios en Discord',
+newTag: 'Novedades del Build 19',
+newH: 'Más cosas que haces con tus manos',
+newSub: 'Elige uno y míralo en video.',
+padT: 'Pad térmico',
+vramT: 'Mod de VRAM',
+fanT: 'Ventiladores',
+dcT: 'Centro de datos',
+padH: 'Del refrigerador a la CPU',
+padP: 'Corta el pad de cambio de fase, bien frío, a la medida de tu CPU, quita la película y colócalo. Con el calor se funde, rellena los huecos y la CPU se calienta menos.',
+vramH: 'Cambia los chips de memoria y gana VRAM',
+vramP: 'Retira los chips con aire caliente y pon otros más grandes. Ya no se puede omitir, así que todo depende de tu habilidad. Un error puede averiar la GPU.',
+fanH: 'Un ventilador al revés y sube la temperatura',
+fanP: 'En el lateral y abajo van ventiladores inversos. La vista del flujo de aire muestra por dónde pasa el aire y la temperatura de cada pieza.',
+dcH: 'En cinco etapas, empezando por el terreno',
+dcP: 'Terreno, energía, refrigeración, edificio y, al final, la sala de servidores. Luego ponle nombre a tu gran centro de datos.',
+newMore: 'También hay ajuste de voltaje, overclock de RAM, nuevo cableado, un NAS de mesa y una IA torpe que ordena tus archivos.',
+moreH: 'Y hay más',
+hackT: 'Hackatón',
+hackP: 'Cada sábado. Tienes dos horas para crear, resuelves imprevistos y muestras tu demo en el escenario. Tu equipo se lleva una parte del premio.',
+prismP: 'Cada semana todos los jugadores entrenan juntos un modelo abierto. Ayuda ordenando datos o prestando tus GPU. Todos reciben el modelo terminado, y quienes ayudaron, antes.',
+hubT: 'Hub de modelos',
+hubP: 'Vende un modelo que hayas ajustado o publícalo gratis. Una buena puntuación en los benchmarks trae más descargas, y la comunidad la comprueba.',
+creT: 'Influencer de IA',
+creP: 'Deja que tu IA haga las fotos, los videos cortos, los covers y los directos. Tu mascota también puede ser la estrella. Elige bien a tus patrocinadores.',
+rankT: 'Clasificaciones',
+rankP: 'Tu IA hace una prueba al día. Tres categorías, clasificación diaria y semanal, y un premio para todos los que participan.',
+petT: 'Gatos y perros',
+petP: 'Desde el primer día te visita un gato del barrio. Adopta gatos y perros y ponles nombre. Duermen sobre el PC calentito y responden cuando los tocas.',
+bandH: '¿Puede tu IA pagar la comida del gato?',
+note: 'Sin anuncios ni compras durante la prueba abierta. El juego sigue en desarrollo y puede cambiar.',
+follow: 'Sigue el desarrollo',
+followSub: 'Notas de versión, clips y comentarios. Elige el sitio que ya usas.',
+policies: 'Políticas de Local LLM Tycoon',
+privacy: 'Política de privacidad',
+terms: 'Términos del servicio',
+del: 'Eliminar tu cuenta',
+ios: 'Jugar en iPhone',
+iosNote: 'En iPhone, instala primero la app TestFlight de Apple. Necesitas iOS 16 o posterior.',
+shots: ['Este PC paga la comida del gato', 'Elige la GPU y dirige el aire', 'De mi cuarto al centro de datos', 'Lo que dijo mi primera IA', '¿Qué tan buena es mi IA?', 'Corta el pad para tu CPU', 'Haz crecer tu canal con IA', 'Mi cuarto, antes y ahora']
+}
+};
+const EN_SHOTS = ['This PC feeds the cat', 'Pick a GPU. Set the airflow.', 'From bedroom to data center', 'My first AI\'s reply', 'How good is my AI?', 'Cut the pad to fit the CPU', 'Grow a channel with AI', 'My room, then and now'];
+
+// The public link of the TestFlight group.
+const TESTFLIGHT = 'https://testflight.apple.com/join/NjkHg1d4';
+const iphone = /iPhone|iPod/.test(navigator.userAgent);
+
+const sel = document.getElementById('lang'), items = document.querySelectorAll('[data-i]');
+const trailer = document.getElementById('trailer'), short = document.getElementById('short');
+const vids = document.querySelectorAll('video[data-v]');
+items.forEach(e => e.dataset.en = e.textContent);
+
+const shots = document.getElementById('shots');
+const imgs = EN_SHOTS.map(() => {
+  const i = new Image(720, 1280);
+  i.loading = 'lazy'; i.decoding = 'async';
+  shots.append(i);
+  return i;
+});
+const step = d => shots.scrollBy({ left: d * (imgs[0].offsetWidth + 16) * 2, behavior: 'smooth' });
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+
+// Screenshot viewer.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+let at = 0;
+const show = n => { at = (n + imgs.length) % imgs.length; lbImg.src = imgs[at].src; lbImg.alt = imgs[at].alt; };
+imgs.forEach((img, n) => img.onclick = () => { show(n); lb.showModal(); });
+
+// Build 19 tabs: one video at a time.
+const tabs = [...document.querySelectorAll('.tabs button')];
+const tab = name => tabs.forEach(b => {
+  const on = b.dataset.f === name, panel = document.getElementById('f-' + b.dataset.f);
+  b.setAttribute('aria-selected', on);
+  panel.hidden = !on;
+  if (!on) panel.querySelector('video').pause();
+});
+tabs.forEach(b => b.onclick = () => tab(b.dataset.f));
+document.getElementById('lbPrev').onclick = () => show(at - 1);
+document.getElementById('lbNext').onclick = () => show(at + 1);
+document.getElementById('lbClose').onclick = () => lb.close();
+lb.onclick = e => { if (e.target === lb) lb.close(); };
+lb.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+
+// This film has no words in it, so it is the same in every language.
+document.querySelectorAll('video[data-one]').forEach(v => { v.poster = '/assets/llm/b19/' + v.dataset.one + '.webp'; v.src = '/assets/llm/b19/' + v.dataset.one + '.mp4'; });
+
+const plays = document.querySelectorAll('[data-play]'), legal = document.querySelectorAll('[data-legal]');
+// On an iPhone the way to TestFlight comes first, and every other button to the store leads there too.
+const ios = document.querySelectorAll('[data-ios]');
+ios.forEach(a => {
+  a.href = TESTFLIGHT;
+  if (!iphone) return;
+  a.previousElementSibling.classList.remove('main');
+  a.classList.add('main');
+  a.parentNode.prepend(a);
+});
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vnow = '';
+const set = lang => {
+  const t = T[lang] || {}, names = t.shots || EN_SHOTS, dir = '/assets/llm/b19/' + lang + '/';
+  document.documentElement.lang = lang;
+  sel.value = lang;
+  items.forEach(e => e.textContent = t[e.dataset.i] || e.dataset.en);
+  plays.forEach(a => a.href = 'https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon&hl=' + lang);
+  if (iphone) plays.forEach(a => {
+    if (a.closest('.social') || a.parentNode.querySelector('[data-ios]')) return;
+    a.href = TESTFLIGHT;
+    a.textContent = a.dataset.i === 'playShort' ? 'TestFlight' : t.ios || ios[0].dataset.en;
+  });
+  // The English page of the policies holds the Korean text too.
+  legal.forEach(a => a.href = '/local-llm-tycoon/' + (lang === 'en' || lang === 'ko' ? '' : lang.toLowerCase() + '/') + a.dataset.legal);
+  imgs.forEach((img, n) => { img.src = dir + '0' + (n + 1) + '.webp'; img.alt = names[n]; });
+  if (dir !== vnow) {
+    vnow = dir;
+    vids.forEach(v => { v.pause(); v.poster = dir + v.dataset.v + '.webp'; v.src = dir + v.dataset.v + '.mp4'; });
+    if (!calm) trailer.play().catch(() => {});
+  }
+};
+sel.onchange = () => { try { localStorage.lang = sel.value; } catch (e) {} set(sel.value); };
+
+const pick = () => {
+  try { if (localStorage.lang && (localStorage.lang === 'en' || T[localStorage.lang])) return localStorage.lang; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || 'en']) {
+    const low = l.toLowerCase(), two = low.slice(0, 2);
+    if (two === 'zh') { if (/tw|hk|mo|hant/.test(low)) return 'zh-TW'; continue; }
+    if (two === 'en' || T[two]) return two;
+  }
+  return 'en';
+};
+
+// Videos play (muted) only while they are on screen; never for people who asked for less motion.
+if (!calm && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !e.target.hidden) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: .5 });
+  [trailer, short].forEach(v => io.observe(v));
+  // Sections fade in as they come on screen.
+  document.documentElement.classList.add('js');
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.reveal').forEach(e => ro.observe(e));
+}
+set(pick());
+}
+</script>
+</body>
+</html>
