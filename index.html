@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local LLM Tycoon | One More Box</title>
-<meta name="description" content="Build PCs, train your own AI and grow from one room to a data center. Local LLM Tycoon by One More Box is in open test for Android on Google Play and for iPhone on TestFlight.">
+<title>One More Box | Kablameow! &amp; Local LLM Tycoon</title>
+<meta name="description" content="Launch cats and wreck the living room in Kablameow! or build your own AI company in Local LLM Tycoon. Two mobile games from One More Box.">
 <link rel="canonical" href="https://onemoreboxplz-dev.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One More Box">
-<meta property="og:title" content="Local LLM Tycoon, a game by One More Box">
-<meta property="og:description" content="Build PCs, train your own AI and grow from one room to a data center. In open test for Android on Google Play and for iPhone on TestFlight.">
+<meta property="og:title" content="One More Box | Kablameow! &amp; Local LLM Tycoon">
+<meta property="og:description" content="Launch cats and wreck the living room in Kablameow! or build your own AI company in Local LLM Tycoon. Two mobile games from One More Box.">
 <meta property="og:url" content="https://onemoreboxplz-dev.github.io/">
 <meta property="og:image" content="https://onemoreboxplz-dev.github.io/assets/social-b19.jpg">
 <meta property="og:image:width" content="1200">
@@ -49,10 +49,32 @@ nav a:hover { color: var(--ink); }
 #lang:hover { border-color: var(--soft); }
 
 .hero { background: radial-gradient(900px 480px at 85% 0%, rgba(245,166,35,.13), transparent 70%), radial-gradient(700px 420px at 0% 100%, rgba(95,227,196,.08), transparent 70%); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 48px); padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); }
 .tag { font-family: var(--px); display: inline-block; padding: 5px 12px; border: 1px solid rgba(95,227,196,.45); border-radius: 999px; color: var(--teal); font-size: 14px; line-height: 1.4; }
-h1 { margin-top: 18px; }
-h1 img { width: min(100%, 480px); height: auto; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 861px) {
+    .hero .wrap { row-gap: 0; }
+    .hero .wrap article { display: grid; grid-row: span 6; grid-template-rows: subgrid; justify-items: start; }
+    .hero article .links { margin-top: 0; }
+  }
+}
+.game-title { display: flex; align-items: center; gap: 14px; font: 700 clamp(22px, 2.5vw, 31px)/1.3 var(--px); }
+.game-title img { width: clamp(54px, 6vw, 72px); height: auto; border-radius: 20%; }
+.game-title a { text-decoration: none; }
+.game-title a:hover { text-decoration: underline; }
+.game-title .wordmark { width: min(75%, 325px); border-radius: 0; }
+.hero article { display: flex; flex-direction: column; align-items: flex-start; }
+.hero .frame { width: 100%; position: relative; display: block; margin: 22px 0; }
+.hero .frame .watch { position: absolute; inset: 0; display: grid; place-items: center; background: #14090018; }
+.watch svg { width: 64px; height: 64px; color: white; filter: drop-shadow(0 2px 5px #0008); }
+a.frame:hover .watch { background: #14090035; }
+.hero .links { margin-top: auto; padding-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .links .btn { padding: 10px 16px; font-size: 15px; min-height: 46px; }
+.hero .links a:not(.btn) { color: var(--soft); font-size: 15px; align-self: center; }
+.hero .note a { color: var(--teal); }
+#kablameow .tag { color: #ffbd81; border-color: #ffbd8170; }
+#kablameow .btn.main { background: #ffb372; border-color: #ffb372; }
+.hero .hidden-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hero p.lead { margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 30em; }
 /* Buttons side by side are the same size. */
 .cta { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; margin-top: 28px; max-width: 100%; }
@@ -141,10 +163,16 @@ dd { overflow-wrap: anywhere; }
 .about li + li { margin-top: 10px; }
 footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 
-@media (max-width: 980px) { nav { display: none; } }
+@media (max-width: 980px) {
+  header .wrap { flex-wrap: wrap; padding-top: 8px; gap: 0; }
+  nav { width: 100%; order: 3; gap: 22px; }
+  nav a { padding: 0; font-size: 14px; }
+  nav a[href="#studio"], nav a[href="#about"] { display: none; }
+  html { scroll-padding-top: 106px; }
+}
 @media (max-width: 860px) {
   .hero .wrap, .feature { grid-template-columns: minmax(0, 1fr); }
-  .hero .frame { order: -1; }
+  .hero article + article { padding-top: 36px; border-top: 1px solid var(--line); }
   .about .wrap { grid-template-columns: minmax(0, 1fr); }
   .feature .phone { order: 0; }
   .social, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -165,7 +193,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
   dialog[open] { flex-wrap: wrap; align-content: center; }
   dialog #lbImg { order: -1; }
 }
-@media (max-width: 460px) { .brand span { display: none; } }
+@media (max-width: 380px) { header .brand span { font-size: 14px; } .brand { gap: 5px; } #lang { font-size: 13px; padding: 0 4px; } }
 @media (max-width: 360px) { .tabs button { padding: 10px 4px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shots img, .social a { transition: none; } }
 </style>
@@ -173,7 +201,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><img src="assets/logo.webp" width="40" height="40" alt=""><span>One More Box</span></a>
-<nav aria-label="Main"><a href="#game" data-i="navGame">Game</a><a href="#screens" data-i="navScreens">Screens</a><a href="#build19" data-i="navNew">Build 19</a><a href="#studio" data-i="navStudio">Studio</a><a href="#about" data-i="company">Company</a></nav>
+<nav aria-label="Main"><a href="#kablameow" data-k="name">Kablameow!</a><a href="#game">Local LLM Tycoon</a><a href="#studio" data-i="navStudio">Studio</a><a href="#about" data-i="company">Company</a></nav>
 <select id="lang" aria-label="Language">
 <option value="en">English</option>
 <option value="ko">한국어</option>
@@ -183,25 +211,40 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <option value="fr">Français</option>
 <option value="es">Español</option>
 </select>
-<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="playShort">Google Play</a>
+
 </div></header>
 <main>
 
-<section class="hero" id="game"><div class="wrap">
-<div>
-<span class="tag" data-i="tag">Android &amp; iPhone open test</span>
-<h1><img src="assets/llm/title.webp" width="996" height="148" alt="Local LLM Tycoon"></h1>
-<p class="lead" data-i="lead">Uncle Dave hands you an old PC and a cramped room. This tycoon game starts with a text from him, and paycheck by paycheck you build your own AI company.</p>
-<div class="cta">
-<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a>
-<a class="btn" data-ios data-i="ios">Play on iPhone</a>
-<a class="btn" href="https://www.youtube.com/@OneMoreBox-dev" data-i="videos">More videos on YouTube</a>
+<section class="hero"><div class="wrap">
+<h1 class="hidden-title">One More Box</h1>
+<article id="kablameow">
+<h2 class="game-title"><img src="assets/kablameow/icon.png" width="1024" height="1024" alt=""><a href="#kablameow" data-k="name">Kablameow!</a></h2>
+<a class="frame" data-cat-video href="https://www.youtube.com/watch?v=d8ldFlA11OE" aria-label="Kablameow! trailer">
+<img src="assets/kablameow/play.webp" width="1920" height="1080" alt="">
+<span class="watch" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#100b09" fill-opacity=".78" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M26 19v26l20-13z"/></svg></span>
+</a>
+<span class="tag" data-k="genre">Out now on Android</span>
+<p class="lead" data-k="lead">The front door clicks shut. Pull back, let go and send a cat flying through the living room. All 15 cats have their own skills. Pet the culprit and the next repair bill might be even bigger.</p>
+<div class="links">
+<a class="btn main" id="cat-play" href="https://play.google.com/store/apps/details?id=com.onemorebox.kablameow">Google Play</a>
+<a class="btn" data-cat-video href="https://www.youtube.com/watch?v=d8ldFlA11OE" data-k="watch">Watch trailer</a>
 </div>
-<p class="note" data-i="iosNote">On iPhone, install Apple's TestFlight app first. You need iOS 16 or later.</p>
-</div>
+<p class="note" data-k="caption">Gameplay from development build 1.0.4 · Japanese UI</p>
+</article>
+<article id="game">
+<h2 class="game-title"><img src="assets/llm/icon.webp" width="72" height="72" alt=""><img class="wordmark" src="assets/llm/title.webp" width="996" height="148" alt="Local LLM Tycoon"></h2>
 <div class="frame">
 <video id="trailer" data-v="trailer" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Local LLM Tycoon gameplay trailer"></video>
 </div>
+<span class="tag" data-i="tag">Android &amp; iPhone open test</span>
+<p class="lead" data-i="lead">Uncle Dave hands you an old PC and a cramped room. This tycoon game starts with a text from him, and paycheck by paycheck you build your own AI company.</p>
+<div class="links">
+<a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play>Google Play</a>
+<a class="btn" data-ios data-i="ios">Play on iPhone</a>
+<a href="https://www.youtube.com/@OneMoreBox-dev" data-i="videos">More videos on YouTube</a>
+</div>
+<p class="note" data-i="iosNote">On iPhone, install Apple's TestFlight app first. You need iOS 16 or later.</p>
+</article>
 </div></section>
 
 <section class="facts" aria-label="Facts"><div class="wrap"><ul>
@@ -329,6 +372,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"One More Box","url":"https://onemoreboxplz-dev.github.io/","logo":"https://onemoreboxplz-dev.github.io/assets/logo-180.png","email":"onemoreboxplz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Busan","addressCountry":"KR"},"sameAs":["https://x.com/OneMoreBoxDev","https://bsky.app/profile/onemorebox.bsky.social","https://www.youtube.com/@OneMoreBox-dev","https://www.instagram.com/onemoreboxplz/","https://onemorebox.itch.io/local-llm-tycoon","https://github.com/onemoreboxplz-dev"]},
+{"@type":"VideoGame","name":"Kablameow!","operatingSystem":"Android","applicationCategory":"GameApplication","image":"https://onemoreboxplz-dev.github.io/assets/kablameow/icon.png","url":"https://play.google.com/store/apps/details?id=com.onemorebox.kablameow","publisher":{"@type":"Organization","name":"One More Box"}},
 {"@type":"VideoGame","name":"Local LLM Tycoon","description":"A tycoon game about building PCs and running AI models.","operatingSystem":"Android, iOS","applicationCategory":"GameApplication","gamePlatform":["Android","iOS"],"inLanguage":["en","ko","ja","zh-TW","de","fr","es"],"image":"https://onemoreboxplz-dev.github.io/assets/social-b19.jpg","url":"https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon","publisher":{"@type":"Organization","name":"One More Box"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 ]}
 </script>
@@ -846,7 +890,25 @@ ios.forEach(a => {
 });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let vnow = '';
+const cats = {
+  ko: ['냥장창!', 'Android 출시', '집사가 현관문을 닫는 순간, 고양이들의 하루가 시작됩니다. 쭉 당겼다 놓으면 거실이 와장창! 저마다 스킬이 다른 고양이 15마리를 만나 보세요. 범인을 쓰다듬어 주면… 다음 수리비가 더 나올지도 몰라요.', '트레일러 보기', '개발판 1.0.4 플레이 화면 · 일본어 UI'],
+  ja: ['にゃんクラッシュ！', 'Android 版配信中', '飼い主が出かけたら、ネコをぐいっと引っぱって、パッと離そう。リビングの家具が次々にガッシャーン！スキルの違う15匹のネコたち。犯人をなでると、次の修理代はもっと高くなるかも？', '予告編を見る', '開発版 1.0.4 のプレイ画面（日本語）'],
+  'zh-TW': ['喵星大破壞！', 'Android 版已上架', '貓奴一出門，貓咪就開工！往後拉，放手，看著客廳裡的家具倒成一片。15 隻貓咪各有絕招，摸摸闖禍的那隻，下次的維修費可能又要漲了。', '觀看英文預告', '開發版 1.0.4 遊戲畫面 · 日文介面'],
+  de: ['Miau-Crash!', 'Jetzt für Android erhältlich', 'Kaum ist die Tür zu, fliegen die Möbel! Zieh die Katze zurück und lass los. Jede der 15 Katzen hat ihre eigene Fähigkeit. Streichelst du den kleinen Übeltäter, fällt die nächste Rechnung vielleicht noch höher aus.', 'Trailer ansehen', 'Spielszene aus der Entwicklungsversion 1.0.4 · Japanische Oberfläche'],
+  fr: ['Miaou Crash !', 'Disponible sur Android', 'La porte se ferme. Tire, lâche et regarde les meubles du salon valser ! Chacun des 15 chats a son propre talent. Une caresse au coupable et la prochaine facture risque d’être encore plus salée.', 'Bande-annonce en anglais', 'Version de développement 1.0.4 · Interface en japonais'],
+  es: ['¡Miau Crash!', 'Disponible en Android', 'En cuanto se cierra la puerta, empieza el caos. Tira del gato, suelta y mira cómo vuelan los muebles. Cada uno de los 15 gatos tiene una habilidad propia. Si acaricias al culpable, quizá la próxima factura sea aún mayor.', 'Tráiler en inglés', 'Versión de desarrollo 1.0.4 · Interfaz en japonés']
+};
+const catVideos = { en: 'd8ldFlA11OE', ko: '3VGuaN32igc', ja: '6E-NYjZJR5Q', de: 'R_k3VIx1YCs' };
+const catLabels = document.querySelectorAll('[data-k]');
+catLabels.forEach(e => e.dataset.en = e.textContent);
 const set = lang => {
+  const keys = ['name','genre','lead','watch','caption'];
+  catLabels.forEach(e => e.textContent = cats[lang]?.[keys.indexOf(e.dataset.k)] || e.dataset.en);
+  document.querySelectorAll('[data-cat-video]').forEach(a => {
+    a.href = 'https://www.youtube.com/watch?v=' + (catVideos[lang] || catVideos.en);
+    a.setAttribute('aria-label', document.querySelector('#kablameow [data-k="name"]').textContent + ' · ' + document.querySelector('[data-k="watch"]').textContent);
+  });
+  document.getElementById('cat-play').href = 'https://play.google.com/store/apps/details?id=com.onemorebox.kablameow&hl=' + lang;
   const t = T[lang] || {}, names = t.shots || EN_SHOTS, dir = 'assets/llm/b19/' + lang + '/';
   document.documentElement.lang = lang;
   sel.value = lang;
