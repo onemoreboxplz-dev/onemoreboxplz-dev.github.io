@@ -16,13 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Local LLM Tycoon: a cat sits on a gaming PC next to a desk">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@OneMoreBoxDev">
+<meta name="twitter:site" content="@LocalLlmtycoon">
 <meta name="theme-color" content="#120e0c">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/logo-180.png">
 <style>
-@font-face { font-family: "Galmuri11"; src: url(/assets/fonts/galmuri11-bold.woff2?v=4) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Cubic11"; src: url(/assets/fonts/cubic11.woff2?v=4) format("woff2"); font-display: swap; }
+@font-face { font-family: "Galmuri11"; src: url(/assets/fonts/galmuri11-bold.woff2?v=6) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cubic11"; src: url(/assets/fonts/cubic11.woff2?v=6) format("woff2"); font-display: swap; }
 :root { --px: "Galmuri11", system-ui, "Malgun Gothic", sans-serif; color-scheme: dark; --bg: #120e0c; --panel: #1b1512; --ink: #f6eee3; --soft: #b7ab9c; --line: #34291f; --accent: #f5a623; --teal: #5fe3c4; }
 :lang(ja), :lang(zh-TW) { --px: "Cubic11", system-ui, "Yu Gothic UI", "Microsoft JhengHei", sans-serif; }
 * { box-sizing: border-box; min-width: 0; }
@@ -104,7 +104,12 @@ h2 em { font-style: normal; color: var(--accent); }
 .feature h3 { font-family: var(--px); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; }
 .feature p { margin-top: 12px; color: var(--soft); }
 .sub.more { margin-top: 32px; }
-#build19 h2 { margin-top: 14px; }
+#build19 h2, #build25 h2 { margin-top: 14px; }
+.reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.reel a { text-decoration: none; }
+.reel img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
+.reel a:hover img { border-color: var(--accent); }
+.reel span { display: block; margin-top: 10px; font-size: 16px; line-height: 1.45; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .cards li { padding: 24px 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .cards h3 { font-family: var(--px); font-size: 18px; line-height: 1.4; color: var(--teal); }
@@ -156,6 +161,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
   .play .wrap, .cards { grid-template-columns: minmax(0, 1fr); }
   .phone { max-width: 280px; margin: 0 auto; }
   .arrow { display: none; }
+  .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs button { padding: 10px 8px; }
   .cta { display: grid; grid-auto-flow: row; }
@@ -171,7 +177,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><img src="/assets/logo.webp" width="40" height="40" alt=""><span>One More Box</span></a>
-<nav aria-label="Main"><a href="#screens" data-i="navScreens">Screens</a><a href="#build19" data-i="navNew">Build 19</a><a href="/kablameow/" data-i="other">Kablameow!</a></nav>
+<nav aria-label="Main"><a href="#screens" data-i="navScreens">Screens</a><a href="#build25" data-i="navNew">Build 25</a><a href="/kablameow/" data-i="other">Kablameow!</a></nav>
 <select id="lang" aria-label="Language">
 <option value="en">English</option>
 <option value="ko">한국어</option>
@@ -193,7 +199,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <div class="cta">
 <a class="btn main" href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon" data-play data-i="play">Play on Google Play</a>
 <a class="btn" data-ios data-i="ios">Play on iPhone</a>
-<a class="btn" href="https://www.youtube.com/@OneMoreBox-dev" data-i="videos">More videos on YouTube</a>
+<a class="btn" href="https://www.youtube.com/@LocalLLMTycoon" data-i="videos">More videos on YouTube</a>
 </div>
 <p class="note" data-i="iosNote">On iPhone, install Apple's TestFlight app first. You need iOS 16 or later.</p>
 </div>
@@ -207,7 +213,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <li><b>8</b><span data-i="f1">homes and server rooms</span></li>
 <li><b>12</b><span data-i="f2">pets at most</span></li>
 <li><b>100+</b><span data-i="f3">achievements</span></li>
-<li><b>7</b><span data-i="f4">languages</span></li>
+<li><b>15</b><span data-i="f4">languages</span></li>
 </ul></div></section>
 
 <section class="block reveal" id="screens">
@@ -239,8 +245,18 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </div>
 </div></section>
 
+<section class="block reveal" id="build25"><div class="wrap">
+<span class="tag" data-i="b25Tag">New in Build 25</span>
+<h2 data-i="b25H">Take your PC apart</h2>
+<ul class="cards">
+<li><h3 data-i="u1h">Parts and clusters</h3><p data-i="u1p">Take a PC apart, pull out the RAM and link PCs into a cluster yourself.</p></li>
+<li><h3 data-i="u2h">15 languages</h3><p data-i="u2p">Eight more, with Simplified Chinese, Russian, Italian, Polish and Turkish among them.</p></li>
+<li><h3 data-i="u3h">Pets that roll over</h3><p data-i="u3p">Cats and dogs lie down and roll over, and they have new sounds.</p></li>
+</ul>
+</div></section>
+
 <section class="block reveal" id="build19"><div class="wrap">
-<span class="tag" data-i="newTag">New in Build 19</span>
+<span class="tag" data-i="newTag">Build 19</span>
 <h2 data-i="newH">More to do with your own hands</h2>
 <p class="sub" data-i="newSub">Pick one to watch.</p>
 <div class="tabs" role="tablist" aria-label="Build 19">
@@ -280,6 +296,12 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 </ul>
 </div></section>
 
+<section class="block reveal" id="videos"><div class="wrap">
+<h2 data-i="vidH">Short videos</h2>
+<p class="sub" data-i="vidSub">Bits of the game, plus PCs and AI explained in under a minute.</p>
+<div class="reel" lang="en"><a href="https://www.youtube.com/shorts/bXrF1ukt5kY"><img src="/assets/llm/videos/bXrF1ukt5kY.webp" width="720" height="1280" loading="lazy" alt=""><span>Tagging 500 cat photos. Then cat #501 walked in.</span></a><a href="https://www.youtube.com/shorts/xQ8PWqtp4SQ"><img src="/assets/llm/videos/xQ8PWqtp4SQ.webp" width="720" height="1280" loading="lazy" alt=""><span>Why does AI confidently make things up?</span></a><a href="https://www.youtube.com/shorts/S0OL3_D4lHk"><img src="/assets/llm/videos/S0OL3_D4lHk.webp" width="720" height="1280" loading="lazy" alt=""><span>Turning an 8GB GPU into 16GB</span></a><a href="https://www.youtube.com/shorts/Ve5yXa9ncRQ"><img src="/assets/llm/videos/Ve5yXa9ncRQ.webp" width="720" height="1280" loading="lazy" alt=""><span>My PC and I both got jobs. Who earned more?</span></a></div>
+</div></section>
+
 <section class="block band reveal"><div class="wrap">
 <img src="/assets/llm/icon.webp" width="256" height="256" loading="lazy" alt="">
 <h2 data-i="bandH">Can your AI pay for the cat food?</h2>
@@ -292,14 +314,14 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <p class="sub" data-i="followSub">Build notes, clips and feedback threads. Pick the place you already use.</p>
 <div class="social">
 <a href="https://discord.gg/jdp7t4ZKFt"><b>Discord</b><span>discord.gg/jdp7t4ZKFt</span></a>
-<a href="https://www.youtube.com/@OneMoreBox-dev"><b>YouTube</b><span>@OneMoreBox-dev</span></a>
-<a href="https://x.com/OneMoreBoxDev"><b>X</b><span>@OneMoreBoxDev</span></a>
-<a href="https://bsky.app/profile/onemorebox.bsky.social"><b>Bluesky</b><span>@onemorebox.bsky.social</span></a>
-<a href="https://www.instagram.com/onemoreboxplz/"><b>Instagram</b><span>@onemoreboxplz</span></a>
-<a href="https://www.reddit.com/user/OneMoreBox-Dev/"><b>Reddit</b><span>u/OneMoreBox-Dev</span></a>
+<a href="https://www.youtube.com/@LocalLLMTycoon"><b>YouTube</b><span>@LocalLLMTycoon</span></a>
+<a href="https://x.com/LocalLlmtycoon"><b>X</b><span>@LocalLlmtycoon</span></a>
+<a href="https://bsky.app/profile/localllmtycoon.bsky.social"><b>Bluesky</b><span>@localllmtycoon.bsky.social</span></a>
+<a href="https://www.instagram.com/local_llm_tycoon/"><b>Instagram</b><span>@local_llm_tycoon</span></a>
+<a href="https://www.threads.com/@local_llm_tycoon"><b>Threads</b><span>@local_llm_tycoon</span></a>
+<a href="https://www.tiktok.com/@local.llm.tycoon"><b>TikTok</b><span>@local.llm.tycoon</span></a>
 <a href="https://onemorebox.itch.io/local-llm-tycoon"><b>itch.io</b><span>onemorebox</span></a>
-<a href="https://github.com/onemoreboxplz-dev"><b>GitHub</b><span>onemoreboxplz-dev</span></a>
-<a href="https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon&hl=en" data-play><b>Google Play</b><span>Local LLM Tycoon</span></a>
+<a href="https://www.reddit.com/user/OneMoreBox-Dev/"><b>Reddit</b><span>u/OneMoreBox-Dev</span></a>
 </div>
 </div></section>
 
@@ -318,7 +340,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"One More Box","url":"https://onemoreboxplz-dev.github.io/","logo":"https://onemoreboxplz-dev.github.io/assets/logo-180.png","email":"onemoreboxplz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Busan","addressCountry":"KR"},"sameAs":["https://x.com/OneMoreBoxDev","https://bsky.app/profile/onemorebox.bsky.social","https://www.youtube.com/@OneMoreBox-dev","https://www.instagram.com/onemoreboxplz/","https://onemorebox.itch.io/local-llm-tycoon","https://github.com/onemoreboxplz-dev"]},
-{"@type":"VideoGame","name":"Local LLM Tycoon","description":"A tycoon game about building PCs and running AI models.","operatingSystem":"Android, iOS","applicationCategory":"GameApplication","gamePlatform":["Android","iOS"],"inLanguage":["en","ko","ja","zh-TW","de","fr","es"],"image":"https://onemoreboxplz-dev.github.io/assets/social-b19.jpg","url":"https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon","publisher":{"@type":"Organization","name":"One More Box"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@type":"VideoGame","name":"Local LLM Tycoon","description":"A tycoon game about building PCs and running AI models.","operatingSystem":"Android, iOS","sameAs":["https://www.youtube.com/@LocalLLMTycoon", "https://x.com/LocalLlmtycoon", "https://bsky.app/profile/localllmtycoon.bsky.social", "https://www.instagram.com/local_llm_tycoon/", "https://www.threads.com/@local_llm_tycoon", "https://www.tiktok.com/@local.llm.tycoon", "https://onemorebox.itch.io/local-llm-tycoon"],"applicationCategory":"GameApplication","gamePlatform":["Android","iOS"],"inLanguage":["en","ko","ja","zh-TW","zh-CN","de","fr","es","ru","pt-BR","it","pl","tr","vi","id"],"image":"https://onemoreboxplz-dev.github.io/assets/social-b19.jpg","url":"https://play.google.com/store/apps/details?id=com.onemorebox.localllmtycoon","publisher":{"@type":"Organization","name":"One More Box"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 ]}
 </script>
 <script>
@@ -326,9 +348,19 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--s
 // Text per language. English is read from the page itself.
 const T = {
 ko: {
+b25Tag: '빌드 25에서 새로 생긴 것',
+b25H: 'PC를 분해하고 직접 묶습니다',
+u1h: '분해와 클러스터',
+u1p: 'PC를 분해하고, RAM을 빼고, PC끼리 직접 묶을 수 있어요.',
+u2h: '15개 언어',
+u2p: '중국어 간체, 러시아어, 이탈리아어, 폴란드어, 튀르키예어 등 8개가 늘었어요.',
+u3h: '뒹구는 고양이와 강아지',
+u3p: '고양이와 강아지가 눕고 뒹굴어요. 소리도 새로워졌어요.',
+vidH: '짧은 영상',
+vidSub: '게임 이야기와 함께 PC와 AI를 짧게 설명합니다. 영상은 영어입니다.',
 other: '냥장창!',
 navScreens: '게임 화면',
-navNew: '빌드 19',
+navNew: '빌드 25',
 playShort: 'Google Play',
 tag: 'Android·iPhone 공개 테스트',
 lead: '삼촌 Dave가 낡은 PC 한 대와 비좁은 방을 물려줍니다. 첫날 삼촌과 나눈 문자 한 통으로 시작해, 알바비부터 모아 AI 회사를 키워 가는 타이쿤 게임입니다.',
@@ -353,7 +385,7 @@ p4p: '처음부터 학습한 첫 AI는 반쯤 헛소리를 씁니다. 그래서 
 p5h: '원룸에서 데이터센터까지',
 p5p: '미니 PC 여러 대를 클러스터로 묶고, 랙을 서버로 가득 채워 보세요. 작은 원룸부터 대형 데이터센터까지 모두 8곳입니다.',
 discord: 'Discord에서 의견 남기기',
-newTag: '빌드 19에서 새로 생긴 것',
+newTag: '빌드 19',
 newH: '손으로 하는 일이 더 많아졌습니다',
 newSub: '하나씩 눌러 영상으로 보세요.',
 padT: '상변화 패드',
@@ -395,9 +427,19 @@ iosNote: 'iPhone은 Apple의 TestFlight 앱을 먼저 설치하세요. iOS 16 �
 shots: ['이 PC가 밥값을 번다', 'GPU부터 팬 방향까지', '내 방에서 데이터센터까지', '내 첫 AI가 한 말', '내 AI 실력은?', 'CPU에 딱 맞게 자르기', '내 AI로 키우는 채널', '처음 살던 방, 지금의 내 방']
 },
 ja: {
+b25Tag: 'ビルド25の新要素',
+b25H: 'PCを自分の手で分解',
+u1h: '分解とクラスター',
+u1p: 'PCの分解、RAMの取り外し、PC同士のクラスター化が自分でできます。',
+u2h: '15の言語',
+u2p: '簡体字中国語、ロシア語、イタリア語、ポーランド語、トルコ語など8言語を追加しました。',
+u3h: 'ごろごろ転がる猫と犬',
+u3p: '猫と犬が寝そべって転がります。鳴き声も新しくなりました。',
+vidH: 'ショート動画',
+vidSub: 'ゲームの話と、PCやAIの短い解説。動画は英語です。',
 other: 'にゃんクラッシュ！',
 navScreens: 'ゲーム画面',
-navNew: 'ビルド19',
+navNew: 'ビルド25',
 playShort: 'Google Play',
 tag: 'Android・iPhone オープンテスト',
 lead: 'デイブおじさんから、古いPC1台と小さな部屋を譲り受けます。初日に届くメッセージひとつから始まり、コツコツ稼いでAIの会社を大きくしていくタイクーンゲームです。',
@@ -422,7 +464,7 @@ p4p: 'ゼロから学習した最初のAIは、半分でたらめを書きます
 p5h: 'ワンルームからデータセンターへ',
 p5p: 'ミニPCをつないでクラスターを作り、ラックをサーバーで埋めましょう。小さなワンルームから大型データセンターまで、全部で8か所あります。',
 discord: 'Discordで意見を送る',
-newTag: 'ビルド19の新要素',
+newTag: 'ビルド19',
 newH: '自分の手でやることが増えました',
 newSub: 'ひとつ選んで動画でご覧ください。',
 padT: '相変化シート',
@@ -464,6 +506,17 @@ iosNote: 'iPhoneの場合は、先にAppleのTestFlightアプリをインスト�
 shots: ['このPCがごはん代を稼ぐ', 'GPUもファンの向きも自分で', '自分の部屋からデータセンターへ', '初めて作ったAIのひと言', '自分のAIの実力は？', 'CPUに合わせてシートをカット', '自分のAIでチャンネルを育てる', '最初の部屋と今の部屋']
 },
 'zh-TW': {
+navNew: 'Build 25',
+b25Tag: 'Build 25 新內容',
+b25H: '親手拆解電腦',
+u1h: '拆解與叢集',
+u1p: '可以拆解電腦、拆下 RAM，並自己把電腦組成叢集。',
+u2h: '15 種語言',
+u2p: '新增簡體中文、俄文、義大利文、波蘭文、土耳其文等 8 種。',
+u3h: '會打滾的貓和狗',
+u3p: '貓和狗會躺下打滾，音效也更新了。',
+vidH: '短片',
+vidSub: '遊戲片段，以及電腦與 AI 小知識。影片為英文。',
 other: '喵星大破壞！',
 navScreens: '遊戲畫面',
 playShort: 'Google Play',
@@ -490,7 +543,7 @@ p4p: '從零訓練的第一個 AI，寫出來一半是胡言亂語。所以先�
 p5h: '從套房到資料中心',
 p5p: '把迷你電腦串成叢集，再用伺服器填滿機櫃。從小套房到大型資料中心，一共 8 個據點。',
 discord: '到 Discord 提供意見',
-newTag: 'Build 19 新內容',
+newTag: 'Build 19',
 newH: '親手做的事變多了',
 newSub: '選一個，看影片了解。',
 padT: '相變導熱片',
@@ -531,6 +584,17 @@ iosNote: 'iPhone 請先安裝 Apple 的 TestFlight App，並需要 iOS 16 以上
 shots: ['這台電腦賺貓罐頭錢', '從 GPU 到風扇方向都能調', '從房間到資料中心', '我的第一個 AI 這麼說', '我的 AI 有多強？', '照 CPU 尺寸裁切導熱片', '用自己的 AI 經營頻道', '最初的房間，現在的家']
 },
 de: {
+navNew: 'Build 25',
+b25Tag: 'Neu in Build 25',
+b25H: 'Nimm deinen PC auseinander',
+u1h: 'Zerlegen und verbinden',
+u1p: 'PCs zerlegen, RAM ausbauen und PCs selbst zum Cluster verbinden.',
+u2h: '15 Sprachen',
+u2p: 'Acht neue, darunter vereinfachtes Chinesisch, Russisch, Italienisch, Polnisch und Türkisch.',
+u3h: 'Katzen und Hunde wälzen sich',
+u3p: 'Katzen und Hunde legen sich hin, wälzen sich und haben neue Sounds.',
+vidH: 'Kurze Videos',
+vidSub: 'Szenen aus dem Spiel, dazu PCs und KI kurz erklärt. Auf Englisch.',
 other: 'Miau-Crash!',
 navScreens: 'Screenshots',
 playShort: 'Google Play',
@@ -557,7 +621,7 @@ p4p: 'Deine erste KI, von null trainiert, schreibt halb Unsinn. Also lädst du e
 p5h: 'Vom Einzimmerapartment zum Rechenzentrum',
 p5p: 'Verbinde Mini-PCs zu einem Cluster und fülle deine Racks mit Servern. Insgesamt acht Orte, vom kleinen Zimmer bis zum großen Rechenzentrum.',
 discord: 'Feedback auf Discord geben',
-newTag: 'Neu in Build 19',
+newTag: 'Build 19',
 newH: 'Mehr Handarbeit für dich',
 newSub: 'Wähle eins aus und sieh es dir im Video an.',
 padT: 'Phasenwechsel-Pad',
@@ -597,6 +661,17 @@ iosNote: 'Auf dem iPhone installierst du zuerst die App TestFlight von Apple. Du
 shots: ['Dieser PC zahlt das Katzenfutter', 'GPU wählen, Luftstrom lenken', 'Vom Zimmer zum Rechenzentrum', 'Was meine erste KI sagte', 'Wie gut ist meine KI?', 'Pad passend zur CPU schneiden', 'Mit KI einen Kanal aufbauen', 'Mein Zimmer, damals und heute']
 },
 fr: {
+navNew: 'Build 25',
+b25Tag: 'Nouveau dans le Build 25',
+b25H: 'Démonte ton PC toi-même',
+u1h: 'Pièces et clusters',
+u1p: 'Démonte un PC, retire la RAM et relie toi-même tes PC en cluster.',
+u2h: '15 langues',
+u2p: 'Huit de plus, dont le chinois simplifié, le russe, l\'italien, le polonais et le turc.',
+u3h: 'Chats et chiens se roulent',
+u3p: 'Chats et chiens se couchent, se roulent par terre et ont de nouveaux sons.',
+vidH: 'Vidéos courtes',
+vidSub: 'Des scènes du jeu, et les PC et l\'IA expliqués en bref. En anglais.',
 other: 'Miaou Crash !',
 navScreens: 'Captures',
 playShort: 'Google Play',
@@ -623,7 +698,7 @@ p4p: 'Ta première IA, entraînée de zéro, raconte une bêtise sur deux. Alors
 p5h: 'Du studio au centre de données',
 p5p: 'Relie des mini-PC en cluster, puis remplis tes baies de serveurs. Huit lieux en tout, du petit studio au grand data center.',
 discord: 'Donner ton avis sur Discord',
-newTag: 'Nouveau dans le Build 19',
+newTag: 'Build 19',
 newH: 'Encore plus à faire de tes mains',
 newSub: 'Choisis-en un et regarde la vidéo.',
 padT: 'Pad thermique',
@@ -662,6 +737,17 @@ iosNote: 'Sur iPhone, installe d\'abord l\'app TestFlight d\'Apple. Il faut iOS 
 shots: ['Ce PC paie les croquettes', 'Du GPU au sens des ventilos', 'De ma chambre au datacenter', 'La réponse de ma première IA', 'Que vaut mon IA ?', 'Découpe le pad à la taille du CPU', 'Fais grandir ta chaîne avec l\'IA', 'Ma chambre, avant et après']
 },
 es: {
+navNew: 'Build 25',
+b25Tag: 'Novedades del Build 25',
+b25H: 'Desarma tu PC',
+u1h: 'Piezas y clústeres',
+u1p: 'Desarma un PC, quita la RAM y une tus PC en un clúster.',
+u2h: '15 idiomas',
+u2p: 'Ocho más, entre ellos chino simplificado, ruso, italiano, polaco y turco.',
+u3h: 'Gatos y perros que ruedan',
+u3p: 'Gatos y perros se tumban, ruedan y tienen sonidos nuevos.',
+vidH: 'Vídeos cortos',
+vidSub: 'Escenas del juego, y PC e IA explicados en breve. En inglés.',
 other: '¡Miau Crash!',
 navScreens: 'Capturas',
 playShort: 'Google Play',
@@ -688,7 +774,7 @@ p4p: 'Tu primera IA, entrenada desde cero, escribe disparates la mitad del tiemp
 p5h: 'De una habitación a un centro de datos',
 p5p: 'Une mini PC en un clúster y llena tus racks de servidores. Ocho lugares en total, desde un cuarto pequeño hasta un gran centro de datos.',
 discord: 'Enviar comentarios en Discord',
-newTag: 'Novedades del Build 19',
+newTag: 'Build 19',
 newH: 'Más cosas que haces con tus manos',
 newSub: 'Elige uno y míralo en video.',
 padT: 'Pad térmico',
