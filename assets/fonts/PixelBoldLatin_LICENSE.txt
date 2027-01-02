@@ -1,0 +1,3 @@
+PixelBoldLatin.ttf: the bold Vietnamese, Turkish and Polish letters of this game (scripts/font/make_bold_latin.py).
+Derived from Galmuri11, Copyright (c) 2019-2025 Lee Minseo (quiple@quiple.dev).
+It is licensed, like Galmuri11, under the SIL Open Font License, Version 1.1. The full text stands in Galmuri_LICENSE.txt beside this file.
